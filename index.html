@@ -44,8 +44,10 @@ h1{font:700 clamp(32px,5vw,50px)/1.05 Newsreader,Georgia,serif;margin:0 0 6px;te
 .mic svg,.vb svg{width:20px;height:20px}
 body.nomic .mic{display:none}
 .hint{margin:12px 0 0;color:#b9c0cd;font-size:15px;min-height:1.4em}.hint.live{color:#fff}
-.blocks{display:flex;gap:6px;background:var(--panel);border-radius:14px;padding:5px;max-width:560px;margin-bottom:18px}
-.blocks button{flex:1;border:0;border-radius:10px;background:transparent;color:var(--ink);padding:10px 12px;min-height:48px;font-weight:700;font-size:16px}
+.blocks{display:flex;gap:6px;background:var(--panel);border-radius:14px;padding:5px;max-width:640px;margin-bottom:18px}
+.blocks button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:10px;background:transparent;color:var(--ink);padding:10px 8px;min-height:48px;font-weight:700;font-size:16px;opacity:.6}
+.blocks button[aria-pressed=true]{opacity:1}.blocks button:hover{opacity:1}
+.bill{width:100%;max-width:230px;height:auto;display:block}
 .blocks button small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .blocks button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -68,7 +70,8 @@ select.chip{padding-right:30px}
 .item:hover{background:var(--panel)}
 .th{width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--panel);display:grid;place-items:center;font:700 20px Newsreader,serif;color:var(--mute)}
 .th img{width:100%;height:100%;object-fit:cover}
-.ws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
+.ws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}.ws.ws2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:701px){.sq.loc .corner{min-height:clamp(260px,32vw,360px)!important}}
 .wl{display:flex;gap:6px;align-items:baseline;font:700 18px/1.25 Newsreader,Georgia,serif;overflow:hidden}
 .wl i{font:500 11px Figtree,sans-serif;font-style:normal;letter-spacing:.02em;flex:none;padding:1px 5px;border-radius:4px;color:#fff}
 .wl.ar i{background:var(--ar)}.wl.es i{background:var(--es)}.wl.ca i{background:var(--ca)}.wl.en i{background:var(--en)}
@@ -232,11 +235,30 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <main class="band">
   <div class="wrap">
     <div class="blocks" id="blocks">
-      <button type="button" data-b="puros" aria-pressed="true">Sinónimos puros<small id="n-puros"></small></button>
-      <button type="button" data-b="locos" aria-pressed="false">Sinónimos locos<small id="n-locos"></small></button>
+      <button type="button" data-b="puros" aria-pressed="true"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+<g stroke="#9aa3b2" stroke-width="1" stroke-dasharray="2 3" fill="none"><path d="M66 30 L92 50"/><path d="M154 30 L128 50"/><path d="M66 92 L92 80"/><path d="M152 92 L128 80"/></g>
+<path d="M110 42 C91 42 86 62 91 77 C97 94 107 101 110 105 C113 101 123 94 129 77 C134 62 129 42 110 42Z" fill="#d9363e"/>
+<path d="M97 45 L110 33 L123 45 L115 43 L110 49 L105 43Z" fill="#2f9e5b"/>
+<g fill="#ffe08a"><circle cx="102" cy="58" r="1.7"/><circle cx="118" cy="56" r="1.7"/><circle cx="110" cy="70" r="1.7"/><circle cx="99" cy="78" r="1.7"/><circle cx="121" cy="76" r="1.7"/><circle cx="110" cy="90" r="1.7"/></g>
+<rect x="6" y="12" width="62" height="22" rx="11" fill="#74acdf"/><text x="37" y="27" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#0b2a45">frutilla</text>
+<rect x="152" y="12" width="56" height="22" rx="11" fill="#c8102e"/><text x="180" y="27" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">fresa</text>
+<rect x="4" y="84" width="66" height="22" rx="11" fill="#f1bf00"/><text x="37" y="99" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#3a2c00">maduixa</text>
+<rect x="140" y="84" width="76" height="22" rx="11" fill="#1f8a5b"/><text x="178" y="99" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">strawberry</text>
+</svg><span>Sinónimos puros<small id="n-puros"></small></span></button>
+      <button type="button" data-b="locos" aria-pressed="false"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+<rect x="78" y="4" width="64" height="26" rx="13" fill="#fff" stroke="#141925" stroke-width="1.5"/><text x="110" y="22" text-anchor="middle" style="font-family:Newsreader,Georgia,serif;font-size:15px;font-weight:700;fill:#141925">concha</text>
+<g stroke="#9aa3b2" stroke-width="1" stroke-dasharray="2 3" fill="none"><path d="M94 30 L58 54"/><path d="M126 30 L162 54"/></g>
+<path d="M30 98 C30 70 42 56 56 56 C70 56 82 70 82 98 Z" fill="#f3e2cf" stroke="#c9a27c" stroke-width="1.2"/>
+<g stroke="#c9a27c" stroke-width="1.2" fill="none"><path d="M56 98 L56 59"/><path d="M56 98 L42 63"/><path d="M56 98 L70 63"/><path d="M56 98 L33 80"/><path d="M56 98 L79 80"/></g>
+<rect x="45" y="96" width="22" height="7" rx="2" fill="#e6cdb3"/>
+<text x="56" y="117" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#c8102e">ES</text>
+<g transform="rotate(-8 162 80)"><rect x="122" y="67" width="82" height="25" rx="2" fill="#141925" stroke="#fff" stroke-width="1.5"/><text x="163" y="84" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;fill:#fff">CENSURADO</text></g>
+<circle cx="200" cy="56" r="14" fill="#c8102e" stroke="#fff" stroke-width="1.5"/><text x="200" y="60" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#fff">+18</text>
+<text x="162" y="117" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#2b7cc4">AR</text>
+</svg><span>Sinónimos locos<small id="n-locos"></small></span></button>
     </div>
     <div class="bar" id="scope"><span class="lbl">Buscar en</span></div>
-    <div class="bar"><span class="lbl">Tema</span><select class="chip" id="tema" aria-label="Filtrar por tema"></select></div>
+    <div class="bar" id="temabar"><span class="lbl">Tema</span><select class="chip" id="tema" aria-label="Filtrar por tema"></select></div>
     <div class="bar" id="sort"></div>
     <div class="tools"><p class="count" id="count"></p><button type="button" class="btn wonly" id="nueva">+ Añadir palabra</button></div>
     <p class="msg" id="amsg" role="status"></p>
@@ -288,7 +310,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       <div class="seg" id="ebloque"><button type="button" data-b="puros">Sinónimo puro</button><button type="button" data-b="locos">Sinónimo loco</button></div>
       <p id="ehelp"></p>
       <div id="ecentro"><label for="e-centro">Palabra que cambia de significado</label><input class="t" id="e-centro" placeholder="ej. coger"></div>
-      <div class="g4 mt">
+      <div class="g4 mt" id="etemawrap">
         <div><label for="e-tema">Tema</label><select class="t" id="e-tema"></select></div>
         <div id="e-newtema" hidden><label for="e-tnom">Nombre del tema nuevo</label><input class="t" id="e-tnom" maxlength="40"></div>
       </div>
@@ -367,7 +389,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-11-27-v7";
+const APPV="2026-12-01-v10";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -394,7 +416,9 @@ const temaName=id=>{const t=TEMAS.find(t=>t.id===id);return t?t.nombre:"Sin tema
 const temaOrd=id=>{const t=TEMAS.find(t=>t.id===id);return t?t.orden:1e9};
 const sortLang=()=>S.scope==="all"?"es":S.scope;
 const headWord=(e,l)=>e.bloque==="locos"?e.palabra:(words(e,l)[0]||LK.map(k=>words(e,k)[0]).find(Boolean)||"");
-function keysOf(e){const ks=[];for(const l of LK){words(e,l).forEach(w=>ks.push(akey(l,w)));if(e.frases[l])ks.push(fkey(l,e.id))}return ks}
+const LOC=["ar","es"];
+const langsOf=b=>b==="locos"?LANGS.filter(l=>LOC.includes(l.k)):LANGS;
+function keysOf(e){const ks=[];for(const l of langsOf(e.bloque).map(x=>x.k)){words(e,l).forEach(w=>ks.push(akey(l,w)));if(e.frases[l])ks.push(fkey(l,e.id))}return ks}
 const voicesOf=k=>VOC[k]||{};
 const hasMine=k=>Object.keys(voicesOf(k)).length>0;
 const CUR={"s000": "Bus", "s001": "Car", "s002": "Buenos Aires Underground", "s003": "Driving", "s004": "Parking", "s005": "Ticket (admission)", "s006": "Gasoline", "s007": "Road", "s008": "Sidewalk", "s009": "City block", "s010": "Bus stop", "s011": "Strawberry", "s012": "Peach", "s013": "Avocado", "s014": "Corn on the cob", "s015": "Pea", "s016": "Bean", "s017": "Green bean", "s018": "Potato", "s019": "Sweet potato", "s020": "Pumpkin", "s021": "Zucchini", "s022": "Pineapple", "s023": "Banana", "s024": "Grapefruit", "s025": "Butter", "s026": "Cream", "s027": "Bacon", "s028": "Popcorn", "s029": "Juice", "s030": "Cake", "s031": "Pastry", "s032": "Strawberries and cream", "s033": "T-shirt", "s034": "Skirt", "s035": "Jacket", "s036": "Sweatshirt", "s037": "Sneakers", "s038": "Sock", "s039": "Swimsuit", "s040": "Bra", "s041": "Glasses", "s042": "Refrigerator", "s043": "Tap (valve)", "s044": "Wardrobe", "s045": "Apartment", "s046": "Living room", "s047": "Swimming pool", "s048": "Kettle", "s049": "Baby bottle", "s050": "Adhesive bandage", "s051": "Suitcase", "s052": "Lighter", "s053": "Mobile phone", "s054": "Computer", "s055": "Ballpoint pen", "s056": "Postage stamp", "s057": "Nightclub", "s058": null, "s059": "Anger", "s060": null, "s061": null, "s062": null, "s063": null, "s064": null, "s065": null, "s066": null, "s067": null, "s068": null, "s069": null, "s070": null, "s071": null, "s072": "Money", "s073": null, "s074": null, "s075": "Laziness", "s076": "Anger", "s077": null, "s078": "Child", "s079": "Cigarette"};
@@ -408,7 +432,7 @@ function score(e,q){let best=0,hit=null;
   if(f===q||toks.includes(q))s=4;else if(f.startsWith(q))s=3;else if(toks.some(t=>t.startsWith(q)))s=2.5;else if(f.includes(q))s=2;else if(q.length>=4&&(lev(f,q)<=1||toks.some(t=>t.length>=4&&lev(t,q)<=1)))s=1;
   s*=bonus;if(s>best){best=s;hit=l}};
  if(e.bloque==="locos")test(e.palabra,null,1.1);
- for(const l of LK){if(S.scope!=="all"&&S.scope!==l)continue;words(e,l).forEach(w=>test(w,l,1));if(e.frases[l])test(e.frases[l],l,.5);if(e.sig[l])test(e.sig[l],l,.4)}
+ for(const l of langsOf(e.bloque).map(x=>x.k)){if(S.scope!=="all"&&S.scope!==l)continue;words(e,l).forEach(w=>test(w,l,1));if(e.frases[l])test(e.frases[l],l,.5);if(e.sig[l])test(e.sig[l],l,.4)}
  return{s:best,hit}}
 
 // filtros y orden
@@ -417,34 +441,38 @@ $("scope").onclick=e=>{const b=e.target.closest("[data-scope]");if(!b)return;S.s
 $("blocks").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;S.bloque=b.dataset.b;$("blocks").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
 $("tema").onchange=()=>{S.tema=$("tema").value;render()};
 $("sort").onclick=e=>{const b=e.target.closest("[data-sort]");if(!b)return;S.sort=b.dataset.sort;render()};
+const SO=()=>S.bloque==="locos"&&S.sort==="tema"?"az":S.sort;
 function renderFilters(){
+ $("temabar").hidden=S.bloque==="locos";
+ $("scope").querySelectorAll("[data-scope]").forEach(c=>c.hidden=S.bloque==="locos"&&!["all",...LOC].includes(c.dataset.scope));
+ if(S.bloque==="locos"&&!["all",...LOC].includes(S.scope)){S.scope="all";$("scope").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.scope==="all"))}
  const cur=S.tema;$("tema").innerHTML=`<option value="all">Todos los temas</option>`+TEMAS.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join("")+(ENT.some(e=>!e.temaId)?`<option value="none">Sin tema</option>`:"");
  $("tema").value=[...$("tema").options].some(o=>o.value===String(cur))?cur:"all";S.tema=$("tema").value;
  const ps=[...new Set(Object.values(VOC).flatMap(o=>Object.keys(o)))].sort((a,b)=>a.localeCompare(b,"es"));
  if(!["tema","az","mine"].includes(S.sort)&&!ps.includes(S.sort))S.sort="tema";
- $("sort").innerHTML='<span class="lbl">Ordenar</span>'+[["tema","Por tema"],["az","A–Z"+(S.scope==="all"?" (ES)":" ("+LBY[S.scope].tag+")")],["mine","Grabadas primero"],...ps.map(p=>[p,p+" primero"])].map(([k,n])=>`<button class="chip" data-sort="${esc(k)}" aria-pressed="${S.sort===k}">${esc(n)}</button>`).join("");
+ $("sort").innerHTML='<span class="lbl">Ordenar</span>'+[...(S.bloque==="locos"?[]:[["tema","Por tema"]]),["az","A–Z"+(S.scope==="all"?" (ES)":" ("+LBY[S.scope].tag+")")],["mine","Grabadas primero"],...ps.map(p=>[p,p+" primero"])].map(([k,n])=>`<button class="chip" data-sort="${esc(k)}" aria-pressed="${SO()===k}">${esc(n)}</button>`).join("");
  for(const b of ["puros","locos"])$("n-"+b).textContent=ENT.filter(e=>e.bloque===b).length+" palabras"}
 
 function rowHTML(e){const f=fotoUrl(e.foto),hw=headWord(e,sortLang());
  const th=`<span class="th">${f?`<img src="${esc(fotoUrl(e.foto,true))}" alt="" loading="lazy">`:esc((hw||"?").charAt(0).toUpperCase())}</span>`;
  let mid;
- const ws=`<span class="ws">${LANGS.map(l=>{const w=words(e,l.k),mine=w.some(x=>hasMine(akey(l.k,x)));return `<span class="wl ${l.k}${w.length?"":" no"}"><i>${l.tag}</i><span>${esc(w[0]||"—")}</span>${w.length>1?`<small>+${w.length-1}</small>`:""}${mine?'<b class="dot" title="Tiene voz nuestra"></b>':""}</span>`}).join("")}</span>`;
+ const ws=`<span class="ws${e.bloque==="locos"?" ws2":""}">${langsOf(e.bloque).map(l=>{const w=words(e,l.k),mine=w.some(x=>hasMine(akey(l.k,x)));return `<span class="wl ${l.k}${w.length?"":" no"}"><i>${l.tag}</i><span>${esc(w[0]||"—")}</span>${w.length>1?`<small>+${w.length-1}</small>`:""}${mine?'<b class="dot" title="Tiene voz nuestra"></b>':""}</span>`}).join("")}</span>`;
  mid=e.bloque==="locos"?`<span class="lb"><span class="lw">${esc(e.palabra)}</span>${ws}</span>`:ws;
  const pu=e.videoPoster?vidUrl(e.videoPoster):"";const vt=e.video?(pu?`<span class="vt" title="Tiene video"><img src="${esc(pu)}" alt="" loading="lazy"><b></b></span>`:`<span class="vt no" title="Tiene video"><b></b></span>`):"<span></span>";
  return `<button type="button" class="item" data-open="${esc(e.id)}">${th}${mid}${vt}<span class="go" aria-hidden="true">›</span></button>`}
 
 function render(){if(!loaded)return;renderFilters();const q=norm(S.q);
- let rows=ENT.filter(e=>e.bloque===S.bloque&&(S.tema==="all"||(S.tema==="none"?!e.temaId:String(e.temaId)===S.tema)));
+ const so=SO();let rows=ENT.filter(e=>e.bloque===S.bloque&&(S.bloque==="locos"||S.tema==="all"||(S.tema==="none"?!e.temaId:String(e.temaId)===S.tema)));
  if(q)rows=rows.map(e=>({e,...score(e,q)})).filter(x=>x.s>0);else rows=rows.map(e=>({e,s:0}));
  const L=sortLang(),az=(a,b)=>norm(headWord(a.e,L)).localeCompare(norm(headWord(b.e,L)),"es");
- const rk=e=>keysOf(e).filter(k=>{const v=voicesOf(k);return S.sort==="mine"?Object.keys(v).length:v[S.sort]}).length;
+ const rk=e=>keysOf(e).filter(k=>{const v=voicesOf(k);return so==="mine"?Object.keys(v).length:v[so]}).length;
  rows.forEach(r=>r.m=rk(r.e));
- rows.sort((a,b)=>(q?b.s-a.s:0)||(S.sort==="tema"?temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b):S.sort==="az"?az(a,b):(b.m>0)-(a.m>0)||b.m-a.m||temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b)));
+ rows.sort((a,b)=>(q?b.s-a.s:0)||(so==="tema"?temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b):so==="az"?az(a,b):(b.m>0)-(a.m>0)||b.m-a.m||temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b)));
  const tl=S.target&&LBY[S.target];
  $("count").innerHTML=(q?`${rows.length} resultado${rows.length===1?"":"s"} para «${esc(S.q)}»`:`${rows.length} palabra${rows.length===1?"":"s"}`)+(tl?`<span class="target">Destino: ${tl.n}<button data-untarget aria-label="Quitar destino">✕</button></span>`:"");
  if(!rows.length){$("res").innerHTML=`<div class="empty">${q?`No encontré «${esc(S.q)}» en ${S.bloque==="puros"?"sinónimos puros":"sinónimos locos"}.`:"Todavía no hay palabras aquí."}${canWrite?`<br><button class="btn mt" data-addq>Añadir${q?" «"+esc(S.q)+"»":" una"}</button>`:""}</div>`;return}
  let html="";
- if(S.sort==="tema"&&!q){let cur=undefined;rows.forEach(r=>{if(r.e.temaId!==cur){if(cur!==undefined)html+="</div>";cur=r.e.temaId;const n=rows.filter(x=>x.e.temaId===cur).length;html+=`<h3 class="gh">${esc(temaName(cur))}<small>${n}</small></h3><div class="list">`}html+=rowHTML(r.e)});html+="</div>"}
+ if(so==="tema"&&!q){let cur=undefined;rows.forEach(r=>{if(r.e.temaId!==cur){if(cur!==undefined)html+="</div>";cur=r.e.temaId;const n=rows.filter(x=>x.e.temaId===cur).length;html+=`<h3 class="gh">${esc(temaName(cur))}<small>${n}</small></h3><div class="list">`}html+=rowHTML(r.e)});html+="</div>"}
  else html=`<div class="list">${rows.map(r=>rowHTML(r.e)).join("")}</div>`;
  $("res").innerHTML=html;
  if(S.auto&&S.target&&q&&rows.length===1)openFicha(rows[0].e.id);S.auto=false}
@@ -475,8 +503,8 @@ function renderFicha(){const e=ENT.find(x=>x.id===FID);if(!e){closeFicha();retur
  const open=[...document.querySelectorAll("#fbox [data-fr][aria-expanded=true]")].map(b=>b.dataset.fr);
  const disc=f?`<img src="${esc(f)}" alt="">`:e.bloque==="locos"?`<span class="cw">${esc(e.palabra)}</span>`:`<span class="ph">${canWrite?"Sin foto · añadila con «Editar»":"Sin foto"}</span>`;
  const tit=e.bloque==="locos"&&f?`<h2 class="ftit">«${esc(e.palabra)}»</h2>`:"";
- $("fbox").innerHTML=`<div class="fh"><button type="button" class="btn ghost sm" id="fback">← Volver</button><span class="t">${e.bloque==="locos"?"Sinónimo loco":"Sinónimo puro"} · ${esc(temaName(e.temaId))}</span><div class="fact wonly"><button type="button" class="btn sm" id="fedit">Editar</button><button type="button" class="del" id="fdel">Eliminar</button></div></div>${tit}
- <div class="sq hasc">${LANGS.map(l=>corner(e,l)).join("")}<div class="center"><div class="disc">${disc}</div></div></div>${f&&e.fotoCred?`<p class="fcred">Foto: ${isUrl(e.fotoSrc)?`<a href="${esc(e.fotoSrc)}" target="_blank" rel="noopener">${esc(e.fotoCred)}</a>`:esc(e.fotoCred)}</p>`:""}${e.nota?`<p class="fnota">${esc(e.nota)}</p>`:""}${videoHTML(e)}`;
+ $("fbox").innerHTML=`<div class="fh"><button type="button" class="btn ghost sm" id="fback">← Volver</button><span class="t">${e.bloque==="locos"?"Sinónimo loco":"Sinónimo puro · "+esc(temaName(e.temaId))}</span><div class="fact wonly"><button type="button" class="btn sm" id="fedit">Editar</button><button type="button" class="del" id="fdel">Eliminar</button></div></div>${tit}
+ <div class="sq hasc${e.bloque==="locos"?" loc":""}">${langsOf(e.bloque).map(l=>corner(e,l)).join("")}<div class="center"><div class="disc">${disc}</div></div></div>${f&&e.fotoCred?`<p class="fcred">Foto: ${isUrl(e.fotoSrc)?`<a href="${esc(e.fotoSrc)}" target="_blank" rel="noopener">${esc(e.fotoCred)}</a>`:esc(e.fotoCred)}</p>`:""}${e.nota?`<p class="fnota">${esc(e.nota)}</p>`:""}${videoHTML(e)}`;
  open.forEach(k=>toggleFrase(k,true));lazyPoster(e)}
 function toggleFrase(k,on){const b=document.querySelector(`#fbox [data-fr="${k}"]`),d=$("fr-"+k);if(!b||!d)return;on=on??d.hidden;d.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Ocultar frase":"Ver frase"}
 function openFicha(id,push=true){FID=id;renderFicha();$("ficha").hidden=false;document.body.style.overflow="hidden";if(push&&location.hash!=="#p-"+id)history.pushState({f:id},"","#p-"+id);setTimeout(()=>{const b=$("fback");b&&b.focus()},0)}
@@ -553,10 +581,11 @@ function renderELangs(e){$("elangs").innerHTML=LANGS.map(l=>{const w=e?words(e,l
  <button type="button" class="addw" data-l="${l.k}">+ otra palabra</button>
  <div class="opuros"><label class="mt">Frase de ejemplo</label><div class="fld"><input class="t ef" data-l="${l.k}" value="${esc(e?e.frases[l.k]||"":"")}" placeholder="${l.k==="en"?"An example sentence":"Una frase de ejemplo"}"><button type="button" class="mic sm" data-l="${l.k}" aria-label="Dictar frase">${MIC}</button></div></div>
  <div class="olocos"><label class="mt">Qué significa la palabra allí (opcional)</label><input class="t es2" data-l="${l.k}" value="${esc(e?e.sig[l.k]||"":"")}" placeholder="ej. caparazón de un molusco"></div></fieldset>`}).join("")}
-function setEB(b){EB=b;const L=b==="locos";$("ebloque").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b));$("ecentro").hidden=!L;
+function setEB(b){EB=b;const L=b==="locos";$("etemawrap").hidden=L;$("ebloque").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b));$("ecentro").hidden=!L;
  $("ehelp").textContent=L?"Una palabra que en cada sitio da lugar a expresiones distintas. Lo importante son las expresiones: anotá en cada idioma las que se dicen (y grabalas). Podés poner varias por idioma.":"La misma idea dicha en cada idioma. Podés poner más de una palabra por idioma.";
  document.querySelectorAll("#elangs .wl1").forEach(x=>x.textContent=L?"Expresiones":"Palabra");
  document.querySelectorAll("#elangs .addw").forEach(x=>x.textContent="+ "+(L?"otra expresión":"otra palabra"));
+ document.querySelectorAll("#elangs .el").forEach(x=>x.hidden=L&&!LOC.some(k=>x.classList.contains(k)));
  document.querySelectorAll("#elangs .opuros").forEach(x=>x.hidden=L);document.querySelectorAll("#elangs .olocos").forEach(x=>x.hidden=!L);
  document.querySelectorAll("#elangs .ew").forEach(x=>{const l=x.closest(".wlist").dataset.l;x.placeholder=L?XPH[l]:"";x.setAttribute("aria-label",L?"Expresión":"Palabra")})}
 $("ebloque").onclick=e=>{const b=e.target.closest("[data-b]");if(b)setEB(b.dataset.b)};
@@ -577,13 +606,15 @@ $("e-file").onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];ev.t
  try{EFOTO=await shrink(f);ENOFOTO=false;EWIKI=null;renderEImg(URL.createObjectURL(EFOTO));$("emsg").textContent=""}catch(e){$("emsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}};
 function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const M=900,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.82)};img.onerror=()=>{URL.revokeObjectURL(u);ko()};img.src=u})}
 $("eform").onsubmit=async ev=>{ev.preventDefault();if(dTarget)dict.stop();const old=EID?ENT.find(x=>x.id===EID):null;
- const palabras={},frases={},significados={};for(const l of LK){const w=[...document.querySelectorAll(`#elangs .wlist[data-l="${l}"] .ew`)].map(i=>i.value.trim()).filter(Boolean);if(w.length)palabras[l]=[...new Set(w)];const f=document.querySelector(`#elangs .ef[data-l="${l}"]`).value.trim();if(f&&EB==="puros")frases[l]=f;const g=document.querySelector(`#elangs .es2[data-l="${l}"]`).value.trim();if(g&&EB==="locos")significados[l]=g}
- const centro=$("e-centro").value.trim(),nl=Object.keys(palabras).length;
- if(EB==="locos"&&!centro){$("emsg").textContent="Escribí la palabra que cambia de significado.";return}
- if(EB==="puros"&&nl<2){$("emsg").textContent="Completá al menos dos idiomas.";return}
- if(EB==="locos"&&nl<1){$("emsg").textContent="Anotá al menos una expresión.";return}
+ const palabras={},frases={},significados={};for(const l of (EB==="locos"?LOC:LK)){const w=[...document.querySelectorAll(`#elangs .wlist[data-l="${l}"] .ew`)].map(i=>i.value.trim()).filter(Boolean);if(w.length)palabras[l]=[...new Set(w)];const f=document.querySelector(`#elangs .ef[data-l="${l}"]`).value.trim();if(f&&EB==="puros")frases[l]=f;const g=document.querySelector(`#elangs .es2[data-l="${l}"]`).value.trim();if(g&&EB==="locos")significados[l]=g}
+ const nl=Object.keys(palabras).length;if(EB==="locos"&&old&&old.bloque==="locos")for(const l of LK){if(LOC.includes(l))continue;if(words(old,l).length)palabras[l]=words(old,l);if(old.sig[l])significados[l]=old.sig[l]}
+ const centro=$("e-centro").value.trim();
+ const fail=(t,el)=>{$("emsg").textContent=t;$("emsg").scrollIntoView({block:"center",behavior:"smooth"});if(el)setTimeout(()=>el.focus({preventScroll:true}),350)};
+ if(EB==="locos"&&!centro)return fail("Falta la palabra que cambia de significado (arriba de todo).",$("e-centro"));
+ if(EB==="puros"&&nl<2)return fail("Completá al menos dos idiomas.",document.querySelector("#elangs .ew"));
+ if(EB==="locos"&&nl<1)return fail("Anotá al menos una expresión, de Argentina o de España.",document.querySelector("#elangs .ew"));
  $("esave").disabled=true;$("emsg").textContent="Guardando…";
- try{let tema=$("e-tema").value;
+ try{let tema=EB==="locos"?(old&&old.bloque==="locos"&&old.temaId?String(old.temaId):""):$("e-tema").value;
   if(tema==="__new"){const nom=$("e-tnom").value.trim();if(!nom)throw new Error("Falta el nombre del tema nuevo");const ex=TEMAS.find(t=>norm(t.nombre)===norm(nom));
    if(ex)tema=ex.id;else{const r=await sb.from("temas").insert({nombre:nom,orden:Math.max(0,...TEMAS.map(t=>t.orden))+10}).select("id").single();if(r.error)throw r.error;tema=r.data.id}}
   const v={bloque:EB,palabra:EB==="locos"?centro:null,tema_id:tema?Number(tema):null,palabras,frases,significados,formato:2,nota:$("e-nota").value.trim()};
