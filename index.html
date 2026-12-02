@@ -613,7 +613,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-02-v14";
+const APPV="2026-12-02-v15";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -1284,6 +1284,7 @@ const placeTxt=s=>[s.ciudad,s.pais].filter(Boolean).join(", ");
 const fmtDay=d=>{if(!d)return "";const t=Date.parse(d+"T12:00:00");return isNaN(t)?"":new Date(t).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})};
 const mapsUrl=s=>/^https:\/\//.test(s.mapa||"")?s.mapa:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([s.nombre,s.ciudad,s.pais].filter(Boolean).join(", "));
 const sitKey=s=>(s.fecha?Date.parse(s.fecha+"T12:00:00"):0)||s.t;
+const MAXF=10;
 const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 
@@ -1291,7 +1292,7 @@ async function loadExtra(){if(!sb)return;
  const[a,b]=await Promise.all([sb.from("recetas").select("*"),sb.from("sitios").select("*")]);
  XERR=!!(a.error||b.error);XLOADED=true;if(!XBOOT){XBOOT=true;if(VIEW==="dic"&&/^#(recetas|turismo)$/.test(location.hash))go(location.hash.slice(1),false)}
  REC=(a.data||[]).map(v=>({id:String(v.id),semilla:str(v.semilla,20),nombre:str(v.nombre,120),origen:OBY[v.origen]?v.origen:"ar",raciones:str(v.raciones,60),tiempo:str(v.tiempo,60),ing:str(v.ingredientes,6000),pasos:str(v.pasos,12000),nota:str(v.nota,2000),yt:[...new Set((Array.isArray(v.youtube)?v.youtube:[]).map(ytId).filter(Boolean))],foto:str(v.foto),fotoCred:str(v.foto_credito,200),fotoSrc:str(v.foto_fuente,300),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
- SIT=(b.data||[]).map(v=>({id:String(v.id),nombre:str(v.nombre,120),ciudad:str(v.ciudad,80),pais:str(v.pais,80),estado:v.estado==="visitado"?"visitado":"pendiente",fecha:/^\d{4}-\d{2}-\d{2}$/.test(v.fecha||"")?v.fecha:"",quien:Array.isArray(v.quien)?v.quien.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)):[],val:Math.max(0,Math.min(5,Math.round(+v.valoracion||0))),nota:str(v.nota,3000),mapa:str(v.mapa,600),fotos:(Array.isArray(v.fotos)?v.fotos:[]).filter(f=>f&&typeof f.path==="string"&&f.path).map(f=>({path:f.path.slice(0,200),por:str(f.por,40)})).slice(0,5),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
+ SIT=(b.data||[]).map(v=>({id:String(v.id),nombre:str(v.nombre,120),ciudad:str(v.ciudad,80),pais:str(v.pais,80),estado:v.estado==="visitado"?"visitado":"pendiente",fecha:/^\d{4}-\d{2}-\d{2}$/.test(v.fecha||"")?v.fecha:"",quien:Array.isArray(v.quien)?v.quien.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)):[],val:Math.max(0,Math.min(5,Math.round(+v.valoracion||0))),nota:str(v.nota,3000),mapa:str(v.mapa,600),fotos:(Array.isArray(v.fotos)?v.fotos:[]).filter(f=>f&&typeof f.path==="string"&&f.path).map(f=>({path:f.path.slice(0,200),por:str(f.por,40)})).slice(0,MAXF),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
  homeExtra();if(VIEW==="rec")renderRec();if(VIEW==="tur")renderTur();if(VIEW==="stats")renderStats();if(XF)renderX();if(S.screen==="home"&&S.q&&VIEW==="dic")render();
  const m=location.hash.match(/^#(rc|si)-(\d+)$/);if(m&&!XF&&xfind(m[1],m[2])){if(VIEW!==(m[1]==="rc"?"rec":"tur"))go(m[1]==="rc"?"recetas":"turismo",false);openX(m[1],m[2],false)}}
 function homeExtra(){if(!XLOADED)return;if(XERR){$("n-recetas").textContent="";$("n-turismo").textContent="";return}
@@ -1357,7 +1358,7 @@ function sitHTML(s){const fs=s.fotos.map(f=>fotoUrl(f.path)).filter(Boolean),gi=
  ${info.length?`<dl class="xinfo">${info.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`:'<div class="mt"></div>'}
  <a class="btn ghost" href="${esc(mapsUrl(s))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">${PIN}Ver en Google Maps</a>
  ${s.nota?`<div class="xnote">${esc(s.nota)}</div>`:""}
- ${!fs.length&&canWrite?'<p class="note">Todavía sin fotos · podés añadir hasta 5 con «Editar».</p>':""}${byLine(s,"")}`}
+ ${!fs.length&&canWrite?`<p class="note">Todavía sin fotos · podés añadir hasta ${MAXF} con «Editar».</p>`:""}${byLine(s,"")}`}
 $("xf").onclick=e=>{if(e.target===$("xf")||e.target.closest("#xback"))return closeX();
  if(e.target.closest("#xedit"))return XF.k==="rc"?openRecEdit(XF.id):openSitEdit(XF.id);
  if(e.target.closest("#xdel"))return delX();
@@ -1429,17 +1430,17 @@ function siStars(){$("si-val").querySelectorAll("[data-v]").forEach(b=>{const on
 $("si-est").onclick=e=>{const b=e.target.closest("[data-e]");if(b)siEst(b.dataset.e)};
 $("si-val").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const n=+b.dataset.v;SE.val=SE.val===n?0:n;siStars()};
 function siFotos(){const adm=!!(ME&&ME.admin),n=SE.items.length;
- $("si-fn").textContent=`${n} de 5`;
+ $("si-fn").textContent=`${n} de ${MAXF}`;
  $("si-fotos").innerHTML=SE.items.map((it,i)=>{const u=it.blob?it.url:fotoUrl(it.path),canDel=!!it.blob||adm;
   return `<div class="sfoto"><img src="${esc(u)}" alt="Foto ${i+1}">${i===0?'<span class="cov">Portada</span>':""}<div class="row">${i>0?`<button type="button" class="addw" data-cov="${i}">Hacer portada</button>`:""}${canDel?`<button type="button" class="del" data-fdel="${i}">Quitar</button>`:""}</div></div>`}).join("");
- $("si-addf").hidden=n>=5;$("si-paste").hidden=n>=5;
- $("si-flock").textContent=n>=5?"Ya hay 5 fotos, que es el máximo."+(adm?" Quitá alguna para poner otra.":""):(!adm&&SE.items.some(it=>!it.blob)?"Las fotos ya guardadas solo las puede quitar quien administra.":"")}
+ $("si-addf").hidden=n>=MAXF;$("si-paste").hidden=n>=MAXF;
+ $("si-flock").textContent=n>=MAXF?`Ya hay ${MAXF} fotos, que es el máximo.`+(adm?" Quitá alguna para poner otra.":""):(!adm&&SE.items.some(it=>!it.blob)?"Las fotos ya guardadas solo las puede quitar quien administra.":"")}
 $("si-fotos").onclick=e=>{const c=e.target.closest("[data-cov]");if(c){const[it]=SE.items.splice(+c.dataset.cov,1);SE.items.unshift(it);siFotos();return}
  const d=e.target.closest("[data-fdel]");if(d){SE.items.splice(+d.dataset.fdel,1);siFotos()}};
 $("si-file").onchange=ev=>{const fs=[...(ev.target.files||[])];ev.target.value="";if(fs.length)siPick(fs)};
-async function siPick(fs){const room=5-SE.items.length;$("simsg").textContent="Preparando fotos…";let bad=0;
+async function siPick(fs){const room=MAXF-SE.items.length;$("simsg").textContent="Preparando fotos…";let bad=0;
  for(const f of fs.slice(0,room)){try{const b=await shrink(f,1600);SE.items.push({blob:b,url:URL.createObjectURL(b)})}catch(e){bad++}}
- $("simsg").textContent=(fs.length>room?`Solo entran ${plural(room,"foto más","fotos más")} (máximo 5). `:"")+(bad?`No pude leer ${plural(bad,"imagen","imágenes")}.`:"");siFotos()}
+ $("simsg").textContent=(fs.length>room?`Solo entran ${plural(room,"foto más","fotos más")} (máximo ${MAXF}). `:"")+(bad?`No pude leer ${plural(bad,"imagen","imágenes")}.`:"");siFotos()}
 async function getNombres(){if(NOMBRES)return NOMBRES;try{const r=await sb.rpc("nombres_miembros");if(!r.error&&Array.isArray(r.data))NOMBRES=r.data.map(x=>typeof x==="string"?x:x&&(x.nombres_miembros||x.nombre)).filter(x=>typeof x==="string").map(x=>x.slice(0,40))}catch(e){}return NOMBRES||(ME?[ME.nombre]:[])}
 async function openSitEdit(id){if(!canWrite)return openLogin();const s=id?SIT.find(x=>x.id===id):null;
  SE={id,estado:s?s.estado:(SX.e==="visitado"?"visitado":"pendiente"),val:s?s.val:0,items:s?s.fotos.map(f=>({...f})):[],orig:s?s.fotos.map(f=>f.path):[]};
@@ -1478,7 +1479,7 @@ const PT={edlg:{ok:()=>!$("e-fotobox").hidden,pick:fs=>ePick(fs[0]),msg:"emsg"},
 const openPT=()=>Object.keys(PT).find(k=>!$(k).hidden);
 const ptMsg=(k,t)=>{$(PT[k].msg).textContent=t;$(PT[k].msg).scrollIntoView({block:"nearest"})};
 function takeData(k,dt){const t=PT[k];const fs=clipImgs(dt),u=fs.length?"":clipUrl(dt);if(!fs.length&&!u)return false;
- if(!t.ok()){ptMsg(k,k==="sidlg"?"Ya hay 5 fotos, que es el máximo.":"Esta foto solo la puede cambiar quien administra.");return true}
+ if(!t.ok()){ptMsg(k,k==="sidlg"?`Ya hay ${MAXF} fotos, que es el máximo.`:"Esta foto solo la puede cambiar quien administra.");return true}
  if(fs.length){t.pick(fs);return true}
  ptMsg(k,"Trayendo la imagen…");urlBlob(u).then(b=>t.pick([b])).catch(()=>ptMsg(k,NOURL));return true}
 Object.keys(PT).forEach(k=>{const box=$(k).querySelector(".box");
