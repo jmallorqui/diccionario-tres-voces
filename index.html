@@ -289,6 +289,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 .sfoto .row{gap:2px 8px}.sfoto button{font-size:13px;min-height:32px;padding:2px 0}.sfoto .cov{display:inline-block;margin-top:4px;font-weight:700;color:var(--en)}
 .starin{display:flex;gap:2px}.starin button{border:0;background:transparent;font-size:30px;line-height:1;color:light-dark(#c9ced8,#3a4150);padding:4px 3px;min-height:44px}.starin button.on{color:#d79b00}
 #xf .fbox{max-width:960px}
+.box.drop{outline:3px dashed var(--ar);outline-offset:-10px;background:light-dark(#f3f9ff,#131c28)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -479,7 +480,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       <label for="rc-yt" class="mt">Videos de YouTube · un enlace por línea (opcional)</label><textarea class="t" id="rc-yt" rows="2" placeholder="https://youtu.be/…"></textarea>
       <label for="rc-not" class="mt">Nota (opcional)</label><textarea class="t" id="rc-not" rows="2" maxlength="2000"></textarea>
       <p class="note" id="rc-fotolock" hidden>Esta receta ya tiene foto. Solo quien administra puede cambiarla o quitarla.</p>
-      <div class="efoto" id="rc-fotobox"><span id="rc-img"></span><label class="up">Elegir foto<input type="file" id="rc-file" accept="image/*"></label><button type="button" class="del" id="rc-nofoto">Quitar foto</button></div>
+      <div class="efoto" id="rc-fotobox"><span id="rc-img"></span><label class="up">Elegir foto<input type="file" id="rc-file" accept="image/*"></label><button type="button" class="btn ghost sm" data-paste="rcdlg">Pegar foto</button><button type="button" class="del" id="rc-nofoto">Quitar foto</button><p class="note dhint" style="flex-basis:100%;margin:0"></p></div>
       <div class="wsrch" id="rc-wbox"><label for="rc-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="rc-wq" placeholder="nombre del plato"><select class="t" id="rc-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option></select><button type="button" class="btn ghost" id="rc-wgo">Buscar</button></div><div class="wgrid" id="rc-wres"></div></div>
       <p class="msg" id="rcmsg" role="status"></p>
       <div class="row end"><button type="button" class="btn ghost" id="rccancel">Cancelar</button><button class="btn" id="rcsave">Guardar</button></div>
@@ -507,7 +508,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       <label for="si-map" class="mt">Enlace de Google Maps (opcional)</label><input class="t" id="si-map" type="url" maxlength="600" placeholder="Si lo dejás vacío, se busca por el nombre y la ciudad">
       <span class="lblk mt">Fotos <small class="lbl" id="si-fn"></small></span>
       <div class="sfotos" id="si-fotos"></div>
-      <label class="up" id="si-addf">+ Añadir fotos<input type="file" id="si-file" accept="image/*" multiple></label>
+      <div class="row"><label class="up" id="si-addf">+ Añadir fotos<input type="file" id="si-file" accept="image/*" multiple></label><button type="button" class="btn ghost sm" id="si-paste" data-paste="sidlg">Pegar foto</button></div><p class="note dhint" style="margin-top:6px"></p>
       <p class="note" id="si-flock"></p>
       <p class="msg" id="simsg" role="status"></p>
       <div class="row end"><button type="button" class="btn ghost" id="sicancel">Cancelar</button><button class="btn" id="sisave">Guardar</button></div>
@@ -530,7 +531,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       <div class="g4" id="elangs"></div>
       <label for="e-nota" class="mt">Nota (opcional)</label><input class="t" id="e-nota" placeholder="uso, registro, aclaración…">
       <p class="note" id="e-fotolock" hidden>Esta palabra ya tiene foto. Solo quien administra puede cambiarla o quitarla.</p>
-      <div class="efoto" id="e-fotobox"><span id="e-img"></span><label class="up">Elegir foto<input type="file" id="e-file" accept="image/*"></label><button type="button" class="del" id="e-nofoto">Quitar foto</button></div>
+      <div class="efoto" id="e-fotobox"><span id="e-img"></span><label class="up">Elegir foto<input type="file" id="e-file" accept="image/*"></label><button type="button" class="btn ghost sm" data-paste="edlg">Pegar foto</button><button type="button" class="del" id="e-nofoto">Quitar foto</button><p class="note dhint" style="flex-basis:100%;margin:0"></p></div>
       <div class="wsrch" id="e-wbox"><label for="e-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="e-wq" placeholder="ej. strawberry"><select class="t" id="e-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="en">EN</option><option value="es">ES</option><option value="ca">CA</option></select><button type="button" class="btn ghost" id="e-wgo">Buscar</button></div><div class="wgrid" id="e-wres"></div></div>
       <p class="msg" id="emsg" role="status"></p>
       <div class="row end"><button type="button" class="btn ghost" id="ecancel">Cancelar</button><button class="btn" id="esave">Guardar</button></div>
@@ -612,7 +613,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-02-v13";
+const APPV="2026-12-02-v14";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -878,8 +879,9 @@ $("elangs").onclick=e=>{const a=e.target.closest(".addw");if(a){const wl=documen
  const x=e.target.closest(".xw");if(x){const wl=x.closest(".wlist");if(wl.children.length>1)x.parentElement.remove();else x.parentElement.querySelector("input").value=""}};
 $("ecancel").onclick=()=>$("edlg").hidden=true;
 $("e-nofoto").onclick=()=>{ENOFOTO=true;EFOTO=null;EWIKI=null;renderEImg("")};
-$("e-file").onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;$("emsg").textContent="Preparando foto…";
- try{EFOTO=await shrink(f);ENOFOTO=false;EWIKI=null;renderEImg(URL.createObjectURL(EFOTO));$("emsg").textContent=""}catch(e){$("emsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}};
+$("e-file").onchange=ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(f)ePick(f)};
+async function ePick(f){$("emsg").textContent="Preparando foto…";
+ try{EFOTO=await shrink(f);ENOFOTO=false;EWIKI=null;renderEImg(URL.createObjectURL(EFOTO));$("emsg").textContent=""}catch(e){$("emsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}}
 function shrink(file,M=900){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.82)};img.onerror=()=>{URL.revokeObjectURL(u);ko()};img.src=u})}
 $("eform").onsubmit=async ev=>{ev.preventDefault();if(dTarget)dict.stop();const old=EID?ENT.find(x=>x.id===EID):null;
  const palabras={},frases={},significados={};for(const l of (EB==="locos"?LOC:LK)){const w=[...document.querySelectorAll(`#elangs .wlist[data-l="${l}"] .ew`)].map(i=>i.value.trim()).filter(Boolean);if(w.length)palabras[l]=[...new Set(w)];const f=document.querySelector(`#elangs .ef[data-l="${l}"]`).value.trim();if(f&&EB==="puros")frases[l]=f;const g=document.querySelector(`#elangs .es2[data-l="${l}"]`).value.trim();if(g&&EB==="locos")significados[l]=g}
@@ -1393,8 +1395,9 @@ function openRecEdit(id){if(!canWrite)return openLogin();const r=id?REC.find(x=>
  $("rc-wq").value=r?r.nombre:"";$("rc-wl").value=OBY[$("rc-ori").value].w;$("rc-wres").innerHTML="";$("rcmsg").textContent="";$("rcsave").disabled=false;$("rcdlg").hidden=false;$("rcdlg").scrollTop=0;$("rc-nom").focus()}
 $("rccancel").onclick=()=>$("rcdlg").hidden=true;
 $("rc-nofoto").onclick=()=>{RCE.nofoto=true;RCE.foto=null;RCE.wiki=null;rcImg("")};
-$("rc-file").onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;$("rcmsg").textContent="Preparando foto…";
- try{RCE.foto=await shrink(f,1200);RCE.nofoto=false;RCE.wiki=null;rcImg(URL.createObjectURL(RCE.foto));$("rcmsg").textContent=""}catch(e){$("rcmsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}};
+$("rc-file").onchange=ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(f)rcPick(f)};
+async function rcPick(f){$("rcmsg").textContent="Preparando foto…";
+ try{RCE.foto=await shrink(f,1200);RCE.nofoto=false;RCE.wiki=null;rcImg(URL.createObjectURL(RCE.foto));$("rcmsg").textContent=""}catch(e){$("rcmsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}}
 $("rc-wgo").onclick=async()=>{const q=$("rc-wq").value.trim();if(!q)return;$("rc-wres").innerHTML='<p class="msg">Buscando…</p>';
  try{RCE.wres=await wikiSearch(q,$("rc-wl").value);$("rc-wres").innerHTML=RCE.wres.length?RCE.wres.map((r,i)=>`<button type="button" class="wpick" data-i="${i}"><img src="${esc(fotoUrl(r.url,true))}" alt=""><span>${esc(r.title)}</span></button>`).join(""):'<p class="msg">Sin resultados con foto. Probá con otra palabra o en otro idioma.</p>'}
  catch(e){$("rc-wres").innerHTML='<p class="msg">No se pudo buscar. ¿Hay conexión?</p>'}};
@@ -1429,13 +1432,14 @@ function siFotos(){const adm=!!(ME&&ME.admin),n=SE.items.length;
  $("si-fn").textContent=`${n} de 5`;
  $("si-fotos").innerHTML=SE.items.map((it,i)=>{const u=it.blob?it.url:fotoUrl(it.path),canDel=!!it.blob||adm;
   return `<div class="sfoto"><img src="${esc(u)}" alt="Foto ${i+1}">${i===0?'<span class="cov">Portada</span>':""}<div class="row">${i>0?`<button type="button" class="addw" data-cov="${i}">Hacer portada</button>`:""}${canDel?`<button type="button" class="del" data-fdel="${i}">Quitar</button>`:""}</div></div>`}).join("");
- $("si-addf").hidden=n>=5;
+ $("si-addf").hidden=n>=5;$("si-paste").hidden=n>=5;
  $("si-flock").textContent=n>=5?"Ya hay 5 fotos, que es el máximo."+(adm?" Quitá alguna para poner otra.":""):(!adm&&SE.items.some(it=>!it.blob)?"Las fotos ya guardadas solo las puede quitar quien administra.":"")}
 $("si-fotos").onclick=e=>{const c=e.target.closest("[data-cov]");if(c){const[it]=SE.items.splice(+c.dataset.cov,1);SE.items.unshift(it);siFotos();return}
  const d=e.target.closest("[data-fdel]");if(d){SE.items.splice(+d.dataset.fdel,1);siFotos()}};
-$("si-file").onchange=async ev=>{const fs=[...(ev.target.files||[])];ev.target.value="";if(!fs.length)return;const room=5-SE.items.length;$("simsg").textContent="Preparando fotos…";let bad=0;
+$("si-file").onchange=ev=>{const fs=[...(ev.target.files||[])];ev.target.value="";if(fs.length)siPick(fs)};
+async function siPick(fs){const room=5-SE.items.length;$("simsg").textContent="Preparando fotos…";let bad=0;
  for(const f of fs.slice(0,room)){try{const b=await shrink(f,1600);SE.items.push({blob:b,url:URL.createObjectURL(b)})}catch(e){bad++}}
- $("simsg").textContent=(fs.length>room?`Solo entran ${plural(room,"foto más","fotos más")} (máximo 5). `:"")+(bad?`No pude leer ${plural(bad,"imagen","imágenes")}.`:"");siFotos()};
+ $("simsg").textContent=(fs.length>room?`Solo entran ${plural(room,"foto más","fotos más")} (máximo 5). `:"")+(bad?`No pude leer ${plural(bad,"imagen","imágenes")}.`:"");siFotos()}
 async function getNombres(){if(NOMBRES)return NOMBRES;try{const r=await sb.rpc("nombres_miembros");if(!r.error&&Array.isArray(r.data))NOMBRES=r.data.map(x=>typeof x==="string"?x:x&&(x.nombres_miembros||x.nombre)).filter(x=>typeof x==="string").map(x=>x.slice(0,40))}catch(e){}return NOMBRES||(ME?[ME.nombre]:[])}
 async function openSitEdit(id){if(!canWrite)return openLogin();const s=id?SIT.find(x=>x.id===id):null;
  SE={id,estado:s?s.estado:(SX.e==="visitado"?"visitado":"pendiente"),val:s?s.val:0,items:s?s.fotos.map(f=>({...f})):[],orig:s?s.fotos.map(f=>f.path):[]};
@@ -1462,6 +1466,39 @@ $("siform").onsubmit=async ev=>{ev.preventDefault();const old=SE.id?SIT.find(x=>
   const gone=SE.orig.filter(p=>!fotos.some(f=>f.path===p));if(gone.length)sb.storage.from("fotos").remove(gone);
   await loadExtra();$("sidlg").hidden=true;if(!old){if(VIEW!=="tur")go("turismo");openX("si",id)}}
  catch(e){$("simsg").textContent="No se pudo guardar"+errText(e);$("sisave").disabled=false;if(SE.id&&!old)SE.orig=[]}};
+
+// pegar y arrastrar fotos
+const IMGT=/^image\//;
+function clipImgs(dt){const out=[];if(!dt)return out;for(const f of dt.files||[])if(IMGT.test(f.type))out.push(f);if(!out.length)for(const it of dt.items||[])if(it.kind==="file"&&IMGT.test(it.type)){const f=it.getAsFile();if(f)out.push(f)}return out}
+function clipUrl(dt){if(!dt)return "";const u=(dt.getData("text/uri-list")||"").split(/\r?\n/).map(x=>x.trim()).find(x=>x&&!x.startsWith("#"));if(u)return u;const m=(dt.getData("text/html")||"").match(/<img[^>]+src=["']([^"']+)/i);return m?m[1].replace(/&amp;/g,"&"):""}
+async function urlBlob(u){if(!/^(https:\/\/|data:image\/)/.test(u))throw 0;const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(!IMGT.test(b.type))throw 0;return b}
+const NOURL="No pude traer esa imagen desde la otra página (no lo permite). Probá así: botón derecho sobre la foto → «Copiar imagen», y pegala aquí con Ctrl+V. O guardala y arrastrá el archivo.";
+const NOCLIP="No hay ninguna foto copiada. En el ordenador: botón derecho sobre la foto → «Copiar imagen». En el móvil: mantené apretada la foto → «Copiar». Después tocá «Pegar foto».";
+const PT={edlg:{ok:()=>!$("e-fotobox").hidden,pick:fs=>ePick(fs[0]),msg:"emsg"},rcdlg:{ok:()=>!$("rc-fotobox").hidden,pick:fs=>rcPick(fs[0]),msg:"rcmsg"},sidlg:{ok:()=>!$("si-addf").hidden,pick:fs=>siPick(fs),msg:"simsg"}};
+const openPT=()=>Object.keys(PT).find(k=>!$(k).hidden);
+const ptMsg=(k,t)=>{$(PT[k].msg).textContent=t;$(PT[k].msg).scrollIntoView({block:"nearest"})};
+function takeData(k,dt){const t=PT[k];const fs=clipImgs(dt),u=fs.length?"":clipUrl(dt);if(!fs.length&&!u)return false;
+ if(!t.ok()){ptMsg(k,k==="sidlg"?"Ya hay 5 fotos, que es el máximo.":"Esta foto solo la puede cambiar quien administra.");return true}
+ if(fs.length){t.pick(fs);return true}
+ ptMsg(k,"Trayendo la imagen…");urlBlob(u).then(b=>t.pick([b])).catch(()=>ptMsg(k,NOURL));return true}
+Object.keys(PT).forEach(k=>{const box=$(k).querySelector(".box");
+ box.addEventListener("dragover",e=>{const ty=[...(e.dataTransfer.types||[])];if(ty.includes("Files")||((ty.includes("text/uri-list")||ty.includes("text/html"))&&!e.target.closest("input,textarea"))){e.preventDefault();box.classList.add("drop")}});
+ box.addEventListener("dragleave",e=>{if(!box.contains(e.relatedTarget))box.classList.remove("drop")});
+ box.addEventListener("drop",e=>{box.classList.remove("drop");if(!clipImgs(e.dataTransfer).length&&e.target.closest("input,textarea"))return;if(takeData(k,e.dataTransfer))e.preventDefault()})});
+["dragover","drop"].forEach(ev=>document.addEventListener(ev,e=>{if(openPT()&&!e.defaultPrevented&&[...(e.dataTransfer.types||[])].includes("Files"))e.preventDefault()}));
+document.addEventListener("paste",e=>{const k=openPT();if(!k)return;const dt=e.clipboardData;if(!dt)return;
+ if(clipImgs(dt).length){e.preventDefault();takeData(k,dt);return}
+ if(e.target.closest&&e.target.closest("input,textarea"))return;
+ const s=(dt.getData("text/plain")||"").trim();if(/^https:\/\/\S+$/.test(s)){e.preventDefault();if(!PT[k].ok())return takeData(k,dt);ptMsg(k,"Trayendo la imagen…");urlBlob(s).then(b=>PT[k].pick([b])).catch(()=>ptMsg(k,NOURL))}});
+async function pasteBtn(k){const t=PT[k];if(!t.ok())return;
+ if(!navigator.clipboard||!navigator.clipboard.read)return ptMsg(k,"Este navegador no deja pegar con el botón: usá Ctrl+V (⌘+V en Mac) con este cuadro abierto.");
+ try{const items=await navigator.clipboard.read(),fs=[];for(const it of items){const ty=it.types.find(x=>IMGT.test(x));if(ty)fs.push(await it.getType(ty))}
+  if(fs.length)return t.pick(k==="sidlg"?fs:[fs[0]]);
+  const tx=items.find(it=>it.types.includes("text/plain"));if(tx){const s=(await (await tx.getType("text/plain")).text()).trim();if(/^https:\/\/\S+$/.test(s)){ptMsg(k,"Trayendo la imagen…");try{return t.pick([await urlBlob(s)])}catch(e){return ptMsg(k,NOURL)}}}
+  ptMsg(k,NOCLIP)}catch(e){ptMsg(k,e&&e.name==="NotAllowedError"?"El navegador no dio permiso para leer lo copiado. Probá con Ctrl+V (⌘+V en Mac).":NOCLIP)}}
+document.querySelectorAll("[data-paste]").forEach(b=>b.onclick=()=>pasteBtn(b.dataset.paste));
+const TOUCH=matchMedia("(pointer:coarse)").matches;
+document.querySelectorAll(".dhint").forEach(p=>p.textContent=TOUCH?"También podés copiar una foto (de la galería, WhatsApp o una web) y tocar «Pegar foto».":"También podés arrastrar una foto hasta este cuadro, o copiarla y pegarla con Ctrl+V (⌘+V en Mac).");
 
 function extraSearch(q){if(!XLOADED||XERR||!q)return{n:0,h:""};const R=REC.filter(r=>norm(r.nombre).includes(q)||norm(r.ing).includes(q)).sort((a,b)=>(norm(b.nombre).includes(q))-(norm(a.nombre).includes(q))||a.nombre.localeCompare(b.nombre,"es")),T=SIT.filter(s=>norm([s.nombre,s.ciudad,s.pais].join(" ")).includes(q)).sort((a,b)=>sitKey(b)-sitKey(a));
  let h="";if(R.length)h+=`<h3 class="gh">Recetas de cocina<small>${R.length}</small></h3><div class="list">${R.map(recRow).join("")}</div>`;if(T.length)h+=`<h3 class="gh">Turismo<small>${T.length}</small></h3><div class="list">${T.map(sitRow).join("")}</div>`;return{n:R.length+T.length,h}}
