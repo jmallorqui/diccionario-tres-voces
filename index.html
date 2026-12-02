@@ -246,6 +246,49 @@ h2{font:700 32px/1.05 Newsreader,Georgia,serif;margin:0 0 6px}
 body.nowrite .rec,body.nowrite .wonly{display:none!important}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 @media(max-width:600px){.acct{position:static;margin-bottom:14px}}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.xtools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:6px}
+.xtools input.t{flex:1;min-width:200px;max-width:440px}
+.xitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto 24px;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 4px}
+.xitem:hover{background:var(--panel)}
+.xitem .th{width:56px;height:56px;border-radius:12px}
+.xn{display:block;font:700 19px/1.25 Newsreader,Georgia,serif;overflow-wrap:anywhere}
+.xs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--mute);margin-top:3px}
+.otag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.otag.ar{background:var(--arbg);color:var(--ar)}.otag.ca{background:var(--cabg);color:light-dark(#7a5a00,#f6c933)}.otag.es{background:var(--esbg);color:var(--es)}.otag.en{background:var(--enbg);color:var(--en)}
+.stpill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.stpill.v{background:var(--enbg);color:var(--en)}.stpill.p{border:1px solid var(--line);color:var(--mute)}
+.stars{color:#d79b00;letter-spacing:1px;font-size:15px;white-space:nowrap}
+.xwarn{background:var(--esbg);color:var(--ink);border-radius:12px;padding:14px 16px}
+.xhero{width:100%;max-height:420px;object-fit:cover;border-radius:14px;display:block;background:var(--panel)}
+.xt{font:700 clamp(28px,4vw,40px)/1.1 Newsreader,Georgia,serif;margin:16px 0 8px}
+.xmeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--mute);font-size:15px}.xmeta b{color:var(--ink);font-weight:600}
+.rcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;margin-top:24px}
+@media(max-width:760px){.rcols{grid-template-columns:minmax(0,1fr)}}
+.h3x,.rcols h3{font:700 22px/1.2 Newsreader,Georgia,serif;margin:0 0 10px}
+.ingl{margin:0;padding-left:20px}.ingl li{padding:5px 0;border-bottom:1px solid var(--line)}
+.ingl li.isub{list-style:none;margin-left:-20px;font-weight:700;border:0;padding-top:12px}
+.pasl{margin:0;padding:0;list-style:none;counter-reset:p}.pasl li{counter-increment:p;position:relative;padding:2px 0 16px 42px}
+.pasl li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.mt2{margin-top:26px}
+.ytl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ytl a{display:block;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden}.ytl a:hover{border-color:var(--ink)}
+.ytl img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.ytl span{display:block;padding:8px 10px;font-size:14px;font-weight:600}
+.xnote{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:22px;white-space:pre-wrap}
+.xby{font-size:13px;color:var(--mute);margin:18px 0 0}
+.gal{display:grid;gap:8px}
+.gal .gm{width:100%;max-height:min(62vh,560px);object-fit:contain;background:#0b0d12;border-radius:14px;display:block}
+.gthumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.gthumbs button{flex:none;width:72px;height:72px;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--panel)}
+.gthumbs button[aria-current=true]{border-color:var(--ink)}.gthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.xinfo{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:18px 0;font-size:15px}.xinfo dt{color:var(--mute)}.xinfo dd{margin:0}
+.lblk{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.sfotos{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 10px}
+.sfoto{width:104px;font-size:12px}.sfoto img{width:104px;height:104px;object-fit:cover;border-radius:10px;display:block;background:var(--panel)}
+.sfoto .row{gap:2px 8px}.sfoto button{font-size:13px;min-height:32px;padding:2px 0}.sfoto .cov{display:inline-block;margin-top:4px;font-weight:700;color:var(--en)}
+.starin{display:flex;gap:2px}.starin button{border:0;background:transparent;font-size:30px;line-height:1;color:light-dark(#c9ced8,#3a4150);padding:4px 3px;min-height:44px}.starin button.on{color:#d79b00}
+#xf .fbox{max-width:960px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -300,6 +343,26 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <circle cx="200" cy="56" r="14" fill="#c8102e" stroke="#fff" stroke-width="1.5"/><text x="200" y="60" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#fff">+18</text>
 <text x="162" y="117" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#2b7cc4">AR</text>
 </svg><span>Sinónimos locos<small id="n-locos"></small></span></button>
+      <button type="button" data-b="recetas"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+<g stroke="#9aa3b2" stroke-width="2" fill="none" stroke-linecap="round"><path d="M96 34c-6-7 6-11 0-18"/><path d="M110 31c-6-7 6-11 0-18"/><path d="M124 34c-6-7 6-11 0-18"/></g>
+<path d="M60 52 h10 M150 52 h10" stroke="#9c4a26" stroke-width="6" stroke-linecap="round"/>
+<path d="M68 46 C70 78 86 92 110 92 C134 92 150 78 152 46 Z" fill="#c8693a"/>
+<ellipse cx="110" cy="46" rx="42" ry="8" fill="#9c4a26"/><ellipse cx="110" cy="46" rx="36" ry="5.5" fill="#e8a33d"/>
+<g fill="#d9363e"><circle cx="98" cy="45" r="3"/><circle cx="116" cy="47" r="3"/></g><circle cx="107" cy="44" r="2.5" fill="#2f9e5b"/>
+<path d="M8 112 Q34 72 60 112 Z" fill="#e9b35f"/><path d="M10 110 Q34 74 58 110" fill="none" stroke="#c98d3b" stroke-width="5" stroke-dasharray="3 2.5"/>
+<path d="M162 104 h50 l-5 10 h-40 Z" fill="#c8693a"/><ellipse cx="187" cy="104" rx="25" ry="6" fill="#e8a33d"/><ellipse cx="183" cy="103" rx="8" ry="2" fill="#b86f12"/>
+<rect x="2" y="10" width="80" height="22" rx="11" fill="#74acdf"/><text x="42" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#0b2a45">empanadas</text>
+<rect x="140" y="10" width="78" height="22" rx="11" fill="#f1bf00"/><text x="179" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#3a2c00">escalivada</text>
+</svg><span>Recetas de cocina<small id="n-recetas"></small></span></button>
+      <button type="button" data-b="turismo"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+<path d="M58 34 L94 26 L130 34 L166 26 L166 100 L130 108 L94 100 L58 108 Z" fill="#e4efe1" stroke="#9aa3b2" stroke-width="1.2"/>
+<path d="M94 26 V100 M130 34 V108" stroke="#9aa3b2" stroke-width="1.2"/>
+<path d="M70 96 C84 76 98 92 110 72 S136 60 148 52" fill="none" stroke="#c8102e" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
+<circle cx="70" cy="96" r="4.5" fill="#2b7cc4" stroke="#fff" stroke-width="1.5"/>
+<path d="M148 16 c-9 0-15 7-15 14 0 10 15 23 15 23 s15-13 15-23 c0-7-6-14-15-14z" fill="#c8102e"/><circle cx="148" cy="30" r="5" fill="#fff"/>
+<rect x="2" y="10" width="84" height="22" rx="11" fill="#fff" stroke="#141925" stroke-width="1.2"/><text x="44" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#141925">queremos ir</text>
+<rect x="150" y="88" width="66" height="22" rx="11" fill="#1f8a5b"/><text x="183" y="103" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">visitado ✓</text>
+</svg><span>Turismo<small id="n-turismo"></small></span></button>
     </div>
       <div class="hcards">
         <button type="button" class="hcard" id="hchat"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="htx"><b>Chat</b><small id="hchatsub">Para hablar entre todos</small></span><b class="badge" id="hchatbadge" hidden></b></button>
@@ -322,6 +385,24 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
   <div class="wrap">
     <div class="lhead"><button type="button" class="btn ghost sm" data-home>← Inicio</button><h2 class="sth">Estadísticas</h2></div>
     <div id="stats"></div>
+  </div>
+</section>
+
+<section class="band" id="recv" hidden>
+  <div class="wrap">
+    <div class="lhead"><button type="button" class="btn ghost sm" data-home>← Inicio</button><h2 class="sth">Recetas de cocina</h2></div>
+    <div class="xtools"><input class="t" id="rq" type="search" autocomplete="off" placeholder="Buscar receta o ingrediente" aria-label="Buscar receta o ingrediente"><div class="bar" id="rorig"></div></div>
+    <div class="tools"><p class="count" id="rcount"></p><div class="row"><button type="button" class="btn ghost sm" id="rwiki" hidden>Poner fotos de Wikipedia</button><button type="button" class="btn wonly" id="rnew">+ Añadir receta</button></div></div>
+    <p class="msg" id="rwmsg" role="status"></p>
+    <div id="rlist"></div>
+  </div>
+</section>
+<section class="band" id="turv" hidden>
+  <div class="wrap">
+    <div class="lhead"><button type="button" class="btn ghost sm" data-home>← Inicio</button><h2 class="sth">Turismo</h2></div>
+    <div class="xtools"><input class="t" id="tq" type="search" autocomplete="off" placeholder="Buscar sitio, ciudad o país" aria-label="Buscar sitio, ciudad o país"><div class="bar" id="test"></div></div>
+    <div class="tools"><p class="count" id="tcount"></p><button type="button" class="btn wonly" id="tnew">+ Añadir sitio</button></div>
+    <div id="tlistx"></div>
   </div>
 </section>
 
@@ -378,6 +459,61 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <div class="upd" id="upd" role="status" hidden><span>Hay una versión nueva de la app</span><button type="button" class="btn sm" id="updbtn">Actualizar</button></div>
 <div class="ficha" id="ficha" hidden><div class="fbox" role="dialog" aria-modal="true" aria-label="Ficha de la palabra" id="fbox"></div></div>
+
+<div class="ficha" id="xf" hidden><div class="fbox" role="dialog" aria-modal="true" aria-label="Ficha" id="xbox"></div></div>
+<div class="dlg" id="rcdlg" hidden>
+  <div class="box wide" role="dialog" aria-modal="true" aria-labelledby="rct">
+    <h3 id="rct">Receta</h3>
+    <form id="rcform" novalidate>
+      <div class="g4">
+        <div><label for="rc-nom">Nombre del plato</label><input class="t" id="rc-nom" maxlength="120"></div>
+        <div><label for="rc-ori">Origen</label><select class="t" id="rc-ori"></select></div>
+      </div>
+      <p class="note" id="rc-lhint" style="margin-top:6px"></p>
+      <div class="g4 mt">
+        <div><label for="rc-rac">Raciones</label><input class="t" id="rc-rac" maxlength="60"></div>
+        <div><label for="rc-tie">Tiempo</label><input class="t" id="rc-tie" maxlength="60"></div>
+      </div>
+      <label for="rc-ing" class="mt">Ingredientes · uno por línea</label><textarea class="t" id="rc-ing" rows="8" maxlength="6000"></textarea>
+      <label for="rc-pas" class="mt">Preparación · un paso por línea</label><textarea class="t" id="rc-pas" rows="8" maxlength="12000"></textarea>
+      <label for="rc-yt" class="mt">Videos de YouTube · un enlace por línea (opcional)</label><textarea class="t" id="rc-yt" rows="2" placeholder="https://youtu.be/…"></textarea>
+      <label for="rc-not" class="mt">Nota (opcional)</label><textarea class="t" id="rc-not" rows="2" maxlength="2000"></textarea>
+      <p class="note" id="rc-fotolock" hidden>Esta receta ya tiene foto. Solo quien administra puede cambiarla o quitarla.</p>
+      <div class="efoto" id="rc-fotobox"><span id="rc-img"></span><label class="up">Elegir foto<input type="file" id="rc-file" accept="image/*"></label><button type="button" class="del" id="rc-nofoto">Quitar foto</button></div>
+      <div class="wsrch" id="rc-wbox"><label for="rc-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="rc-wq" placeholder="nombre del plato"><select class="t" id="rc-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option></select><button type="button" class="btn ghost" id="rc-wgo">Buscar</button></div><div class="wgrid" id="rc-wres"></div></div>
+      <p class="msg" id="rcmsg" role="status"></p>
+      <div class="row end"><button type="button" class="btn ghost" id="rccancel">Cancelar</button><button class="btn" id="rcsave">Guardar</button></div>
+    </form>
+  </div>
+</div>
+<div class="dlg" id="sidlg" hidden>
+  <div class="box wide" role="dialog" aria-modal="true" aria-labelledby="sit">
+    <h3 id="sit">Sitio</h3>
+    <form id="siform" novalidate>
+      <label for="si-nom">Nombre del sitio</label><input class="t" id="si-nom" maxlength="120" placeholder="ej. Glaciar Perito Moreno">
+      <div class="g4 mt">
+        <div><label for="si-ciu">Ciudad o zona</label><input class="t" id="si-ciu" maxlength="80" placeholder="ej. El Calafate"></div>
+        <div><label for="si-pai">País</label><input class="t" id="si-pai" maxlength="80" placeholder="ej. Argentina" list="si-paises"><datalist id="si-paises"></datalist></div>
+      </div>
+      <div class="seg mt" id="si-est"><button type="button" data-e="visitado">Ya fuimos</button><button type="button" data-e="pendiente">Queremos ir</button></div>
+      <div id="si-vis">
+        <div class="g4">
+          <div><label for="si-fec">Fecha (aunque sea aproximada)</label><input class="t" id="si-fec" type="date"></div>
+          <div><span class="lblk">Quién fue</span><div class="ck" id="si-quien"></div><input class="t mt" id="si-otros" maxlength="200" placeholder="Otras personas, separadas por comas" aria-label="Otras personas que fueron"></div>
+        </div>
+        <span class="lblk mt">Valoración</span><div class="starin" id="si-val" role="group" aria-label="Valoración"></div>
+      </div>
+      <label for="si-not" class="mt">Nota</label><textarea class="t" id="si-not" rows="3" maxlength="3000"></textarea>
+      <label for="si-map" class="mt">Enlace de Google Maps (opcional)</label><input class="t" id="si-map" type="url" maxlength="600" placeholder="Si lo dejás vacío, se busca por el nombre y la ciudad">
+      <span class="lblk mt">Fotos <small class="lbl" id="si-fn"></small></span>
+      <div class="sfotos" id="si-fotos"></div>
+      <label class="up" id="si-addf">+ Añadir fotos<input type="file" id="si-file" accept="image/*" multiple></label>
+      <p class="note" id="si-flock"></p>
+      <p class="msg" id="simsg" role="status"></p>
+      <div class="row end"><button type="button" class="btn ghost" id="sicancel">Cancelar</button><button class="btn" id="sisave">Guardar</button></div>
+    </form>
+  </div>
+</div>
 
 <div class="dlg" id="edlg" hidden>
   <div class="box wide" role="dialog" aria-modal="true" aria-labelledby="et">
@@ -476,7 +612,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-02-v12";
+const APPV="2026-12-02-v13";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -559,9 +695,9 @@ function render(){if(!loaded)return;renderFilters();renderHome();const q=norm(S.
  $("home").hidden=!home||srch;$("listv").hidden=home&&!srch;$("listv").classList.toggle("smode",srch);syncSeg();
  if(home&&!srch)return;
  if(srch){const groups=["puros","locos"].map(b=>({b,rows:ENT.filter(e=>e.bloque===b).map(e=>({e,...score(e,q,true)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s)}));
-  const tot=groups.reduce((n,g)=>n+g.rows.length,0);$("count").textContent=`${tot} resultado${tot===1?"":"s"} para «${S.q}»`;
-  if(!tot){$("res").innerHTML=`<div class="empty">No encontré «${esc(S.q)}» en el diccionario.${canWrite?`<div class="row mt"><button class="btn" data-prop>Buscar en internet y proponer</button><button class="addw" data-addq>o añadirla a mano</button></div>`:""}</div>`;S.auto=false;return}
-  $("res").innerHTML=groups.filter(g=>g.rows.length).map(g=>`<h3 class="gh">${g.b==="puros"?"Sinónimos puros":"Sinónimos locos"}<small>${g.rows.length}</small></h3><div class="list">${g.rows.map(r=>rowHTML(r.e)).join("")}</div>`).join("");
+  const tot=groups.reduce((n,g)=>n+g.rows.length,0),XS=extraSearch(q);$("count").textContent=`${tot+XS.n} resultado${tot+XS.n===1?"":"s"} para «${S.q}»`;
+  if(!tot){$("res").innerHTML=`<div class="empty">No encontré «${esc(S.q)}» en el diccionario.${canWrite?`<div class="row mt"><button class="btn" data-prop>Buscar en internet y proponer</button><button class="addw" data-addq>o añadirla a mano</button></div>`:""}</div>`+XS.h;S.auto=false;return}
+  $("res").innerHTML=groups.filter(g=>g.rows.length).map(g=>`<h3 class="gh">${g.b==="puros"?"Sinónimos puros":"Sinónimos locos"}<small>${g.rows.length}</small></h3><div class="list">${g.rows.map(r=>rowHTML(r.e)).join("")}</div>`).join("")+XS.h;
   if(S.auto&&S.target&&tot===1)openFicha(groups.find(g=>g.rows.length).rows[0].e.id);S.auto=false;return}
  const so=SO();let rows=ENT.filter(e=>e.bloque===S.bloque&&(S.bloque==="locos"||S.tema==="all"||(S.tema==="none"?!e.temaId:String(e.temaId)===S.tema)));
  if(q)rows=rows.map(e=>({e,...score(e,q)})).filter(x=>x.s>0);else rows=rows.map(e=>({e,s:0}));
@@ -580,7 +716,7 @@ function render(){if(!loaded)return;renderFilters();renderHome();const q=norm(S.
 $("count").onclick=e=>{if(e.target.closest("[data-untarget]")){S.target=null;render()}};
 $("q").addEventListener("input",()=>{S.q=$("q").value;if(!S.q)S.target=null;render()});
 $("sform").onsubmit=e=>{e.preventDefault();runVoiceLike($("q").value)};
-$("res").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openFicha(o.dataset.open);if(e.target.closest("[data-prop]"))return openProp(S.q);if(e.target.closest("[data-addq]"))openEdit(null,S.q)};
+$("res").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openFicha(o.dataset.open);const xo=e.target.closest("[data-x]");if(xo)return openX(xo.dataset.x,xo.dataset.id);if(e.target.closest("[data-prop]"))return openProp(S.q);if(e.target.closest("[data-addq]"))openEdit(null,S.q)};
 $("nueva").onclick=()=>openEdit(null,"");
 function runVoiceLike(t){let s=norm(t),target=null;
  const tg=[["ca",/\b(en )?(catalan|catala)\b/],["en",/\b(en )?(ingles|english)\b/],["es",/\b(en )?(espana|espanol de espana|castellano de espana|peninsular)\b/],["ar",/\b(en )?(argentina|argentino|castellano argentino)\b/]];
@@ -591,12 +727,13 @@ function runVoiceLike(t){let s=norm(t),target=null;
 // navegación: inicio, listas, chat, estadísticas
 function go(r,push=true){r=r||"";
  if(r==="puros"||r==="locos"){if(VIEW!=="dic")setView("dic");const ch=S.screen!=="list"||S.bloque!==r;S.bloque=r;S.screen="list";S.q="";$("q").value="";S.target=null;render();if(ch)window.scrollTo(0,0)}
+ else if(r==="recetas"||r==="turismo"){setView(r==="recetas"?"rec":"tur");window.scrollTo(0,0)}
  else if(["chat","stats","aj","tem","per","reg"].includes(r)){if(r==="chat"&&!ME)return go("",push);if(["aj","tem","per","reg"].includes(r)&&!(ME&&ME.admin))return go("",push);setView(r);window.scrollTo(0,0)}
  else{r="";if(VIEW!=="dic")setView("dic");S.screen="home";S.q="";$("q").value="";S.target=null;render();window.scrollTo(0,0)}
  if(push){const h=r?"#"+r:"";if(location.hash!==h)history.pushState({r:r||"inicio"},"",h||location.pathname)}}
 function renderHome(){for(const b of ["puros","locos"])$("n-"+b).textContent=ENT.filter(e=>e.bloque===b).length+" palabras";
  let nv=0;for(const k in VOC)nv+=Object.keys(VOC[k]).length;$("hstatsub").textContent=`${ENT.length} palabras · ${nv} voces`;
- $("hchatsub").textContent=ME?"Para hablar entre todos":"Entrá para chatear"}
+ $("hchatsub").textContent=ME?"Para hablar entre todos":"Entrá para chatear";homeExtra()}
 const ago=t=>{const d=(Date.now()-t)/1000;if(d<90)return "hace un momento";if(d<3600)return `hace ${Math.round(d/60)} min`;if(d<86400)return `hace ${Math.round(d/3600)} h`;if(d<86400*30)return `hace ${Math.round(d/86400)} días`;return new Date(t).toLocaleDateString("es",{day:"numeric",month:"short"})};
 function bars(rows,max){return rows.map(r=>`<div class="brow"><span>${r.lab}</span><span class="bar2"><i style="width:${max?Math.max(2,Math.round(r.n/max*100)):0}%;background:${r.col||"var(--ink)"}"></i></span><span class="v">${r.txt??r.n}</span></div>`).join("")}
 function renderStats(){if(!loaded)return;const P=ENT.filter(e=>e.bloque==="puros"),LO=ENT.filter(e=>e.bloque==="locos");
@@ -608,16 +745,16 @@ function renderStats(){if(!loaded)return;const P=ENT.filter(e=>e.bloque==="puros
  const tem=TEMAS.map(t=>({lab:esc(t.nombre),n:P.filter(e=>e.temaId===t.id).length})).filter(r=>r.n);
  const last=all.filter(v=>KM[v.k]).sort((a,b)=>b.t-a.t).slice(0,8);
  const lastE=[...ENT].sort((a,b)=>b.t-a.t).slice(0,6);
- $("stats").innerHTML=`<div class="kpis"><div class="kpi"><b>${P.length}</b><span>sinónimos puros</span></div><div class="kpi"><b>${LO.length}</b><span>sinónimos locos</span></div><div class="kpi"><b>${all.length}</b><span>voces grabadas</span></div><div class="kpi"><b>${ENT.filter(e=>e.foto).length}</b><span>fotos</span></div><div class="kpi"><b>${ENT.filter(e=>e.video).length}</b><span>videos</span></div></div>
+ $("stats").innerHTML=`<div class="kpis"><div class="kpi"><b>${P.length}</b><span>sinónimos puros</span></div><div class="kpi"><b>${LO.length}</b><span>sinónimos locos</span></div><div class="kpi"><b>${all.length}</b><span>voces grabadas</span></div><div class="kpi"><b>${ENT.filter(e=>e.foto).length}</b><span>fotos</span></div><div class="kpi"><b>${ENT.filter(e=>e.video).length}</b><span>videos</span></div>${XLOADED&&!XERR?`<div class="kpi"><b>${REC.length}</b><span>recetas</span></div><div class="kpi"><b>${SIT.filter(s=>s.estado==="visitado").length}</b><span>sitios visitados</span></div><div class="kpi"><b>${SIT.filter(s=>s.estado!=="visitado").length}</b><span>sitios por visitar</span></div>`:""}</div>
  <div class="sgrid">
  <div class="sbox"><h3>Voces de cada persona</h3>${perR.length?bars(perR,Math.max(...perR.map(r=>r.n))):'<p class="msg">Todavía no hay voces grabadas.</p>'}</div>
  <div class="sbox"><h3>Sinónimos puros con voz nuestra</h3>${bars(LANGS.map(l=>cov(P,l.k)),1)}<p class="note">Palabras de cada idioma que ya tienen al menos una voz grabada por vosotros.</p></div>
  <div class="sbox"><h3>Sinónimos locos con voz nuestra</h3>${bars(LOC.map(l=>cov(LO,l)),1)}</div>
  <div class="sbox"><h3>Palabras por tema</h3>${tem.length?bars(tem,Math.max(...tem.map(r=>r.n))):'<p class="msg">Sin temas.</p>'}</div>
  <div class="sbox"><h3>Últimas grabaciones</h3>${last.length?`<ul class="lastl">${last.map(v=>`<li><button type="button" data-st="${esc(KM[v.k])}"><span><b style="color:${pcol(v.p)}">${esc(v.p)}</b> · «${esc((v.palabra||"").slice(0,40))}» <small>${esc((LBY[v.lang]||{tag:""}).tag)}</small></span><small>${esc(ago(v.t))}</small></button></li>`).join("")}</ul>`:'<p class="msg">Todavía no hay grabaciones.</p>'}</div>
- <div class="sbox"><h3>Últimas palabras añadidas</h3><ul class="lastl">${lastE.map(e=>`<li><button type="button" data-st="${esc(e.id)}"><span>«${esc(headWord(e,"es"))}» <small>${e.bloque==="locos"?"loco":"puro"}</small></span><small>${esc(ago(e.t))}</small></button></li>`).join("")}</ul></div>
+ ${statsExtra()}<div class="sbox"><h3>Últimas palabras añadidas</h3><ul class="lastl">${lastE.map(e=>`<li><button type="button" data-st="${esc(e.id)}"><span>«${esc(headWord(e,"es"))}» <small>${e.bloque==="locos"?"loco":"puro"}</small></span><small>${esc(ago(e.t))}</small></button></li>`).join("")}</ul></div>
  </div>`}
-$("stats").onclick=e=>{const b=e.target.closest("[data-st]");if(b)openFicha(b.dataset.st)};
+$("stats").onclick=e=>{const x=e.target.closest("[data-x]");if(x)return openX(x.dataset.x,x.dataset.id);const b=e.target.closest("[data-st]");if(b)openFicha(b.dataset.st)};
 
 // ficha
 let FID=null;
@@ -642,7 +779,7 @@ function toggleFrase(k,on){const b=document.querySelector(`#fbox [data-fr="${k}"
 function openFicha(id,push=true){FID=id;renderFicha();$("ficha").hidden=false;document.body.style.overflow="hidden";if(push&&location.hash!=="#p-"+id)history.pushState({f:id},"","#p-"+id);setTimeout(()=>{const b=$("fback");b&&b.focus()},0)}
 let SKIPPOP=false;
 function closeFicha(fromPop){FID=null;$("ficha").hidden=true;document.body.style.overflow="";stopAll();if(!fromPop&&location.hash.startsWith("#p-")){if(history.state&&history.state.f){SKIPPOP=true;history.back()}else history.replaceState(null,"",location.pathname)}}
-window.addEventListener("popstate",()=>{if(SKIPPOP){SKIPPOP=false;return}const h=location.hash,m=h.match(/^#p-(.+)$/);if(m&&ENT.some(e=>e.id===m[1])){openFicha(m[1],false);return}if(FID){closeFicha(true);return}go(h.slice(1),false)});
+window.addEventListener("popstate",()=>{if(SKIPPOP){SKIPPOP=false;return}const h=location.hash,m=h.match(/^#p-(.+)$/);if(m&&ENT.some(e=>e.id===m[1])){openFicha(m[1],false);return}const xm=h.match(/^#(rc|si)-(\d+)$/);if(xm&&xfind(xm[1],xm[2])){openX(xm[1],xm[2],false);return}if(XF){closeX(true);return}if(FID){closeFicha(true);return}go(h.slice(1),false)});
 $("ficha").onclick=e=>{if(e.target===$("ficha"))return closeFicha();
  if(e.target.closest("#fback"))return closeFicha();
  if(e.target.closest("#fedit"))return openEdit(FID);
@@ -743,7 +880,7 @@ $("ecancel").onclick=()=>$("edlg").hidden=true;
 $("e-nofoto").onclick=()=>{ENOFOTO=true;EFOTO=null;EWIKI=null;renderEImg("")};
 $("e-file").onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;$("emsg").textContent="Preparando foto…";
  try{EFOTO=await shrink(f);ENOFOTO=false;EWIKI=null;renderEImg(URL.createObjectURL(EFOTO));$("emsg").textContent=""}catch(e){$("emsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}};
-function shrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const M=900,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.82)};img.onerror=()=>{URL.revokeObjectURL(u);ko()};img.src=u})}
+function shrink(file,M=900){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{const s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),"image/jpeg",.82)};img.onerror=()=>{URL.revokeObjectURL(u);ko()};img.src=u})}
 $("eform").onsubmit=async ev=>{ev.preventDefault();if(dTarget)dict.stop();const old=EID?ENT.find(x=>x.id===EID):null;
  const palabras={},frases={},significados={};for(const l of (EB==="locos"?LOC:LK)){const w=[...document.querySelectorAll(`#elangs .wlist[data-l="${l}"] .ew`)].map(i=>i.value.trim()).filter(Boolean);if(w.length)palabras[l]=[...new Set(w)];const f=document.querySelector(`#elangs .ef[data-l="${l}"]`).value.trim();if(f&&EB==="puros")frases[l]=f;const g=document.querySelector(`#elangs .es2[data-l="${l}"]`).value.trim();if(g&&EB==="locos")significados[l]=g}
  const nl=Object.keys(palabras).length;if(EB==="locos"&&old&&old.bloque==="locos")for(const l of LK){if(LOC.includes(l))continue;if(words(old,l).length)palabras[l]=words(old,l);if(old.sig[l])significados[l]=old.sig[l]}
@@ -959,12 +1096,12 @@ async function loadAll(){const[a,b,t]=await Promise.all([sb.from("entradas").sel
  const AS={};a.data.forEach(v=>{const o=v.audios&&typeof v.audios==="object"?v.audios:{};for(const k in o){const u=o[k]&&o[k].url;if(WIKI_OK(u))AS[String(k)]=u}});AUDSTD=AS;
  const vv={};b.data.forEach(v=>{const k=str(v.clave),p=str(v.persona);if(!k||!p)return;(vv[k]=vv[k]||{})[p]={palabra:str(v.palabra,300),lang:str(v.lang,2),archivo:str(v.archivo),t:Date.parse(v.updated_at)||0}});VOC=vv;
  loaded=true;render();if(FID)renderFicha();if(VIEW==="stats")renderStats();if(ME&&ME.admin)renderTemas();
- const m=location.hash.match(/^#p-(.+)$/);if(m&&!FID&&ENT.some(e=>e.id===m[1]))openFicha(m[1],false)}
+ const m=location.hash.match(/^#p-(.+)$/);if(m&&!FID&&ENT.some(e=>e.id===m[1]))openFicha(m[1],false);loadExtra()}
 async function loadMe(){ME=null;
  if(session){const r=await sb.from("miembros").select("*").eq("email",(session.user.email||"").toLowerCase()).maybeSingle();
   if(r.data)ME={nombre:str(r.data.nombre,30),lenguas:Array.isArray(r.data.lenguas)?r.data.lenguas:[],admin:!!r.data.admin}}
  if(!ME&&chatOn)chatStop();
- canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!ME;document.querySelectorAll("#nav .adminonly").forEach(b=>b.hidden=!adm);if(!ME||(!adm&&VIEW!=="chat"))setView("dic");if(adm)loadPeople();chatStart()}
+ canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!ME;document.querySelectorAll("#nav .adminonly").forEach(b=>b.hidden=!adm);if((!ME&&VIEW==="chat")||(!adm&&["aj","tem","per","reg"].includes(VIEW)))setView("dic");if(adm)loadPeople();chatStart()}
 async function loadAjustes(){const r=await sb.from("ajustes").select("*").eq("id",1).maybeSingle();
  AJ={publico:!(r.data&&r.data.publico===false),ocultar_standard:!(r.data&&r.data.ocultar_standard===false)};
  document.querySelectorAll("[name=pub]").forEach(x=>x.checked=(x.value==="1")===AJ.publico);$("ocstd").checked=AJ.ocultar_standard;gate()}
@@ -1007,7 +1144,7 @@ $("lform").onsubmit=async e=>{e.preventDefault();const email=$("lmail").value.tr
 // pestañas de administración
 let VIEW="dic";
 function setView(v){VIEW=v;document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- const other=v!=="dic",adm=["aj","tem","per","reg"].includes(v);document.body.classList.toggle("chatview",v==="chat");$("admin").hidden=!adm;$("chatv").hidden=v!=="chat";$("statsv").hidden=v!=="stats";if(v==="stats")renderStats();document.body.classList.toggle("admview",other);["aj","tem","per","reg"].forEach(k=>$("v-"+k).hidden=k!==v);if(v==="reg")loadReg();
+ const other=v!=="dic",adm=["aj","tem","per","reg"].includes(v);document.body.classList.toggle("chatview",v==="chat");$("admin").hidden=!adm;$("chatv").hidden=v!=="chat";$("statsv").hidden=v!=="stats";$("recv").hidden=v!=="rec";$("turv").hidden=v!=="tur";if(v==="rec")renderRec();if(v==="tur")renderTur();if(v==="stats")renderStats();document.body.classList.toggle("admview",other);["aj","tem","per","reg"].forEach(k=>$("v-"+k).hidden=k!==v);if(v==="reg")loadReg();
  if(other&&FID)closeFicha();if(v==="tem")renderTemas();if(v==="per")loadPeople();if(v==="chat")chatOpen()}
 $("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v==="dic"?"":b.dataset.v)};
 // administración: ajustes
@@ -1069,7 +1206,7 @@ $("pform").onsubmit=async e=>{e.preventDefault();const nombre=$("p-nom").value.t
  if(r.error)return pmsg(/duplicate|unique/i.test(r.error.message)?"Ya existe una persona con ese nombre o ese email.":"No se pudo añadir"+errText(r.error));
  $("pform").reset();pmsg(`${nombre} añadida. Que entre con «Entrar → Primera vez» y ese email.`);loadPeople()};
 
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("prdlg").hidden){$("prdlg").hidden=true;return}if(!$("vdlg").hidden)return closeVid();if(!$("dlg").hidden)return closeRec();if(!$("edlg").hidden)return $("edlg").hidden=true;if(!$("ldlg").hidden)return $("ldlg").hidden=true;if(FID)closeFicha()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("prdlg").hidden){$("prdlg").hidden=true;return}if(!$("vdlg").hidden)return closeVid();if(!$("dlg").hidden)return closeRec();if(!$("edlg").hidden)return $("edlg").hidden=true;if(!$("ldlg").hidden)return $("ldlg").hidden=true;if(!$("rcdlg").hidden)return $("rcdlg").hidden=true;if(!$("sidlg").hidden)return $("sicancel").click();if(XF)return closeX();if(FID)closeFicha()});
 
 // chat del grupo
 let MSGS=[],chatSub=null,chatPoll=null,chatOn=false;
@@ -1128,6 +1265,213 @@ $("rgcsv").onclick=()=>{const L=regFilt(),c=v=>'"'+String(v).replace(/"/g,'""')+
  const csv="\ufeff"+["Fecha;Persona;Acción;Detalle",...L.map(x=>[fdt(x.f),x.p,x.a,x.d].map(c).join(";"))].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="registro-diccionario-"+new Date().toISOString().slice(0,10)+".csv";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 
+// ===== recetas de cocina y turismo =====
+const ORIG=[{k:"ar",n:"Argentina",lang:"es-AR",w:"es",idi:"castellano argentino"},{k:"ca",n:"Catalunya",lang:"ca",w:"ca",idi:"catalán"},{k:"es",n:"España",lang:"es-ES",w:"es",idi:"castellano de España"},{k:"en",n:"Reino Unido",lang:"en-GB",w:"en",idi:"inglés británico"}];
+const OBY=Object.fromEntries(ORIG.map(o=>[o.k,o]));
+const RH={ar:{i:"Ingredientes",p:"Preparación",v:"Videos",n:"Nota",r:"Rinde",t:"Tiempo"},es:{i:"Ingredientes",p:"Preparación",v:"Vídeos",n:"Nota",r:"Raciones",t:"Tiempo"},ca:{i:"Ingredients",p:"Preparació",v:"Vídeos",n:"Nota",r:"Racions",t:"Temps"},en:{i:"Ingredients",p:"Method",v:"Videos",n:"Notes",r:"Serves",t:"Time"}};
+const RPH={ar:{n:"ej. Empanadas tucumanas",i:"500 g de carne picada\n2 cebollas\n…",p:"Picá la cebolla…\nSumá la carne…",r:"ej. 4 porciones",t:"ej. 1 h",o:"ej. la hicimos para el cumple, le pusimos menos sal"},es:{n:"ej. Tortilla de patatas",i:"5 patatas\n6 huevos\n…",p:"Pela y corta las patatas…\nBate los huevos…",r:"ej. 4 raciones",t:"ej. 45 min",o:"ej. mejor con cebolla"},ca:{n:"p. ex. Coca de recapte",i:"2 albergínies\n2 pebrots vermells\n…",p:"Escaliveu les verdures…\nEstireu la massa…",r:"p. ex. 4 persones",t:"p. ex. 1 h",o:"p. ex. la fem cada Sant Joan"},en:{n:"e.g. Shepherd's pie",i:"500 g lamb mince\n1 onion\n…",p:"Fry the onion…\nAdd the mince…",r:"e.g. Serves 4",t:"e.g. 1 hr",o:"e.g. even better the next day"}};
+const RWIKI={"r-ar01":[["es","Empanada"],["en","Empanada"]],"r-ar02":[["es","Milanesa a la napolitana"],["en","Milanesa"]],"r-ar03":[["es","Asado"],["en","Asado"]],"r-ar04":[["es","Chimichurri"],["en","Chimichurri"]],"r-ar05":[["es","Locro"],["en","Locro"]],"r-ar06":[["es","Provoleta"],["en","Provoleta"]],"r-ar07":[["es","Humita"],["en","Humita"]],"r-ar08":[["es","Alfajor"],["en","Alfajor"]],"r-ar09":[["es","Pastelitos criollos"],["es","Pastelito"],["en","Pastelitos"]],"r-ar10":[["es","Flan"],["en","Crème caramel"]],
+ "r-ca01":[["ca","Pa amb tomàquet"],["en","Pa amb tomàquet"]],"r-ca02":[["ca","Escalivada"],["en","Escalivada"]],"r-ca03":[["ca","Esqueixada"],["en","Esqueixada"]],"r-ca04":[["ca","Crema catalana"],["en","Crema catalana"]],"r-ca05":[["ca","Fideuà"],["en","Fideuà"]],"r-ca06":[["ca","Suquet"],["en","Suquet"]],"r-ca07":[["ca","Calçot"],["en","Calçot"]],"r-ca08":[["ca","Botifarra amb mongetes"],["en","Botifarra"]],"r-ca09":[["ca","Trinxat"],["en","Trinxat"]],"r-ca10":[["ca","Panellet"],["en","Panellet"]]};
+let REC=[],SIT=[],XERR=false,XLOADED=false,XBOOT=false,NOMBRES=null,XF=null,XG=0;
+const RX={q:"",o:"all"},SX={q:"",e:"all"};
+const ytId=u=>{const m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i);return m?m[1]:""};
+const ytUrl=id=>"https://www.youtube.com/watch?v="+id;
+const lines=s=>String(s||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const starsTxt=n=>n>0?"★".repeat(n)+"☆".repeat(5-n):"";
+const placeTxt=s=>[s.ciudad,s.pais].filter(Boolean).join(", ");
+const fmtDay=d=>{if(!d)return "";const t=Date.parse(d+"T12:00:00");return isNaN(t)?"":new Date(t).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})};
+const mapsUrl=s=>/^https:\/\//.test(s.mapa||"")?s.mapa:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([s.nombre,s.ciudad,s.pais].filter(Boolean).join(", "));
+const sitKey=s=>(s.fecha?Date.parse(s.fecha+"T12:00:00"):0)||s.t;
+const plural=(n,a,b)=>n+" "+(n===1?a:b);
+const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+async function loadExtra(){if(!sb)return;
+ const[a,b]=await Promise.all([sb.from("recetas").select("*"),sb.from("sitios").select("*")]);
+ XERR=!!(a.error||b.error);XLOADED=true;if(!XBOOT){XBOOT=true;if(VIEW==="dic"&&/^#(recetas|turismo)$/.test(location.hash))go(location.hash.slice(1),false)}
+ REC=(a.data||[]).map(v=>({id:String(v.id),semilla:str(v.semilla,20),nombre:str(v.nombre,120),origen:OBY[v.origen]?v.origen:"ar",raciones:str(v.raciones,60),tiempo:str(v.tiempo,60),ing:str(v.ingredientes,6000),pasos:str(v.pasos,12000),nota:str(v.nota,2000),yt:[...new Set((Array.isArray(v.youtube)?v.youtube:[]).map(ytId).filter(Boolean))],foto:str(v.foto),fotoCred:str(v.foto_credito,200),fotoSrc:str(v.foto_fuente,300),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
+ SIT=(b.data||[]).map(v=>({id:String(v.id),nombre:str(v.nombre,120),ciudad:str(v.ciudad,80),pais:str(v.pais,80),estado:v.estado==="visitado"?"visitado":"pendiente",fecha:/^\d{4}-\d{2}-\d{2}$/.test(v.fecha||"")?v.fecha:"",quien:Array.isArray(v.quien)?v.quien.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)):[],val:Math.max(0,Math.min(5,Math.round(+v.valoracion||0))),nota:str(v.nota,3000),mapa:str(v.mapa,600),fotos:(Array.isArray(v.fotos)?v.fotos:[]).filter(f=>f&&typeof f.path==="string"&&f.path).map(f=>({path:f.path.slice(0,200),por:str(f.por,40)})).slice(0,5),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
+ homeExtra();if(VIEW==="rec")renderRec();if(VIEW==="tur")renderTur();if(VIEW==="stats")renderStats();if(XF)renderX();if(S.screen==="home"&&S.q&&VIEW==="dic")render();
+ const m=location.hash.match(/^#(rc|si)-(\d+)$/);if(m&&!XF&&xfind(m[1],m[2])){if(VIEW!==(m[1]==="rc"?"rec":"tur"))go(m[1]==="rc"?"recetas":"turismo",false);openX(m[1],m[2],false)}}
+function homeExtra(){if(!XLOADED)return;if(XERR){$("n-recetas").textContent="";$("n-turismo").textContent="";return}
+ $("n-recetas").textContent=plural(REC.length,"receta","recetas");const v=SIT.filter(s=>s.estado==="visitado").length;
+ $("n-turismo").textContent=SIT.length?`${plural(v,"visitado","visitados")} · ${SIT.length-v} por visitar`:"Para ir llenando"}
+const XMISS='<div class="empty"><p class="xwarn">Todavía falta ejecutar el script <b>recetas-turismo.sql</b> en Supabase (SQL Editor → Run).</p></div>';
+
+// lista de recetas
+$("rq").addEventListener("input",()=>{RX.q=$("rq").value;renderRec()});
+$("rorig").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;RX.o=b.dataset.o;renderRec()};
+$("rnew").onclick=()=>openRecEdit(null);
+$("rlist").onclick=e=>{const b=e.target.closest("[data-x]");if(b)openX(b.dataset.x,b.dataset.id)};
+function recRow(r){const f=fotoUrl(r.foto,true),o=OBY[r.origen];
+ return `<button type="button" class="xitem" data-x="rc" data-id="${esc(r.id)}"><span class="th">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(r.nombre.charAt(0).toUpperCase())}</span><span><span class="xn" lang="${o.lang}">${esc(r.nombre)}</span><span class="xs"><span class="otag ${r.origen}">${esc(o.n)}</span>${r.tiempo?`<span>${esc(r.tiempo)}</span>`:""}${r.yt.length?`<span title="Tiene videos de YouTube">▶ ${plural(r.yt.length,"video","videos")}</span>`:""}</span></span><span></span><span class="go" aria-hidden="true">›</span></button>`}
+function renderRec(){if(!XLOADED)return;$("rwiki").hidden=true;
+ if(XERR){$("rorig").innerHTML="";$("rcount").textContent="";$("rlist").innerHTML=XMISS;return}
+ const used=ORIG.filter(o=>o.k==="ar"||o.k==="ca"||REC.some(r=>r.origen===o.k));if(RX.o!=="all"&&!used.some(o=>o.k===RX.o))RX.o="all";
+ $("rorig").innerHTML='<span class="lbl">Origen</span>'+[["all","Todas"],...used.map(o=>[o.k,o.n])].map(([k,n])=>`<button type="button" class="chip" data-o="${k}" aria-pressed="${RX.o===k}">${esc(n)}</button>`).join("");
+ const q=norm(RX.q);let L=REC.filter(r=>RX.o==="all"||r.origen===RX.o);
+ if(q)L=L.map(r=>({r,s:norm(r.nombre).includes(q)?2:norm(r.ing).includes(q)?1:0})).filter(x=>x.s).sort((a,b)=>b.s-a.s||a.r.nombre.localeCompare(b.r.nombre,"es")).map(x=>x.r);
+ else L.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+ $("rcount").textContent=q?`${plural(L.length,"receta","recetas")} para «${RX.q}»`:plural(L.length,"receta","recetas");
+ $("rwiki").hidden=!(ME&&ME.admin&&REC.some(r=>!r.foto));
+ $("rlist").innerHTML=L.length?`<div class="list">${L.map(recRow).join("")}</div>`:`<div class="empty">${q?"Ninguna receta coincide con la búsqueda.":"Todavía no hay recetas aquí."}</div>`}
+
+// lista de sitios
+$("tq").addEventListener("input",()=>{SX.q=$("tq").value;renderTur()});
+$("test").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;SX.e=b.dataset.e;renderTur()};
+$("tnew").onclick=()=>openSitEdit(null);
+$("tlistx").onclick=e=>{const b=e.target.closest("[data-x]");if(b)openX(b.dataset.x,b.dataset.id)};
+function sitRow(s){const f=s.fotos[0]?fotoUrl(s.fotos[0].path):"";const pl=placeTxt(s);
+ return `<button type="button" class="xitem" data-x="si" data-id="${esc(s.id)}"><span class="th">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(s.nombre.charAt(0).toUpperCase())}</span><span><span class="xn">${esc(s.nombre)}</span><span class="xs">${pl?`<span>${esc(pl)}</span>`:""}<span class="stpill ${s.estado==="visitado"?"v":"p"}">${s.estado==="visitado"?"Visitado":"Queremos ir"}</span>${s.estado==="visitado"&&s.fecha?`<span>${esc(fmtDay(s.fecha))}</span>`:""}</span></span><span class="stars" aria-label="${s.val?s.val+" de 5 estrellas":""}">${starsTxt(s.val)}</span><span class="go" aria-hidden="true">›</span></button>`}
+function renderTur(){if(!XLOADED)return;
+ if(XERR){$("test").innerHTML="";$("tcount").textContent="";$("tlistx").innerHTML=XMISS;return}
+ const nv=SIT.filter(s=>s.estado==="visitado").length;
+ $("test").innerHTML='<span class="lbl">Mostrar</span>'+[["all",`Todos (${SIT.length})`],["visitado",`Visitados (${nv})`],["pendiente",`Queremos ir (${SIT.length-nv})`]].map(([k,n])=>`<button type="button" class="chip" data-e="${k}" aria-pressed="${SX.e===k}">${n}</button>`).join("");
+ const q=norm(SX.q);const L=SIT.filter(s=>(SX.e==="all"||s.estado===SX.e)&&(!q||norm([s.nombre,s.ciudad,s.pais,s.nota,s.quien.join(" ")].join(" ")).includes(q))).sort((a,b)=>sitKey(b)-sitKey(a));
+ $("tcount").textContent=q?`${plural(L.length,"sitio","sitios")} para «${SX.q}»`:plural(L.length,"sitio","sitios");
+ $("tlistx").innerHTML=L.length?`<div class="list">${L.map(sitRow).join("")}</div>`:`<div class="empty">${q?"Ningún sitio coincide con la búsqueda.":SIT.length?"No hay sitios en esta lista.":"Todavía no hay sitios. Añadí los lugares que visitaron o que quieren visitar con «+ Añadir sitio»."}</div>`}
+
+// ficha de receta o sitio
+const xfind=(k,id)=>(k==="rc"?REC:SIT).find(x=>x.id===id);
+function openX(k,id,push=true){if(!xfind(k,id))return;XF={k,id};XG=0;renderX();$("xf").hidden=false;$("xf").scrollTop=0;document.body.style.overflow="hidden";const h="#"+k+"-"+id;if(push&&location.hash!==h)history.pushState({x:h},"",h);setTimeout(()=>{const b=$("xback");b&&b.focus()},0)}
+function closeX(fromPop){XF=null;$("xf").hidden=true;document.body.style.overflow="";
+ if(!fromPop&&/^#(rc|si)-/.test(location.hash)){if(history.state&&history.state.x){SKIPPOP=true;history.back()}else history.replaceState(null,"",location.pathname+(VIEW==="rec"?"#recetas":VIEW==="tur"?"#turismo":""))}}
+function renderX(){if(!XF)return;const x=xfind(XF.k,XF.id);if(!x){closeX();return}$("xbox").innerHTML=XF.k==="rc"?recHTML(x):sitHTML(x)}
+const xhead=lab=>`<div class="fh"><button type="button" class="btn ghost sm" id="xback">← Volver</button><span class="t">${lab}</span><div class="fact wonly"><button type="button" class="btn sm" id="xedit">Editar</button>${ME&&ME.admin?'<button type="button" class="del" id="xdel">Eliminar</button>':""}</div></div>`;
+const byLine=(x,ej)=>x.por&&x.por!=="Sistema"?`<p class="xby">Añadido por ${esc(x.por)}${x.t?" · "+esc(fdate(new Date(x.t).toISOString())):""}</p>`:ej?`<p class="xby">${ej}</p>`:"";
+function recHTML(r){const h=RH[r.origen],o=OBY[r.origen],f=fotoUrl(r.foto);
+ const ing=lines(r.ing).map(l=>/:$/.test(l)?`<li class="isub">${esc(l)}</li>`:`<li>${esc(l)}</li>`).join(""),pas=lines(r.pasos).map(l=>`<li>${esc(l)}</li>`).join("");
+ return xhead("Receta · "+esc(o.n))+`<article lang="${o.lang}">${f?`<img class="xhero" src="${esc(f)}" alt="">${r.fotoCred?`<p class="fcred">Foto: ${isUrl(r.fotoSrc)?`<a href="${esc(r.fotoSrc)}" target="_blank" rel="noopener">${esc(r.fotoCred)}</a>`:esc(r.fotoCred)}</p>`:""}`:""}
+ <h2 class="xt">${esc(r.nombre)}</h2>
+ <div class="xmeta"><span class="otag ${r.origen}">${esc(o.n)}</span>${r.raciones?`<span><b>${h.r}:</b> ${esc(r.raciones)}</span>`:""}${r.tiempo?`<span><b>${h.t}:</b> ${esc(r.tiempo)}</span>`:""}</div>
+ <div class="rcols"><section><h3>${h.i}</h3>${ing?`<ul class="ingl">${ing}</ul>`:'<p class="msg">—</p>'}</section><section><h3>${h.p}</h3>${pas?`<ol class="pasl">${pas}</ol>`:'<p class="msg">—</p>'}</section></div>
+ ${r.yt.length?`<section class="mt2"><h3 class="h3x">${h.v}</h3><div class="ytl">${r.yt.map(id=>`<a href="${ytUrl(id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy"><span lang="es">▶ Ver en YouTube</span></a>`).join("")}</div></section>`:""}
+ ${r.nota?`<div class="xnote"><b>${h.n}:</b> ${esc(r.nota)}</div>`:""}</article>
+ ${!f&&canWrite?'<p class="note">Sin foto · podés añadirla con «Editar».</p>':""}${byLine(r,r.semilla?"Receta de ejemplo":"")}`}
+function sitHTML(s){const fs=s.fotos.map(f=>fotoUrl(f.path)).filter(Boolean),gi=Math.max(0,Math.min(XG,fs.length-1)),pl=placeTxt(s),vis=s.estado==="visitado";
+ const gal=fs.length?`<div class="gal"><img class="gm" src="${esc(fs[gi])}" alt="Foto ${gi+1} de ${fs.length} de ${esc(s.nombre)}">${fs.length>1?`<div class="gthumbs">${fs.map((u,i)=>`<button type="button" data-g="${i}" aria-current="${i===gi}" aria-label="Ver foto ${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`:"";
+ const info=[vis&&s.fecha?["Fecha",esc(fmtDay(s.fecha))]:null,vis&&s.quien.length?["Fuimos",esc(s.quien.join(", "))]:null].filter(Boolean);
+ return xhead("Turismo · "+(vis?"Visitado":"Queremos ir"))+gal+`<h2 class="xt">${esc(s.nombre)}</h2>
+ <div class="xmeta">${pl?`<span>${esc(pl)}</span>`:""}<span class="stpill ${vis?"v":"p"}">${vis?"Visitado":"Queremos ir"}</span>${s.val?`<span class="stars" aria-label="${s.val} de 5 estrellas">${starsTxt(s.val)}</span>`:""}</div>
+ ${info.length?`<dl class="xinfo">${info.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`:'<div class="mt"></div>'}
+ <a class="btn ghost" href="${esc(mapsUrl(s))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">${PIN}Ver en Google Maps</a>
+ ${s.nota?`<div class="xnote">${esc(s.nota)}</div>`:""}
+ ${!fs.length&&canWrite?'<p class="note">Todavía sin fotos · podés añadir hasta 5 con «Editar».</p>':""}${byLine(s,"")}`}
+$("xf").onclick=e=>{if(e.target===$("xf")||e.target.closest("#xback"))return closeX();
+ if(e.target.closest("#xedit"))return XF.k==="rc"?openRecEdit(XF.id):openSitEdit(XF.id);
+ if(e.target.closest("#xdel"))return delX();
+ const g=e.target.closest("[data-g]");if(g){XG=+g.dataset.g;renderX();const b=document.querySelector(`#xbox [data-g="${XG}"]`);b&&b.focus()}};
+async function delX(){if(!XF)return;const rc=XF.k==="rc",x=xfind(XF.k,XF.id);if(!x)return;
+ if(!window.confirm(`¿Eliminar ${rc?"la receta":"el sitio"} «${x.nombre}»?${rc?"":" También se borran sus fotos."}`))return;
+ const r=await sb.from(rc?"recetas":"sitios").delete().eq("id",x.id).select("id");
+ if(r.error)return alert("No se pudo eliminar"+errText(r.error));if(!r.data||!r.data.length)return alert("No se pudo eliminar: solo quien administra puede hacerlo.");
+ const paths=rc?(x.foto&&!isUrl(x.foto)?[x.foto]:[]):x.fotos.map(f=>f.path);if(paths.length)sb.storage.from("fotos").remove(paths);
+ closeX();await loadExtra()}
+
+// fotos de Wikipedia
+async function wikiSearch(q,lang){const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=12&prop=pageimages&piprop=thumbnail|name&pithumbsize=500&pilicense=free`;
+ const j=await (await fetch(u)).json();return Object.values((j.query||{}).pages||{}).filter(pg=>pg.thumbnail&&pg.pageimage&&WIKI_OK(pg.thumbnail.source)).sort((a,b)=>(a.index||0)-(b.index||0)).map(pg=>({url:pg.thumbnail.source,file:pg.pageimage,title:pg.title,wiki:lang}))}
+$("rwiki").onclick=async()=>{const btn=$("rwiki"),st=t=>$("rwmsg").textContent=t;btn.disabled=true;
+ try{const plan=REC.filter(r=>!r.foto).map(r=>({r,c:RWIKI[r.semilla]||[[OBY[r.origen].w,r.nombre]]}));st(`Buscando fotos para ${plural(plan.length,"receta","recetas")}…`);
+  const found={};for(let round=0;round<3;round++){const by={};plan.forEach(x=>{if(found[x.r.id]||!x.c[round])return;const[l,t]=x.c[round];(by[l]=by[l]||[]).push(t)});
+   for(const l in by){const res=await wikiImages(l,[...new Set(by[l])]);plan.forEach(x=>{if(found[x.r.id]||!x.c[round])return;const[l2,t]=x.c[round];if(l2===l&&res[t])found[x.r.id]=res[t]})}}
+  const ids=Object.keys(found);st(`Encontré ${ids.length}. Buscando autores y licencias…`);const cr=await wikiCredits([...new Set(ids.map(i=>found[i].file))]);let n=0;
+  for(const id of ids){const f=found[id],c=cr[f.file]||wikiFallback(f);const r=await sb.from("recetas").update({foto:f.url,foto_credito:c.credit,foto_fuente:c.src}).eq("id",id);if(!r.error)n++;st(`Guardando… ${n} de ${ids.length}`)}
+  await loadExtra();st(`Listo: ${plural(n,"foto nueva","fotos nuevas")}.${plan.length-ids.length?` ${plural(plan.length-ids.length,"receta se quedó","recetas se quedaron")} sin foto: podés buscarla a mano en «Editar».`:""}`)}
+ catch(e){st("No se pudo completar"+errText(e))}btn.disabled=false};
+
+// editar receta
+let RCE={id:null,foto:null,nofoto:false,wiki:null,wres:[]};
+$("rc-ori").innerHTML=ORIG.map(o=>`<option value="${o.k}">${o.n}</option>`).join("");
+function rcPH(){const o=$("rc-ori").value,p=RPH[o];$("rc-nom").placeholder=p.n;$("rc-ing").placeholder=p.i;$("rc-pas").placeholder=p.p;$("rc-rac").placeholder=p.r;$("rc-tie").placeholder=p.t;$("rc-not").placeholder=p.o;$("rc-lhint").textContent=`Toda la receta en ${OBY[o].idi}, el idioma de ${OBY[o].n}.`;
+ ["rc-nom","rc-ing","rc-pas","rc-rac","rc-tie","rc-not"].forEach(i=>$(i).lang=OBY[o].lang)}
+$("rc-ori").onchange=()=>{rcPH();$("rc-wl").value=OBY[$("rc-ori").value].w};
+function rcImg(u){$("rc-img").innerHTML=u?`<img src="${esc(u)}" alt="Foto">`:'<span class="ph0" style="display:inline-block"></span>';$("rc-nofoto").hidden=!u}
+function openRecEdit(id){if(!canWrite)return openLogin();const r=id?REC.find(x=>x.id===id):null;RCE={id,foto:null,nofoto:false,wiki:null,wres:[]};
+ $("rct").textContent=r?"Editar receta":"Receta nueva";$("rc-ori").value=r?r.origen:(RX.o!=="all"?RX.o:"ar");
+ $("rc-nom").value=r?r.nombre:"";$("rc-rac").value=r?r.raciones:"";$("rc-tie").value=r?r.tiempo:"";$("rc-ing").value=r?r.ing:"";$("rc-pas").value=r?r.pasos:"";$("rc-yt").value=r?r.yt.map(ytUrl).join("\n"):"";$("rc-not").value=r?r.nota:"";rcPH();
+ const lock=!!(r&&r.foto)&&!(ME&&ME.admin);$("rc-fotolock").hidden=!lock;$("rc-fotobox").hidden=lock;$("rc-wbox").hidden=lock;rcImg(r?fotoUrl(r.foto):"");
+ $("rc-wq").value=r?r.nombre:"";$("rc-wl").value=OBY[$("rc-ori").value].w;$("rc-wres").innerHTML="";$("rcmsg").textContent="";$("rcsave").disabled=false;$("rcdlg").hidden=false;$("rcdlg").scrollTop=0;$("rc-nom").focus()}
+$("rccancel").onclick=()=>$("rcdlg").hidden=true;
+$("rc-nofoto").onclick=()=>{RCE.nofoto=true;RCE.foto=null;RCE.wiki=null;rcImg("")};
+$("rc-file").onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;$("rcmsg").textContent="Preparando foto…";
+ try{RCE.foto=await shrink(f,1200);RCE.nofoto=false;RCE.wiki=null;rcImg(URL.createObjectURL(RCE.foto));$("rcmsg").textContent=""}catch(e){$("rcmsg").textContent="No pude leer esa imagen. Probá con otra (jpg, png, heic desde el móvil…)."}};
+$("rc-wgo").onclick=async()=>{const q=$("rc-wq").value.trim();if(!q)return;$("rc-wres").innerHTML='<p class="msg">Buscando…</p>';
+ try{RCE.wres=await wikiSearch(q,$("rc-wl").value);$("rc-wres").innerHTML=RCE.wres.length?RCE.wres.map((r,i)=>`<button type="button" class="wpick" data-i="${i}"><img src="${esc(fotoUrl(r.url,true))}" alt=""><span>${esc(r.title)}</span></button>`).join(""):'<p class="msg">Sin resultados con foto. Probá con otra palabra o en otro idioma.</p>'}
+ catch(e){$("rc-wres").innerHTML='<p class="msg">No se pudo buscar. ¿Hay conexión?</p>'}};
+$("rc-wq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("rc-wgo").click()}});
+$("rc-wres").onclick=e=>{const b=e.target.closest(".wpick");if(!b)return;RCE.wiki=RCE.wres[+b.dataset.i];RCE.foto=null;RCE.nofoto=false;rcImg(RCE.wiki.url);$("rc-wres").innerHTML=`<p class="msg">Elegida: «${esc(RCE.wiki.title)}». Se guarda al tocar «Guardar».</p>`};
+function failIn(msgId,t,el){$(msgId).textContent=t;$(msgId).scrollIntoView({block:"center",behavior:"smooth"});if(el)setTimeout(()=>el.focus({preventScroll:true}),350)}
+$("rcform").onsubmit=async ev=>{ev.preventDefault();const old=RCE.id?REC.find(x=>x.id===RCE.id):null,fail=(t,el)=>failIn("rcmsg",t,el);
+ const nombre=$("rc-nom").value.trim();if(!nombre)return fail("Falta el nombre del plato.",$("rc-nom"));
+ const yl=lines($("rc-yt").value),bad=yl.find(u=>!ytId(u));if(bad)return fail(`Este enlace no es de un video de YouTube: ${bad.slice(0,70)}`,$("rc-yt"));if(yl.length>10)return fail("Como mucho 10 videos por receta.",$("rc-yt"));
+ const v={nombre,origen:$("rc-ori").value,raciones:$("rc-rac").value.trim()||null,tiempo:$("rc-tie").value.trim()||null,ingredientes:$("rc-ing").value.trim(),pasos:$("rc-pas").value.trim(),nota:$("rc-not").value.trim()||null,youtube:[...new Set(yl.map(u=>ytUrl(ytId(u))))]};
+ if(!v.ingredientes&&!v.pasos)return fail("Escribí al menos los ingredientes o la preparación.",$("rc-ing"));
+ $("rcsave").disabled=true;$("rcmsg").textContent="Guardando…";
+ try{let id=RCE.id;
+  if(id){const r=await sb.from("recetas").update(v).eq("id",id);if(r.error)throw r.error}
+  else{const r=await sb.from("recetas").insert(v).select("id").single();if(r.error)throw r.error;id=String(r.data.id)}
+  const dropOld=()=>{if(old&&old.foto&&!isUrl(old.foto))sb.storage.from("fotos").remove([old.foto])};
+  if(RCE.foto){const path="receta-"+id+"-"+Date.now()+".jpg";const up=await sb.storage.from("fotos").upload(path,RCE.foto,{contentType:"image/jpeg"});if(up.error)throw up.error;
+   const r=await sb.from("recetas").update({foto:path,foto_credito:null,foto_fuente:null}).eq("id",id);if(r.error)throw r.error;dropOld()}
+  else if(RCE.wiki){const c=(await wikiCredits([RCE.wiki.file]))[RCE.wiki.file]||wikiFallback(RCE.wiki);const r=await sb.from("recetas").update({foto:RCE.wiki.url,foto_credito:c.credit,foto_fuente:c.src}).eq("id",id);if(r.error)throw r.error;dropOld()}
+  else if(RCE.nofoto&&old&&old.foto){const r=await sb.from("recetas").update({foto:null,foto_credito:null,foto_fuente:null}).eq("id",id);if(r.error)throw r.error;dropOld()}
+  await loadExtra();$("rcdlg").hidden=true;if(!old){if(VIEW!=="rec")go("recetas");openX("rc",id)}}
+ catch(e){$("rcmsg").textContent="No se pudo guardar"+errText(e);$("rcsave").disabled=false}};
+
+// editar sitio
+let SE={id:null,estado:"pendiente",val:0,items:[],orig:[]};
+$("si-val").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-label="${n} estrella${n>1?"s":""}">★</button>`).join("");
+function siEst(e){SE.estado=e;$("si-est").querySelectorAll("[data-e]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e===e));$("si-vis").hidden=e!=="visitado"}
+function siStars(){$("si-val").querySelectorAll("[data-v]").forEach(b=>{const on=+b.dataset.v<=SE.val;b.classList.toggle("on",on);b.setAttribute("aria-pressed",+b.dataset.v===SE.val)})}
+$("si-est").onclick=e=>{const b=e.target.closest("[data-e]");if(b)siEst(b.dataset.e)};
+$("si-val").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const n=+b.dataset.v;SE.val=SE.val===n?0:n;siStars()};
+function siFotos(){const adm=!!(ME&&ME.admin),n=SE.items.length;
+ $("si-fn").textContent=`${n} de 5`;
+ $("si-fotos").innerHTML=SE.items.map((it,i)=>{const u=it.blob?it.url:fotoUrl(it.path),canDel=!!it.blob||adm;
+  return `<div class="sfoto"><img src="${esc(u)}" alt="Foto ${i+1}">${i===0?'<span class="cov">Portada</span>':""}<div class="row">${i>0?`<button type="button" class="addw" data-cov="${i}">Hacer portada</button>`:""}${canDel?`<button type="button" class="del" data-fdel="${i}">Quitar</button>`:""}</div></div>`}).join("");
+ $("si-addf").hidden=n>=5;
+ $("si-flock").textContent=n>=5?"Ya hay 5 fotos, que es el máximo."+(adm?" Quitá alguna para poner otra.":""):(!adm&&SE.items.some(it=>!it.blob)?"Las fotos ya guardadas solo las puede quitar quien administra.":"")}
+$("si-fotos").onclick=e=>{const c=e.target.closest("[data-cov]");if(c){const[it]=SE.items.splice(+c.dataset.cov,1);SE.items.unshift(it);siFotos();return}
+ const d=e.target.closest("[data-fdel]");if(d){SE.items.splice(+d.dataset.fdel,1);siFotos()}};
+$("si-file").onchange=async ev=>{const fs=[...(ev.target.files||[])];ev.target.value="";if(!fs.length)return;const room=5-SE.items.length;$("simsg").textContent="Preparando fotos…";let bad=0;
+ for(const f of fs.slice(0,room)){try{const b=await shrink(f,1600);SE.items.push({blob:b,url:URL.createObjectURL(b)})}catch(e){bad++}}
+ $("simsg").textContent=(fs.length>room?`Solo entran ${plural(room,"foto más","fotos más")} (máximo 5). `:"")+(bad?`No pude leer ${plural(bad,"imagen","imágenes")}.`:"");siFotos()};
+async function getNombres(){if(NOMBRES)return NOMBRES;try{const r=await sb.rpc("nombres_miembros");if(!r.error&&Array.isArray(r.data))NOMBRES=r.data.map(x=>typeof x==="string"?x:x&&(x.nombres_miembros||x.nombre)).filter(x=>typeof x==="string").map(x=>x.slice(0,40))}catch(e){}return NOMBRES||(ME?[ME.nombre]:[])}
+async function openSitEdit(id){if(!canWrite)return openLogin();const s=id?SIT.find(x=>x.id===id):null;
+ SE={id,estado:s?s.estado:(SX.e==="visitado"?"visitado":"pendiente"),val:s?s.val:0,items:s?s.fotos.map(f=>({...f})):[],orig:s?s.fotos.map(f=>f.path):[]};
+ $("sit").textContent=s?"Editar sitio":"Sitio nuevo";$("si-nom").value=s?s.nombre:"";$("si-ciu").value=s?s.ciudad:"";$("si-pai").value=s?s.pais:"";$("si-fec").value=s?s.fecha:"";$("si-not").value=s?s.nota:"";$("si-map").value=s?s.mapa:"";
+ $("si-not").placeholder="qué nos gustó, consejos, cuándo conviene ir…";
+ $("si-paises").innerHTML=[...new Set(["Argentina","España",...SIT.map(x=>x.pais).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,"es")).map(p=>`<option value="${esc(p)}">`).join("");
+ siEst(SE.estado);siStars();siFotos();$("simsg").textContent="";$("sisave").disabled=false;
+ const ns=await getNombres(),q=s?s.quien:[];$("si-quien").innerHTML=ns.map(n=>`<label class="ckl"><input type="checkbox" value="${esc(n)}"${q.includes(n)?" checked":""}> ${esc(n)}</label>`).join("");$("si-otros").value=q.filter(n=>!ns.includes(n)).join(", ");
+ $("sidlg").hidden=false;$("sidlg").scrollTop=0;$("si-nom").focus()}
+$("sicancel").onclick=()=>{SE.items.forEach(it=>it.url&&URL.revokeObjectURL(it.url));$("sidlg").hidden=true};
+$("siform").onsubmit=async ev=>{ev.preventDefault();const old=SE.id?SIT.find(x=>x.id===SE.id):null,fail=(t,el)=>failIn("simsg",t,el);
+ const nombre=$("si-nom").value.trim();if(!nombre)return fail("Falta el nombre del sitio.",$("si-nom"));
+ const mapa=$("si-map").value.trim();if(mapa&&!/^https:\/\/\S+$/.test(mapa))return fail("El enlace del mapa tiene que empezar por https:// (copialo desde «Compartir» en Google Maps).",$("si-map"));
+ const vis=SE.estado==="visitado",quien=vis?[...new Set([...[...$("si-quien").querySelectorAll("input:checked")].map(i=>i.value),...$("si-otros").value.split(",").map(x=>x.trim().slice(0,40)).filter(Boolean)])]:[];
+ const v={nombre,ciudad:$("si-ciu").value.trim()||null,pais:$("si-pai").value.trim()||null,estado:SE.estado,fecha:vis&&$("si-fec").value?$("si-fec").value:null,quien,valoracion:vis&&SE.val?SE.val:null,nota:$("si-not").value.trim()||null,mapa:mapa||null};
+ $("sisave").disabled=true;$("simsg").textContent="Guardando…";
+ try{let id=SE.id;
+  if(!id){const r=await sb.from("sitios").insert({...v,fotos:SE.items.filter(it=>!it.blob).map(({path,por})=>({path,por}))}).select("id").single();if(r.error)throw r.error;id=String(r.data.id);SE.id=id}
+  const fotos=[];let k=0;
+  for(const it of SE.items){if(it.blob){k++;$("simsg").textContent=`Subiendo foto ${k}…`;const path=`sitio-${id}-${Date.now()}-${k}.jpg`;const up=await sb.storage.from("fotos").upload(path,it.blob,{contentType:"image/jpeg"});if(up.error)throw up.error;
+    URL.revokeObjectURL(it.url);delete it.blob;delete it.url;it.path=path;it.por=ME.nombre}
+   fotos.push({path:it.path,por:it.por||""})}
+  const r=await sb.from("sitios").update({...v,fotos}).eq("id",id);if(r.error)throw r.error;
+  const gone=SE.orig.filter(p=>!fotos.some(f=>f.path===p));if(gone.length)sb.storage.from("fotos").remove(gone);
+  await loadExtra();$("sidlg").hidden=true;if(!old){if(VIEW!=="tur")go("turismo");openX("si",id)}}
+ catch(e){$("simsg").textContent="No se pudo guardar"+errText(e);$("sisave").disabled=false;if(SE.id&&!old)SE.orig=[]}};
+
+function extraSearch(q){if(!XLOADED||XERR||!q)return{n:0,h:""};const R=REC.filter(r=>norm(r.nombre).includes(q)||norm(r.ing).includes(q)).sort((a,b)=>(norm(b.nombre).includes(q))-(norm(a.nombre).includes(q))||a.nombre.localeCompare(b.nombre,"es")),T=SIT.filter(s=>norm([s.nombre,s.ciudad,s.pais].join(" ")).includes(q)).sort((a,b)=>sitKey(b)-sitKey(a));
+ let h="";if(R.length)h+=`<h3 class="gh">Recetas de cocina<small>${R.length}</small></h3><div class="list">${R.map(recRow).join("")}</div>`;if(T.length)h+=`<h3 class="gh">Turismo<small>${T.length}</small></h3><div class="list">${T.map(sitRow).join("")}</div>`;return{n:R.length+T.length,h}}
+function statsExtra(){if(!XLOADED||XERR)return "";const ro=ORIG.map(o=>({lab:esc(o.n),n:REC.filter(r=>r.origen===o.k).length,col:`var(--${o.k})`})).filter(r=>r.n);
+ const pa={};SIT.forEach(s=>{const p=s.pais||"Sin país";(pa[p]=pa[p]||{v:0,p:0})[s.estado==="visitado"?"v":"p"]++});const pr=Object.entries(pa).map(([p,o])=>({lab:esc(p),n:o.v+o.p,txt:`${o.v} visitado${o.v===1?"":"s"} · ${o.p} por visitar`,col:"var(--en)"})).sort((a,b)=>b.n-a.n).slice(0,8);
+ const last=[...REC.filter(r=>r.por&&r.por!=="Sistema").map(r=>({k:"rc",x:r,lab:"receta"})),...SIT.map(s=>({k:"si",x:s,lab:s.estado==="visitado"?"visitado":"queremos ir"}))].sort((a,b)=>b.x.t-a.x.t).slice(0,6);
+ return `<div class="sbox"><h3>Recetas por origen</h3>${ro.length?bars(ro,Math.max(...ro.map(r=>r.n))):'<p class="msg">Todavía no hay recetas.</p>'}</div>
+ <div class="sbox"><h3>Turismo por país</h3>${pr.length?bars(pr,Math.max(...pr.map(r=>r.n))):'<p class="msg">Todavía no hay sitios.</p>'}</div>
+ ${last.length?`<div class="sbox"><h3>Últimas recetas y sitios</h3><ul class="lastl">${last.map(l=>`<li><button type="button" data-x="${l.k}" data-id="${esc(l.x.id)}"><span>«${esc(l.x.nombre)}» <small>${l.lab}</small></span><small>${esc(ago(l.x.t))}</small></button></li>`).join("")}</ul></div>`:""}`}
+
 // aviso de versión nueva
 async function checkVersion(){try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV)$("upd").hidden=false}catch(e){}}
 $("updbtn").onclick=()=>location.reload();
@@ -1135,7 +1479,7 @@ setTimeout(checkVersion,4000);document.addEventListener("visibilitychange",()=>{
 // arranque
 if(configured&&window.supabase){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY")setTimeout(openNewPass,300);setTimeout(async()=>{await loadMe();await loadAjustes();await loadAll()},0)});
- document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("edlg").hidden&&$("dlg").hidden&&$("vdlg").hidden)loadAll()})}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("edlg").hidden&&$("dlg").hidden&&$("vdlg").hidden&&$("rcdlg").hidden&&$("sidlg").hidden)loadAll()})}
 else amsg("Falta configurar Supabase en el archivo.");
 }
 </script>
