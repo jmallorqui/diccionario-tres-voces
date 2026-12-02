@@ -45,7 +45,7 @@ h1{font:700 clamp(32px,5vw,50px)/1.05 Newsreader,Georgia,serif;margin:0 0 6px;te
 body.nomic .mic{display:none}
 .hint{margin:12px 0 0;color:#b9c0cd;font-size:15px;min-height:1.4em}.hint.live{color:#fff}
 .blocks{display:flex;gap:6px;background:var(--panel);border-radius:14px;padding:5px;max-width:640px;margin-bottom:18px}
-.blocks button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:10px;background:transparent;color:var(--ink);padding:10px 8px;min-height:48px;font-weight:700;font-size:16px;opacity:.6}
+.blocks button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:10px;background:var(--bg);box-shadow:0 1px 4px #0002;color:var(--ink);padding:12px 8px;min-height:48px;font-weight:700;font-size:17px}
 .blocks button[aria-pressed=true]{opacity:1}.blocks button:hover{opacity:1}
 .bill{width:100%;max-width:230px;height:auto;display:block}
 .blocks button small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
@@ -140,6 +140,46 @@ body.nospeak .vb.std{display:none}
 .rdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:middle}
 .upd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;z-index:50;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px #0006;width:max-content;max-width:calc(100% - 24px)}
 .upd .btn{background:var(--bg);color:var(--ink)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#c8102e;color:#fff;font-size:12px;font-weight:700;margin-left:6px;padding:0 5px}
+.chatwrap{max-width:820px;display:flex;flex-direction:column;height:calc(100dvh - 250px);min-height:380px}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 12px}
+.mday{align-self:center;font-size:12px;color:var(--mute);background:var(--panel);border-radius:999px;padding:2px 10px;margin:10px 0 4px}
+.mb{max-width:78%;align-self:flex-start;background:var(--panel);border-radius:16px 16px 16px 4px;padding:8px 12px}
+.mb.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:16px 16px 4px 16px}
+.mb .who{font-size:12px;font-weight:700;margin-bottom:2px}
+.mb .tx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.4}
+.mb .tm{font-size:11px;opacity:.65;margin-top:2px;text-align:right}
+.mb .mdel{border:0;background:transparent;color:inherit;opacity:.8;font-size:11px;text-decoration:underline;padding:0;margin-left:8px}
+.cform{border-top:1px solid var(--line);padding-top:10px}
+.crow{display:flex;gap:8px;align-items:flex-end}.crow textarea{flex:1;resize:none;max-height:160px;line-height:1.4}
+.chatempty{margin:auto;text-align:center;color:var(--mute);max-width:36ch}
+body.chatview header h1{font-size:24px;margin:0}body.chatview .sub{display:none}body.chatview header.band{padding-top:14px;padding-bottom:14px}
+body.chatview #chatv{padding-top:10px;padding-bottom:10px}
+.hint:empty{display:none}
+.hcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
+.hcard{position:relative;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:72px}
+.hcard:hover{border-color:var(--ink)}.hico{width:40px;height:40px;border-radius:12px;background:var(--panel);display:grid;place-items:center;flex:none}.hico svg{width:22px;height:22px}
+.htx b{display:block;font-size:17px}.htx small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.hcard .badge{position:absolute;top:10px;right:10px;margin:0}
+.lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.lseg{flex:1;max-width:460px;margin:0}
+.sth{margin:0;font-size:28px}
+#listv.smode .filters,#listv.smode .lseg,#listv.smode #nueva{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--panel);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:700 34px/1.1 Newsreader,Georgia,serif}.kpi span{font-size:14px;color:var(--mute)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.sbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.sbox h3{font:700 20px/1.2 Newsreader,Georgia,serif;margin:0 0 10px}
+.brow{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar2{height:12px;border-radius:6px;background:var(--panel);overflow:hidden}.bar2 i{display:block;height:100%;border-radius:6px}
+.brow .v{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.lastl{list-style:none;margin:0;padding:0}.lastl li{border-top:1px solid var(--line)}.lastl li:first-child{border-top:0}
+.lastl button{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:9px 0;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.lastl small{color:var(--mute);white-space:nowrap}
+.sbox .note{margin-top:8px}
+.rgrow{display:grid;grid-template-columns:9.5em 7em minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.rgrow .rf{color:var(--mute);font-variant-numeric:tabular-nums}.rgrow .rp{font-weight:700}.rgrow .ra{font-weight:700}.rgrow .rd{color:var(--mute);overflow-wrap:anywhere}
+@media(max-width:700px){.rgrow{grid-template-columns:minmax(0,1fr) auto}.rgrow .rx{grid-column:1/-1}}
+.eprop{background:var(--cabg);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink)!important}
+#prdlg .bar{margin-top:8px}
 .wsrch{margin-top:14px}.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
 .wpick{border:2px solid transparent;background:var(--panel);border-radius:12px;padding:4px;color:var(--ink);font-size:12px;text-align:center}
 .wpick:hover,.wpick:focus-visible{border-color:var(--ar)}
@@ -156,7 +196,7 @@ body.nospeak .vb.std{display:none}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
 .mt{margin-top:12px}
 .fld{display:flex;gap:6px;margin-bottom:6px}
-input.t,select.t{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.t,select.t,textarea.t{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .xw{flex:none;width:44px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;font-size:20px}
 .el{border:0;border-left:4px solid;border-radius:0;padding:4px 0 4px 14px;margin:16px 0 0}
 .el legend{font-weight:700;padding:0;margin-bottom:6px}
@@ -216,17 +256,19 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
   <div class="wrap">
     <nav class="nav" id="nav" aria-label="Secciones" hidden>
       <button type="button" data-v="dic" aria-pressed="true">Diccionario</button>
-      <button type="button" data-v="aj" aria-pressed="false">Ajustes</button>
-      <button type="button" data-v="tem" aria-pressed="false">Temas</button>
-      <button type="button" data-v="per" aria-pressed="false">Personas</button>
+      <button type="button" data-v="chat" aria-pressed="false">Chat<b class="badge" id="chatbadge" hidden></b></button>
+      <button type="button" data-v="aj" aria-pressed="false" class="adminonly">Ajustes</button>
+      <button type="button" data-v="tem" aria-pressed="false" class="adminonly">Temas</button>
+      <button type="button" data-v="per" aria-pressed="false" class="adminonly">Personas</button>
+      <button type="button" data-v="reg" aria-pressed="false" class="adminonly">Registro</button>
     </nav>
     <h1>Diccionario Jorgelina - Jordi</h1>
     <p class="sub"><b class="a">Castellano argentino</b> · <b class="e">castellano de España</b> · <b class="c">català</b> · <b class="g">English</b></p>
     <form class="search" id="sform" role="search">
-      <input id="q" type="search" autocomplete="off" placeholder="Escribí o decí una palabra… frutilla, coche, maduixa" aria-label="Buscar palabra">
+      <input id="q" type="search" autocomplete="off" placeholder="Palabra a buscar" aria-label="Buscar palabra">
       <button type="button" class="mic" id="qmic" aria-label="Buscar por voz"></button>
     </form>
-    <p class="hint" id="hint">Probá decir: «¿Cómo se dice frutilla en catalán?»</p>
+    <p class="hint" id="hint"></p>
   </div>
 </header>
 
@@ -234,8 +276,10 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <main class="band">
   <div class="wrap">
-    <div class="blocks" id="blocks">
-      <button type="button" data-b="puros" aria-pressed="true"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+    <p class="msg" id="amsg" role="status"></p>
+    <div id="home">
+      <div class="blocks" id="blocks">
+      <button type="button" data-b="puros"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
 <g stroke="#9aa3b2" stroke-width="1" stroke-dasharray="2 3" fill="none"><path d="M66 30 L92 50"/><path d="M154 30 L128 50"/><path d="M66 92 L92 80"/><path d="M152 92 L128 80"/></g>
 <path d="M110 42 C91 42 86 62 91 77 C97 94 107 101 110 105 C113 101 123 94 129 77 C134 62 129 42 110 42Z" fill="#d9363e"/>
 <path d="M97 45 L110 33 L123 45 L115 43 L110 49 L105 43Z" fill="#2f9e5b"/>
@@ -245,7 +289,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <rect x="4" y="84" width="66" height="22" rx="11" fill="#f1bf00"/><text x="37" y="99" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#3a2c00">maduixa</text>
 <rect x="140" y="84" width="76" height="22" rx="11" fill="#1f8a5b"/><text x="178" y="99" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">strawberry</text>
 </svg><span>Sinónimos puros<small id="n-puros"></small></span></button>
-      <button type="button" data-b="locos" aria-pressed="false"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+      <button type="button" data-b="locos"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
 <rect x="78" y="4" width="64" height="26" rx="13" fill="#fff" stroke="#141925" stroke-width="1.5"/><text x="110" y="22" text-anchor="middle" style="font-family:Newsreader,Georgia,serif;font-size:15px;font-weight:700;fill:#141925">concha</text>
 <g stroke="#9aa3b2" stroke-width="1" stroke-dasharray="2 3" fill="none"><path d="M94 30 L58 54"/><path d="M126 30 L162 54"/></g>
 <path d="M30 98 C30 70 42 56 56 56 C70 56 82 70 82 98 Z" fill="#f3e2cf" stroke="#c9a27c" stroke-width="1.2"/>
@@ -257,17 +301,49 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <text x="162" y="117" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#2b7cc4">AR</text>
 </svg><span>Sinónimos locos<small id="n-locos"></small></span></button>
     </div>
-    <div class="bar" id="scope"><span class="lbl">Buscar en</span></div>
-    <div class="bar" id="temabar"><span class="lbl">Tema</span><select class="chip" id="tema" aria-label="Filtrar por tema"></select></div>
-    <div class="bar" id="sort"></div>
-    <div class="tools"><p class="count" id="count"></p><button type="button" class="btn wonly" id="nueva">+ Añadir palabra</button></div>
-    <p class="msg" id="amsg" role="status"></p>
-    <div id="res"></div>
+      <div class="hcards">
+        <button type="button" class="hcard" id="hchat"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="htx"><b>Chat</b><small id="hchatsub">Para hablar entre todos</small></span><b class="badge" id="hchatbadge" hidden></b></button>
+        <button type="button" class="hcard" id="hstats"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="htx"><b>Estadísticas</b><small id="hstatsub"></small></span></button>
+      </div>
+    </div>
+    <div id="listv" hidden>
+      <div class="lhead"><button type="button" class="btn ghost sm" id="lback">← Inicio</button><div class="seg lseg" id="lseg"><button type="button" data-b="puros">Sinónimos puros</button><button type="button" data-b="locos">Sinónimos locos</button></div></div>
+      <div class="filters">
+        <div class="bar" id="scope"><span class="lbl">Buscar en</span></div>
+        <div class="bar" id="temabar"><span class="lbl">Tema</span><select class="chip" id="tema" aria-label="Filtrar por tema"></select></div>
+        <div class="bar" id="sort"></div>
+      </div>
+      <div class="tools"><p class="count" id="count"></p><button type="button" class="btn wonly" id="nueva">+ Añadir palabra</button></div>
+      <div id="res"></div>
+    </div>
   </div>
 </main>
+<section class="band" id="statsv" hidden>
+  <div class="wrap">
+    <div class="lhead"><button type="button" class="btn ghost sm" data-home>← Inicio</button><h2 class="sth">Estadísticas</h2></div>
+    <div id="stats"></div>
+  </div>
+</section>
 
+<section class="band" id="chatv" hidden>
+  <div class="wrap chatwrap">
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form id="cform" class="cform">
+      <div class="crow"><textarea class="t" id="ctext" rows="1" maxlength="2000" placeholder="Escribí un mensaje…" aria-label="Mensaje"></textarea>
+      <button type="button" class="mic sm" id="cmic" aria-label="Dictar mensaje"></button><button class="btn" id="csend">Enviar</button></div>
+      <p class="msg" id="cmsg" role="status"></p>
+    </form>
+  </div>
+</section>
 <section class="band" id="admin" hidden>
   <div class="wrap">
+    <div class="card" id="v-reg" hidden>
+      <h3>Registro de movimientos</h3>
+      <p class="lead" style="margin:0 0 12px">Todo lo que se hace en el diccionario, con fecha y persona. Solo lo ve quien administra. Podés borrar movimientos, pero no escribirlos ni modificarlos.</p>
+      <div class="row" style="margin-bottom:12px"><select class="chip" id="rgp" aria-label="Filtrar por persona"></select><input class="t" id="rgq" placeholder="Buscar en el registro" style="flex:1;min-width:160px"><button type="button" class="btn ghost sm" id="rgcsv">Descargar archivo</button><button type="button" class="del" id="rgdelall">Borrar los mostrados</button></div>
+      <p class="count" id="rgcount"></p>
+      <div id="rglist"></div>
+    </div>
     <div class="card" id="v-aj">
       <h3>Ajustes</h3>
       <label class="opt"><input type="radio" name="pub" value="1"> <span><b>App pública:</b> cualquiera con el enlace puede consultar y escuchar</span></label>
@@ -307,6 +383,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
   <div class="box wide" role="dialog" aria-modal="true" aria-labelledby="et">
     <h3 id="et">Editar</h3>
     <form id="eform">
+      <p class="eprop" id="eprop" hidden></p>
       <div class="seg" id="ebloque"><button type="button" data-b="puros">Sinónimo puro</button><button type="button" data-b="locos">Sinónimo loco</button></div>
       <p id="ehelp"></p>
       <div id="ecentro"><label for="e-centro">Palabra que cambia de significado</label><input class="t" id="e-centro" placeholder="ej. coger"></div>
@@ -316,14 +393,24 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       </div>
       <div class="g4" id="elangs"></div>
       <label for="e-nota" class="mt">Nota (opcional)</label><input class="t" id="e-nota" placeholder="uso, registro, aclaración…">
-      <div class="efoto"><span id="e-img"></span><label class="up">Elegir foto<input type="file" id="e-file" accept="image/*"></label><button type="button" class="del" id="e-nofoto">Quitar foto</button></div>
-      <div class="wsrch"><label for="e-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="e-wq" placeholder="ej. strawberry"><select class="t" id="e-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="en">EN</option><option value="es">ES</option><option value="ca">CA</option></select><button type="button" class="btn ghost" id="e-wgo">Buscar</button></div><div class="wgrid" id="e-wres"></div></div>
+      <p class="note" id="e-fotolock" hidden>Esta palabra ya tiene foto. Solo quien administra puede cambiarla o quitarla.</p>
+      <div class="efoto" id="e-fotobox"><span id="e-img"></span><label class="up">Elegir foto<input type="file" id="e-file" accept="image/*"></label><button type="button" class="del" id="e-nofoto">Quitar foto</button></div>
+      <div class="wsrch" id="e-wbox"><label for="e-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="e-wq" placeholder="ej. strawberry"><select class="t" id="e-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="en">EN</option><option value="es">ES</option><option value="ca">CA</option></select><button type="button" class="btn ghost" id="e-wgo">Buscar</button></div><div class="wgrid" id="e-wres"></div></div>
       <p class="msg" id="emsg" role="status"></p>
       <div class="row end"><button type="button" class="btn ghost" id="ecancel">Cancelar</button><button class="btn" id="esave">Guardar</button></div>
     </form>
   </div>
 </div>
 
+<div class="dlg" id="prdlg" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="prt">
+    <h3 id="prt"></h3>
+    <p>No está en el diccionario. ¿Qué querés añadir?</p>
+    <div class="seg" id="prtype"><button type="button" data-b="puros" aria-pressed="false">Sinónimo puro</button><button type="button" data-b="locos" aria-pressed="false">Sinónimo loco</button></div>
+    <div id="prstep2" hidden><p class="msg" id="prstatus" style="text-align:left"></p><div id="prlang"></div><div id="praud"></div></div>
+    <div class="row end"><button type="button" class="btn ghost" id="prcancel">Cancelar</button><button type="button" class="btn" id="prgo" hidden>Ver la propuesta</button></div>
+  </div>
+</div>
 <div class="dlg" id="npdlg" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="npt">
     <h3 id="npt">Elegí tu contraseña nueva</h3>
@@ -389,7 +476,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-01-v10";
+const APPV="2026-12-02-v12";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -398,10 +485,11 @@ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const LANGS=[{k:"ar",n:"Argentina",tag:"AR",tts:"es-AR"},{k:"es",n:"España",tag:"ES",tts:"es-ES"},{k:"ca",n:"Català",tag:"CA",tts:"ca-ES"},{k:"en",n:"English",tag:"EN",tts:"en-GB"}];
 const LK=LANGS.map(l=>l.k),LBY=Object.fromEntries(LANGS.map(l=>[l.k,l]));
+let AUDSTD={};
 let ENT=[],TEMAS=[],VOC={},AJ={publico:true,ocultar_standard:true},PEOPLE=[];
 let sb=null,session=null,ME=null,dict=null,canWrite=false,loaded=false;
 const ACACHE={};
-const S={q:"",scope:"all",target:null,bloque:"puros",tema:"all",sort:"tema"};
+const S={q:"",scope:"all",target:null,bloque:"puros",tema:"all",sort:"tema",screen:"home"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const str=(v,n=200)=>typeof v==="string"?v.slice(0,n):"";
@@ -427,18 +515,24 @@ const isUrl=p=>/^https:\/\//.test(p||"");
 const fotoUrl=(p,small)=>{if(!p)return "";if(isUrl(p))return WIKI_OK(p)?(small?p.replace(/\/\d+px-/,"/120px-"):p):"";if(!sb)return "";const u=sb.storage.from("fotos").getPublicUrl(p).data.publicUrl;return typeof u==="string"&&u.startsWith("https://")?u:""};
 
 // búsqueda
-function score(e,q){let best=0,hit=null;
+function score(e,q,all){let best=0,hit=null;
  const test=(f,l,bonus)=>{f=norm(f);if(!f)return;const toks=f.split(" ");let s=0;
   if(f===q||toks.includes(q))s=4;else if(f.startsWith(q))s=3;else if(toks.some(t=>t.startsWith(q)))s=2.5;else if(f.includes(q))s=2;else if(q.length>=4&&(lev(f,q)<=1||toks.some(t=>t.length>=4&&lev(t,q)<=1)))s=1;
   s*=bonus;if(s>best){best=s;hit=l}};
  if(e.bloque==="locos")test(e.palabra,null,1.1);
- for(const l of langsOf(e.bloque).map(x=>x.k)){if(S.scope!=="all"&&S.scope!==l)continue;words(e,l).forEach(w=>test(w,l,1));if(e.frases[l])test(e.frases[l],l,.5);if(e.sig[l])test(e.sig[l],l,.4)}
+ for(const l of langsOf(e.bloque).map(x=>x.k)){if(!all&&S.scope!=="all"&&S.scope!==l)continue;words(e,l).forEach(w=>test(w,l,1));if(e.frases[l])test(e.frases[l],l,.5);if(e.sig[l])test(e.sig[l],l,.4)}
  return{s:best,hit}}
 
 // filtros y orden
 $("scope").insertAdjacentHTML("beforeend",[["all","Todos"],...LANGS.map(l=>[l.k,l.n])].map(([k,n])=>`<button class="chip" data-scope="${k}" aria-pressed="${k==="all"}">${n}</button>`).join(""));
 $("scope").onclick=e=>{const b=e.target.closest("[data-scope]");if(!b)return;S.scope=b.dataset.scope;$("scope").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
-$("blocks").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;S.bloque=b.dataset.b;$("blocks").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+$("blocks").onclick=e=>{const b=e.target.closest("[data-b]");if(b)go(b.dataset.b)};
+$("lseg").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;S.bloque=b.dataset.b;history.replaceState({r:S.bloque},"","#"+S.bloque);render()};
+function syncSeg(){$("lseg").querySelectorAll("[data-b]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.b===S.bloque))}
+$("lback").onclick=()=>{if(S.screen==="home"){S.q="";$("q").value="";S.target=null;render();return}if(history.state&&history.state.r)history.back();else go("")};
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(history.state&&history.state.r)history.back();else go("")});
+$("hchat").onclick=()=>{if(!ME){openLogin();$("lmsg").textContent="El chat es para las personas dadas de alta: entrá con tu cuenta.";return}go("chat")};
+$("hstats").onclick=()=>go("stats");
 $("tema").onchange=()=>{S.tema=$("tema").value;render()};
 $("sort").onclick=e=>{const b=e.target.closest("[data-sort]");if(!b)return;S.sort=b.dataset.sort;render()};
 const SO=()=>S.bloque==="locos"&&S.sort==="tema"?"az":S.sort;
@@ -461,7 +555,14 @@ function rowHTML(e){const f=fotoUrl(e.foto),hw=headWord(e,sortLang());
  const pu=e.videoPoster?vidUrl(e.videoPoster):"";const vt=e.video?(pu?`<span class="vt" title="Tiene video"><img src="${esc(pu)}" alt="" loading="lazy"><b></b></span>`:`<span class="vt no" title="Tiene video"><b></b></span>`):"<span></span>";
  return `<button type="button" class="item" data-open="${esc(e.id)}">${th}${mid}${vt}<span class="go" aria-hidden="true">›</span></button>`}
 
-function render(){if(!loaded)return;renderFilters();const q=norm(S.q);
+function render(){if(!loaded)return;renderFilters();renderHome();const q=norm(S.q),home=S.screen==="home",srch=home&&!!q;
+ $("home").hidden=!home||srch;$("listv").hidden=home&&!srch;$("listv").classList.toggle("smode",srch);syncSeg();
+ if(home&&!srch)return;
+ if(srch){const groups=["puros","locos"].map(b=>({b,rows:ENT.filter(e=>e.bloque===b).map(e=>({e,...score(e,q,true)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s)}));
+  const tot=groups.reduce((n,g)=>n+g.rows.length,0);$("count").textContent=`${tot} resultado${tot===1?"":"s"} para «${S.q}»`;
+  if(!tot){$("res").innerHTML=`<div class="empty">No encontré «${esc(S.q)}» en el diccionario.${canWrite?`<div class="row mt"><button class="btn" data-prop>Buscar en internet y proponer</button><button class="addw" data-addq>o añadirla a mano</button></div>`:""}</div>`;S.auto=false;return}
+  $("res").innerHTML=groups.filter(g=>g.rows.length).map(g=>`<h3 class="gh">${g.b==="puros"?"Sinónimos puros":"Sinónimos locos"}<small>${g.rows.length}</small></h3><div class="list">${g.rows.map(r=>rowHTML(r.e)).join("")}</div>`).join("");
+  if(S.auto&&S.target&&tot===1)openFicha(groups.find(g=>g.rows.length).rows[0].e.id);S.auto=false;return}
  const so=SO();let rows=ENT.filter(e=>e.bloque===S.bloque&&(S.bloque==="locos"||S.tema==="all"||(S.tema==="none"?!e.temaId:String(e.temaId)===S.tema)));
  if(q)rows=rows.map(e=>({e,...score(e,q)})).filter(x=>x.s>0);else rows=rows.map(e=>({e,s:0}));
  const L=sortLang(),az=(a,b)=>norm(headWord(a.e,L)).localeCompare(norm(headWord(b.e,L)),"es");
@@ -470,7 +571,7 @@ function render(){if(!loaded)return;renderFilters();const q=norm(S.q);
  rows.sort((a,b)=>(q?b.s-a.s:0)||(so==="tema"?temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b):so==="az"?az(a,b):(b.m>0)-(a.m>0)||b.m-a.m||temaOrd(a.e.temaId)-temaOrd(b.e.temaId)||az(a,b)));
  const tl=S.target&&LBY[S.target];
  $("count").innerHTML=(q?`${rows.length} resultado${rows.length===1?"":"s"} para «${esc(S.q)}»`:`${rows.length} palabra${rows.length===1?"":"s"}`)+(tl?`<span class="target">Destino: ${tl.n}<button data-untarget aria-label="Quitar destino">✕</button></span>`:"");
- if(!rows.length){$("res").innerHTML=`<div class="empty">${q?`No encontré «${esc(S.q)}» en ${S.bloque==="puros"?"sinónimos puros":"sinónimos locos"}.`:"Todavía no hay palabras aquí."}${canWrite?`<br><button class="btn mt" data-addq>Añadir${q?" «"+esc(S.q)+"»":" una"}</button>`:""}</div>`;return}
+ if(!rows.length){$("res").innerHTML=`<div class="empty">${q?`No encontré «${esc(S.q)}» en ${S.bloque==="puros"?"sinónimos puros":"sinónimos locos"}.`:"Todavía no hay palabras aquí."}${canWrite?(q?`<div class="row mt"><button class="btn" data-prop>Buscar en internet y proponer</button><button class="addw" data-addq>o añadirla a mano</button></div>`:`<br><button class="btn mt" data-addq>Añadir una</button>`):""}</div>`;return}
  let html="";
  if(so==="tema"&&!q){let cur=undefined;rows.forEach(r=>{if(r.e.temaId!==cur){if(cur!==undefined)html+="</div>";cur=r.e.temaId;const n=rows.filter(x=>x.e.temaId===cur).length;html+=`<h3 class="gh">${esc(temaName(cur))}<small>${n}</small></h3><div class="list">`}html+=rowHTML(r.e)});html+="</div>"}
  else html=`<div class="list">${rows.map(r=>rowHTML(r.e)).join("")}</div>`;
@@ -479,7 +580,7 @@ function render(){if(!loaded)return;renderFilters();const q=norm(S.q);
 $("count").onclick=e=>{if(e.target.closest("[data-untarget]")){S.target=null;render()}};
 $("q").addEventListener("input",()=>{S.q=$("q").value;if(!S.q)S.target=null;render()});
 $("sform").onsubmit=e=>{e.preventDefault();runVoiceLike($("q").value)};
-$("res").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openFicha(o.dataset.open);if(e.target.closest("[data-addq]"))openEdit(null,S.q)};
+$("res").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return openFicha(o.dataset.open);if(e.target.closest("[data-prop]"))return openProp(S.q);if(e.target.closest("[data-addq]"))openEdit(null,S.q)};
 $("nueva").onclick=()=>openEdit(null,"");
 function runVoiceLike(t){let s=norm(t),target=null;
  const tg=[["ca",/\b(en )?(catalan|catala)\b/],["en",/\b(en )?(ingles|english)\b/],["es",/\b(en )?(espana|espanol de espana|castellano de espana|peninsular)\b/],["ar",/\b(en )?(argentina|argentino|castellano argentino)\b/]];
@@ -487,11 +588,42 @@ function runVoiceLike(t){let s=norm(t),target=null;
  s=s.replace(/\b(como se dice|como se llama|como dicen|que significa|que quiere decir|traduceme|traducime|traduce|traduci|traducir|la palabra)\b/g," ").replace(/\b(en|de)\s*$/," ").trim().replace(/^(el|la|los|las|un|una)\s+/,"").trim();
  const orig=t.trim();S.target=target;S.auto=!!target;S.q=(target||s!==norm(orig))?s:orig;$("q").value=S.q;render()}
 
+// navegación: inicio, listas, chat, estadísticas
+function go(r,push=true){r=r||"";
+ if(r==="puros"||r==="locos"){if(VIEW!=="dic")setView("dic");const ch=S.screen!=="list"||S.bloque!==r;S.bloque=r;S.screen="list";S.q="";$("q").value="";S.target=null;render();if(ch)window.scrollTo(0,0)}
+ else if(["chat","stats","aj","tem","per","reg"].includes(r)){if(r==="chat"&&!ME)return go("",push);if(["aj","tem","per","reg"].includes(r)&&!(ME&&ME.admin))return go("",push);setView(r);window.scrollTo(0,0)}
+ else{r="";if(VIEW!=="dic")setView("dic");S.screen="home";S.q="";$("q").value="";S.target=null;render();window.scrollTo(0,0)}
+ if(push){const h=r?"#"+r:"";if(location.hash!==h)history.pushState({r:r||"inicio"},"",h||location.pathname)}}
+function renderHome(){for(const b of ["puros","locos"])$("n-"+b).textContent=ENT.filter(e=>e.bloque===b).length+" palabras";
+ let nv=0;for(const k in VOC)nv+=Object.keys(VOC[k]).length;$("hstatsub").textContent=`${ENT.length} palabras · ${nv} voces`;
+ $("hchatsub").textContent=ME?"Para hablar entre todos":"Entrá para chatear"}
+const ago=t=>{const d=(Date.now()-t)/1000;if(d<90)return "hace un momento";if(d<3600)return `hace ${Math.round(d/60)} min`;if(d<86400)return `hace ${Math.round(d/3600)} h`;if(d<86400*30)return `hace ${Math.round(d/86400)} días`;return new Date(t).toLocaleDateString("es",{day:"numeric",month:"short"})};
+function bars(rows,max){return rows.map(r=>`<div class="brow"><span>${r.lab}</span><span class="bar2"><i style="width:${max?Math.max(2,Math.round(r.n/max*100)):0}%;background:${r.col||"var(--ink)"}"></i></span><span class="v">${r.txt??r.n}</span></div>`).join("")}
+function renderStats(){if(!loaded)return;const P=ENT.filter(e=>e.bloque==="puros"),LO=ENT.filter(e=>e.bloque==="locos");
+ const all=[];for(const k in VOC)for(const p in VOC[k])all.push({k,p,...VOC[k][p]});
+ const KM={};ENT.forEach(e=>keysOf(e).forEach(k=>{if(!KM[k])KM[k]=e.id}));
+ const COL={ar:"var(--ar)",es:"var(--es)",ca:"var(--ca)",en:"var(--en)"};
+ const cov=(list,l)=>{const w=list.flatMap(e=>words(e,l));const y=w.filter(x=>hasMine(akey(l,x))).length;return{lab:LBY[l].n,n:w.length?y/w.length:0,txt:`${y} de ${w.length}`,col:COL[l]}};
+ const per={};all.forEach(v=>per[v.p]=(per[v.p]||0)+1);const perR=Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([p,n])=>({lab:esc(p),n,col:pcol(p)}));
+ const tem=TEMAS.map(t=>({lab:esc(t.nombre),n:P.filter(e=>e.temaId===t.id).length})).filter(r=>r.n);
+ const last=all.filter(v=>KM[v.k]).sort((a,b)=>b.t-a.t).slice(0,8);
+ const lastE=[...ENT].sort((a,b)=>b.t-a.t).slice(0,6);
+ $("stats").innerHTML=`<div class="kpis"><div class="kpi"><b>${P.length}</b><span>sinónimos puros</span></div><div class="kpi"><b>${LO.length}</b><span>sinónimos locos</span></div><div class="kpi"><b>${all.length}</b><span>voces grabadas</span></div><div class="kpi"><b>${ENT.filter(e=>e.foto).length}</b><span>fotos</span></div><div class="kpi"><b>${ENT.filter(e=>e.video).length}</b><span>videos</span></div></div>
+ <div class="sgrid">
+ <div class="sbox"><h3>Voces de cada persona</h3>${perR.length?bars(perR,Math.max(...perR.map(r=>r.n))):'<p class="msg">Todavía no hay voces grabadas.</p>'}</div>
+ <div class="sbox"><h3>Sinónimos puros con voz nuestra</h3>${bars(LANGS.map(l=>cov(P,l.k)),1)}<p class="note">Palabras de cada idioma que ya tienen al menos una voz grabada por vosotros.</p></div>
+ <div class="sbox"><h3>Sinónimos locos con voz nuestra</h3>${bars(LOC.map(l=>cov(LO,l)),1)}</div>
+ <div class="sbox"><h3>Palabras por tema</h3>${tem.length?bars(tem,Math.max(...tem.map(r=>r.n))):'<p class="msg">Sin temas.</p>'}</div>
+ <div class="sbox"><h3>Últimas grabaciones</h3>${last.length?`<ul class="lastl">${last.map(v=>`<li><button type="button" data-st="${esc(KM[v.k])}"><span><b style="color:${pcol(v.p)}">${esc(v.p)}</b> · «${esc((v.palabra||"").slice(0,40))}» <small>${esc((LBY[v.lang]||{tag:""}).tag)}</small></span><small>${esc(ago(v.t))}</small></button></li>`).join("")}</ul>`:'<p class="msg">Todavía no hay grabaciones.</p>'}</div>
+ <div class="sbox"><h3>Últimas palabras añadidas</h3><ul class="lastl">${lastE.map(e=>`<li><button type="button" data-st="${esc(e.id)}"><span>«${esc(headWord(e,"es"))}» <small>${e.bloque==="locos"?"loco":"puro"}</small></span><small>${esc(ago(e.t))}</small></button></li>`).join("")}</ul></div>
+ </div>`}
+$("stats").onclick=e=>{const b=e.target.closest("[data-st]");if(b)openFicha(b.dataset.st)};
+
 // ficha
 let FID=null;
 function vbar(key,text,l){const vs=voicesOf(key),names=Object.keys(vs).sort((a,b)=>(b===(ME&&ME.nombre))-(a===(ME&&ME.nombre))||a.localeCompare(b,"es"));
- const hideStd=AJ.ocultar_standard&&names.length>0,canRec=ME&&ME.lenguas.includes(l);
- return `<div class="vz">${names.map(n=>`<button type="button" class="vb mine" data-play="${esc(key)}" data-p="${esc(n)}" aria-label="Escuchar con la voz de ${esc(n)}">${SPK}<span>${esc(n)}</span></button>`).join("")}${hideStd?"":`<button type="button" class="vb std" data-say="${esc(text)}" data-l="${l}" aria-label="Escuchar con la voz Standard">${SPK}<span>Standard</span></button>`}${canRec?`<button type="button" class="rec" data-rec="${esc(key)}" data-w="${esc(text)}" data-l="${l}">${vs[ME.nombre]?"Cambiar mi voz":"Grabar mi voz"}</button>`:""}</div>`}
+ const hideStd=AJ.ocultar_standard&&names.length>0,canRec=ME&&ME.lenguas.includes(l),au=AUDSTD[key];
+ return `<div class="vz">${names.map(n=>`<button type="button" class="vb mine" data-play="${esc(key)}" data-p="${esc(n)}" aria-label="Escuchar con la voz de ${esc(n)}">${SPK}<span>${esc(n)}</span></button>`).join("")}${hideStd?"":`<button type="button" class="vb std" data-say="${esc(text)}" data-l="${l}"${au?` data-aud="${esc(au)}" title="Grabación real de Wikimedia Commons"`:""} aria-label="Escuchar con la voz Standard">${SPK}<span>Standard</span></button>`}${canRec?`<button type="button" class="rec" data-rec="${esc(key)}" data-w="${esc(text)}" data-l="${l}">${vs[ME.nombre]?"Cambiar mi voz":"Grabar mi voz"}</button>`:""}</div>`}
 function corner(e,l){const w=words(e,l.k),fr=e.frases[l.k];let h=`<div class="corner ${l.k}${S.target===l.k?" tgt":""}"><span class="tag">${l.tag} · ${l.n}</span>`;
  if(e.bloque==="locos"){h+=w.length?w.map(x=>`<div class="fx">${esc(x)}</div>${vbar(akey(l.k,x),x,l.k)}`).join(""):`<div class="fx" style="color:var(--mute)">—</div>`;
   if(e.sig[l.k])h+=`<div class="fsig"><b>«${esc(e.palabra)}»</b> aquí: ${esc(e.sig[l.k])}</div>`;return h+"</div>"}
@@ -504,12 +636,13 @@ function renderFicha(){const e=ENT.find(x=>x.id===FID);if(!e){closeFicha();retur
  const disc=f?`<img src="${esc(f)}" alt="">`:e.bloque==="locos"?`<span class="cw">${esc(e.palabra)}</span>`:`<span class="ph">${canWrite?"Sin foto · añadila con «Editar»":"Sin foto"}</span>`;
  const tit=e.bloque==="locos"&&f?`<h2 class="ftit">«${esc(e.palabra)}»</h2>`:"";
  $("fbox").innerHTML=`<div class="fh"><button type="button" class="btn ghost sm" id="fback">← Volver</button><span class="t">${e.bloque==="locos"?"Sinónimo loco":"Sinónimo puro · "+esc(temaName(e.temaId))}</span><div class="fact wonly"><button type="button" class="btn sm" id="fedit">Editar</button><button type="button" class="del" id="fdel">Eliminar</button></div></div>${tit}
- <div class="sq hasc${e.bloque==="locos"?" loc":""}">${langsOf(e.bloque).map(l=>corner(e,l)).join("")}<div class="center"><div class="disc">${disc}</div></div></div>${f&&e.fotoCred?`<p class="fcred">Foto: ${isUrl(e.fotoSrc)?`<a href="${esc(e.fotoSrc)}" target="_blank" rel="noopener">${esc(e.fotoCred)}</a>`:esc(e.fotoCred)}</p>`:""}${e.nota?`<p class="fnota">${esc(e.nota)}</p>`:""}${videoHTML(e)}`;
+ <div class="sq hasc${e.bloque==="locos"?" loc":""}">${langsOf(e.bloque).map(l=>corner(e,l)).join("")}<div class="center"><div class="disc">${disc}</div></div></div>${f&&e.fotoCred?`<p class="fcred">Foto: ${isUrl(e.fotoSrc)?`<a href="${esc(e.fotoSrc)}" target="_blank" rel="noopener">${esc(e.fotoCred)}</a>`:esc(e.fotoCred)}</p>`:""}${keysOf(e).some(k=>AUDSTD[k])?`<p class="fcred">La voz Standard de algunas palabras es una grabación real de Wikimedia Commons.</p>`:""}${e.nota?`<p class="fnota">${esc(e.nota)}</p>`:""}${videoHTML(e)}`;
  open.forEach(k=>toggleFrase(k,true));lazyPoster(e)}
 function toggleFrase(k,on){const b=document.querySelector(`#fbox [data-fr="${k}"]`),d=$("fr-"+k);if(!b||!d)return;on=on??d.hidden;d.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Ocultar frase":"Ver frase"}
 function openFicha(id,push=true){FID=id;renderFicha();$("ficha").hidden=false;document.body.style.overflow="hidden";if(push&&location.hash!=="#p-"+id)history.pushState({f:id},"","#p-"+id);setTimeout(()=>{const b=$("fback");b&&b.focus()},0)}
-function closeFicha(fromPop){FID=null;$("ficha").hidden=true;document.body.style.overflow="";stopAll();if(!fromPop&&location.hash.startsWith("#p-")){if(history.state&&history.state.f)history.back();else history.replaceState(null,"",location.pathname)}}
-window.addEventListener("popstate",()=>{const m=location.hash.match(/^#p-(.+)$/);if(m&&ENT.some(e=>e.id===m[1]))openFicha(m[1],false);else if(FID)closeFicha(true)});
+let SKIPPOP=false;
+function closeFicha(fromPop){FID=null;$("ficha").hidden=true;document.body.style.overflow="";stopAll();if(!fromPop&&location.hash.startsWith("#p-")){if(history.state&&history.state.f){SKIPPOP=true;history.back()}else history.replaceState(null,"",location.pathname)}}
+window.addEventListener("popstate",()=>{if(SKIPPOP){SKIPPOP=false;return}const h=location.hash,m=h.match(/^#p-(.+)$/);if(m&&ENT.some(e=>e.id===m[1])){openFicha(m[1],false);return}if(FID){closeFicha(true);return}go(h.slice(1),false)});
 $("ficha").onclick=e=>{if(e.target===$("ficha"))return closeFicha();
  if(e.target.closest("#fback"))return closeFicha();
  if(e.target.closest("#fedit"))return openEdit(FID);
@@ -521,7 +654,8 @@ $("ficha").onclick=e=>{if(e.target===$("ficha"))return closeFicha();
  if(e.target.closest("[data-vid]"))return openVid();if(e.target.closest("[data-vdel]"))return delVid()};
 
 // voz: pronunciación Standard
-async function say(btn){const w=btn.dataset.say.replace(/\(.*?\)/g,"").replace(/\s*\/\s*/g,", ").trim(),l=LBY[btn.dataset.l];stopAll();btn.classList.add("on");try{await local(w,l.tts)}catch(e){}btn.classList.remove("on")}
+async function say(btn){if(btn.dataset.aud&&WIKI_OK(btn.dataset.aud)){stopAll();btn.classList.add("on");const a=new Audio(btn.dataset.aud);player=a;a.onended=a.onerror=()=>btn.classList.remove("on");a.play().catch(()=>btn.classList.remove("on"));return}
+ const w=btn.dataset.say.replace(/\(.*?\)/g,"").replace(/\s*\/\s*/g,", ").trim(),l=LBY[btn.dataset.l];stopAll();btn.classList.add("on");try{await local(w,l.tts)}catch(e){}btn.classList.remove("on")}
 function local(w,lang){return new Promise((ok,ko)=>{if(!("speechSynthesis"in window))return ko();const u=new SpeechSynthesisUtterance(w);u.lang=lang;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.replace("_","-")===lang)||vs.find(v=>v.lang.startsWith(lang.slice(0,2)));if(v)u.voice=v;u.onend=ok;u.onerror=ko;speechSynthesis.cancel();speechSynthesis.speak(u)})}
 let player=null;
 function stopAll(){document.querySelectorAll(".vb.on").forEach(x=>x.classList.remove("on"));document.querySelectorAll("#fbox video").forEach(v=>{try{v.pause()}catch(e){}});if(player){player.pause();player=null}try{speechSynthesis.cancel()}catch(e){}}
@@ -590,13 +724,18 @@ function setEB(b){EB=b;const L=b==="locos";$("etemawrap").hidden=L;$("ebloque").
  document.querySelectorAll("#elangs .ew").forEach(x=>{const l=x.closest(".wlist").dataset.l;x.placeholder=L?XPH[l]:"";x.setAttribute("aria-label",L?"Expresión":"Palabra")})}
 $("ebloque").onclick=e=>{const b=e.target.closest("[data-b]");if(b)setEB(b.dataset.b)};
 function renderEImg(url){$("e-img").innerHTML=url?`<img src="${esc(url)}" alt="Foto">`:`<span class="ph0" style="display:inline-block"></span>`;$("e-nofoto").hidden=!url}
-function openEdit(id,prefill){if(!canWrite)return openLogin();const e=id?ENT.find(x=>x.id===id):null;EID=id;EFOTO=null;ENOFOTO=false;EWIKI=null;WRES=[];$("e-wres").innerHTML="";const en0=e&&clean(words(e,"en")[0]);$("e-wq").value=e?(en0||clean(words(e,"es")[0])||e.palabra||""):(prefill||"");$("e-wl").value=e&&!en0?"es":"en";
- $("et").textContent=e?"Editar":"Añadir palabra";setEB(e?e.bloque:S.bloque);renderELangs(e);setEB(EB);
+let EAUD=null;
+function openEdit(id,prefill,prop){if(!canWrite)return openLogin();const e=id?ENT.find(x=>x.id===id):null;EAUD=prop&&prop.aud||null;EID=id;EFOTO=null;ENOFOTO=false;EWIKI=null;WRES=[];$("e-wres").innerHTML="";const en0=e&&clean(words(e,"en")[0]);$("e-wq").value=e?(en0||clean(words(e,"es")[0])||e.palabra||""):(prefill||"");$("e-wl").value=e&&!en0?"es":"en";
+ $("et").textContent=e?"Editar":"Añadir palabra";setEB(e?e.bloque:prop?prop.bloque:S.bloque);renderELangs(e);setEB(EB);
+ $("eprop").hidden=!prop;if(prop){for(const[k,w]of Object.entries(prop.palabras||{})){const i=document.querySelector(`#elangs .wlist[data-l="${k}"] .ew`);if(i&&w[0])i.value=w[0]}
+  $("eprop").textContent="Propuesta automática desde internet (Wiktionary y traductor MyMemory). Revisala antes de guardar."+(prop.same?" Argentina y España salen con la misma palabra: corregí la que corresponda.":"")+(prop.aud?` Incluye una grabación real de Wikimedia Commons para «${prop.aud.word}» como voz Standard.`:"");
+  const en=(prop.palabras&&prop.palabras.en||[])[0];$("e-wq").value=clean(en||prop.centro||prop.word||"");$("e-wl").value=en?"en":"es"}
  $("e-centro").value=e?e.palabra||"":(S.bloque==="locos"?prefill||"":"");
  if(!e&&prefill&&S.bloque==="puros"){const l=S.scope==="all"?"es":S.scope;const inp=document.querySelector(`#elangs .wlist[data-l="${l}"] .ew`);if(inp)inp.value=prefill}
  $("e-tema").innerHTML=`<option value="">Sin tema</option>`+TEMAS.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join("")+`<option value="__new">+ Tema nuevo…</option>`;
  $("e-tema").value=e?(e.temaId?String(e.temaId):""):(S.tema!=="all"&&S.tema!=="none"?S.tema:"");$("e-newtema").hidden=true;$("e-tnom").value="";
- $("e-nota").value=e?e.nota:"";renderEImg(e?fotoUrl(e.foto):"");$("emsg").textContent="";$("edlg").hidden=false;$("ecancel").focus()}
+ if(prop&&prop.centro)$("e-centro").value=prop.centro;
+ $("e-nota").value=e?e.nota:"";renderEImg(e?fotoUrl(e.foto):"");const lock=!!(e&&e.foto&&!(ME&&ME.admin));$("e-fotolock").hidden=!lock;$("e-fotobox").hidden=lock;$("e-wbox").hidden=lock;$("emsg").textContent="";$("edlg").hidden=false;$("ecancel").focus()}
 $("e-tema").onchange=()=>{$("e-newtema").hidden=$("e-tema").value!=="__new";if(!$("e-newtema").hidden)$("e-tnom").focus()};
 $("elangs").onclick=e=>{const a=e.target.closest(".addw");if(a){const wl=document.querySelector(`#elangs .wlist[data-l="${a.dataset.l}"]`);wl.insertAdjacentHTML("beforeend",wrow(a.dataset.l,""));wl.lastElementChild.querySelector("input").focus();return}
  const x=e.target.closest(".xw");if(x){const wl=x.closest(".wlist");if(wl.children.length>1)x.parentElement.remove();else x.parentElement.querySelector("input").value=""}};
@@ -618,6 +757,7 @@ $("eform").onsubmit=async ev=>{ev.preventDefault();if(dTarget)dict.stop();const 
   if(tema==="__new"){const nom=$("e-tnom").value.trim();if(!nom)throw new Error("Falta el nombre del tema nuevo");const ex=TEMAS.find(t=>norm(t.nombre)===norm(nom));
    if(ex)tema=ex.id;else{const r=await sb.from("temas").insert({nombre:nom,orden:Math.max(0,...TEMAS.map(t=>t.orden))+10}).select("id").single();if(r.error)throw r.error;tema=r.data.id}}
   const v={bloque:EB,palabra:EB==="locos"?centro:null,tema_id:tema?Number(tema):null,palabras,frases,significados,formato:2,nota:$("e-nota").value.trim()};
+  if(!EID&&EAUD&&EB==="puros"&&(palabras[EAUD.lang]||[]).includes(EAUD.word))v.audios={[akey(EAUD.lang,EAUD.word)]:{url:EAUD.url,src:EAUD.src}};
   let id=EID;
   if(id){const r=await sb.from("entradas").update(v).eq("id",id);if(r.error)throw r.error}
   else{const r=await sb.from("entradas").insert(v).select("id").single();if(r.error)throw r.error;id=String(r.data.id)}
@@ -685,7 +825,7 @@ const VMT=(()=>{if(!window.MediaRecorder)return "";for(const t of["video/mp4;cod
 const vidUrl=p=>{if(!sb||!p)return "";const u=sb.storage.from("videos").getPublicUrl(p).data.publicUrl;return typeof u==="string"&&u.startsWith("https://")?u:""};
 function videoHTML(e){const u=vidUrl(e.video);let h='<div class="fvid">';
  if(u)h+=`<video controls playsinline preload="metadata" crossorigin="anonymous" data-poster-for="${esc(e.id)}" src="${esc(u)}#t=0.1"></video>${e.videoPor?`<p class="fcred">Video de ${esc(e.videoPor)}</p>`:""}`;
- if(canWrite)h+=`<div class="row wonly"><button type="button" class="btn ${u?"ghost ":""}sm" data-vid>${u?"Cambiar video":"Añadir video"}</button>${u?'<button type="button" class="del" data-vdel>Quitar video</button>':""}</div>`;
+ if(canWrite&&(!u||(ME&&ME.admin)))h+=`<div class="row wonly"><button type="button" class="btn ${u?"ghost ":""}sm" data-vid>${u?"Cambiar video":"Añadir video"}</button>${u?'<button type="button" class="del" data-vdel>Quitar video</button>':""}</div>`;
  return h+"</div>"}
 const V={stream:null,facing:"user",mr:null,timer:null,blob:null,file:null,busy:false};
 const vmsg=t=>$("vmsg").textContent=t;
@@ -741,11 +881,52 @@ function posterFrom(url){return new Promise((ok,ko)=>{const v=document.createEle
  v.onloadeddata=()=>{v.currentTime=Math.min(0.6,(isFinite(v.duration)?v.duration:1)/2)};v.onseeked=async()=>{clearTimeout(to);try{ok(await grabFrame(v))}catch(e){ko(e)}};v.onerror=()=>{clearTimeout(to);ko(new Error("video"))};v.src=url})}
 const POSTERING=new Set();
 async function lazyPoster(e){if(!canWrite||!e||!e.video||e.videoPoster||POSTERING.has(e.id))return;POSTERING.add(e.id);
- try{const pb=await posterFrom(vidUrl(e.video));const pp=e.video.replace(/\.\w+$/,"")+".jpg";const up=await sb.storage.from("videos").upload(pp,pb,{contentType:"image/jpeg",upsert:true});if(up.error)return;
+ try{const pb=await posterFrom(vidUrl(e.video));const pp=e.video.replace(/\.\w+$/,"")+".jpg";const up=await sb.storage.from("videos").upload(pp,pb,{contentType:"image/jpeg"});if(up.error)return;
   const r=await sb.from("entradas").update({video_poster:pp}).eq("id",e.id);if(!r.error){e.videoPoster=pp;render()}}catch(x){}}
 async function delVid(){const e=ENT.find(x=>x.id===FID);if(!e||!e.video)return;if(!window.confirm("¿Quitar el video de esta palabra?"))return;
  const r=await sb.from("entradas").update({video:null,video_por:null,video_poster:null}).eq("id",e.id);if(r.error)return alert("No se pudo quitar"+errText(r.error));
  sb.storage.from("videos").remove([e.video,e.videoPoster].filter(Boolean));await loadAll()}
+
+// propuesta desde internet (gratis: Wiktionary + MyMemory + Wikimedia Commons)
+let PR={};
+const jget=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+async function detectLang(word){const tryW=async w=>{const j=await jget(`https://es.wiktionary.org/w/api.php?action=parse&format=json&origin=*&prop=sections&redirects=1&page=${encodeURIComponent(w)}`);return j.error?null:j};
+ try{let j=await tryW(word);if(!j&&word!==word.toLowerCase())j=await tryW(word.toLowerCase());if(!j)return [];
+  const names=(j.parse.sections||[]).filter(x=>String(x.toclevel)==="1").map(x=>txt(x.line)),f=[];
+  if(names.some(n=>/español/i.test(n)))f.push("es");if(names.some(n=>/catal[aá]n/i.test(n)))f.push("ca");if(names.some(n=>/ingl[eé]s/i.test(n)))f.push("en");return f}catch(e){return null}}
+async function translate(word,from,to){try{const j=await jget(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=${from}|${to}`);let t=j&&j.responseData&&j.responseData.translatedText;
+ if(typeof t!=="string")return "";t=t.trim();if(!t||/MYMEMORY|INVALID|QUERY LENGTH|LIMIT/i.test(t))return "";if(word===word.toLowerCase())t=t.toLowerCase();return t.slice(0,80)}catch(e){return ""}}
+const AUDPAT={es:[/^File:Es-(?!am|ar|mx|co|cl|pe|ve|uy)/i,/^File:LL-Q1321 \(spa\)/i,/^File:Es-/i],ar:[/^File:Es-(ar|am-lat|am)-/i,/^File:LL-Q1321 \(spa\)/i,/^File:Es-/i],ca:[/^File:Ca-/i,/^File:LL-Q7026 \(cat\)/i],en:[/^File:En-uk-/i,/^File:En-(gb|au)-/i,/^File:LL-Q1860 \(eng\)/i,/^File:En-us-/i,/^File:En-/i]};
+async function findAudio(word,lang){try{const j=await jget("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&list=search&srnamespace=6&srlimit=50&srsearch="+encodeURIComponent(`intitle:"${word}" filetype:audio`));
+  const titles=((j.query&&j.query.search)||[]).map(x=>x.title),w=norm(word);
+  const ends=t=>norm(t.replace(/^File:/,"").replace(/\.(ogg|oga|wav|mp3|flac|opus|webm)$/i,"")).endsWith(w);
+  for(const re of AUDPAT[lang]||[]){const t=titles.find(x=>re.test(x)&&ends(x));if(!t)continue;
+   const k=await jget("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&titles="+encodeURIComponent(t));
+   const pg=Object.values((k.query&&k.query.pages)||{})[0],u=pg&&pg.imageinfo&&pg.imageinfo[0]&&pg.imageinfo[0].url;
+   if(WIKI_OK(u))return{url:u,src:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(t.replace(/ /g,"_")),file:t}}}catch(e){}return null}
+function openProp(word){if(!canWrite)return openLogin();PR={word:String(word||"").trim(),tipo:null,lang:null,clear:false,aud:null};if(!PR.word)return;
+ $("prt").textContent=`«${PR.word}»`;$("prstep2").hidden=true;$("prgo").hidden=true;$("prtype").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));$("prdlg").hidden=false}
+$("prcancel").onclick=()=>{stopAll();$("prdlg").hidden=true};
+$("prtype").onclick=async e=>{const b=e.target.closest("[data-b]");if(!b)return;PR.tipo=b.dataset.b;PR.lang=null;PR.aud=null;PR.clear=false;
+ $("prtype").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("prstep2").hidden=false;$("prlang").innerHTML="";$("praud").innerHTML="";$("prgo").hidden=true;$("prstatus").textContent="Buscando en Wiktionary…";
+ const tipo=PR.tipo,f=await detectLang(PR.word);if(PR.tipo!==tipo)return;
+ const allowed=tipo==="locos"?LOC:LK;let opts=null;
+ if(f&&f.length===1&&f[0]==="es"){PR.clear=true;opts=["ar","es"];$("prstatus").textContent="Es una palabra en castellano (según Wiktionary). ¿De dónde es?"}
+ else if(f&&f.length===1&&allowed.includes(f[0])){PR.clear=true;PR.lang=f[0];$("prstatus").textContent=`Idioma: ${LBY[f[0]].n} (según Wiktionary).`}
+ else{opts=allowed;$("prstatus").textContent=f===null?"No pude consultar Wiktionary. ¿En qué idioma es?":f.length>1?"Existe en varios idiomas. ¿En cuál la estás buscando?":"No la encontré en Wiktionary. ¿En qué idioma es?"}
+ if(opts)$("prlang").innerHTML=`<div class="bar">${opts.map(k=>`<button type="button" class="chip" data-pl="${k}" aria-pressed="false">${LBY[k].n}</button>`).join("")}</div>`;
+ if(PR.lang)await prAudio();$("prgo").hidden=!PR.lang};
+$("prlang").onclick=async e=>{const b=e.target.closest("[data-pl]");if(!b)return;PR.lang=b.dataset.pl;$("prlang").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(PR.clear)await prAudio();else{PR.aud=null;$("praud").innerHTML=""}$("prgo").hidden=false};
+async function prAudio(){if(PR.tipo!=="puros"){PR.aud=null;$("praud").innerHTML="";return}$("praud").innerHTML='<p class="msg" style="text-align:left">Buscando una grabación real…</p>';
+ const lang=PR.lang;PR.aud=await findAudio(PR.word,lang);if(PR.lang!==lang)return;
+ $("praud").innerHTML=PR.aud?`<p class="msg" style="text-align:left">Encontré una grabación real en Wikimedia Commons: <button type="button" class="vb" id="prplay">${SPK}<span>Escuchar</span></button></p>`:'<p class="msg" style="text-align:left">No encontré ninguna grabación real: quedará la voz Standard de siempre.</p>'}
+$("praud").onclick=e=>{if(e.target.closest("#prplay")&&PR.aud){stopAll();player=new Audio(PR.aud.url);player.play().catch(()=>{})}};
+$("prgo").onclick=async()=>{if(!PR.lang)return;stopAll();$("prgo").disabled=true;const pal={};
+ if(PR.tipo==="puros"){$("prstatus").textContent="Traduciendo…";const code=k=>k==="ar"?"es":k,src=code(PR.lang);
+  await Promise.all(LK.map(async k=>{if(k===PR.lang||code(k)===src){pal[k]=[PR.word];return}const t=await translate(PR.word,src,code(k));if(t)pal[k]=[t]}))}
+ $("prgo").disabled=false;$("prdlg").hidden=true;
+ openEdit(null,"",{bloque:PR.tipo,palabras:pal,centro:PR.tipo==="locos"?PR.word:"",word:PR.word,aud:PR.aud?{...PR.aud,lang:PR.lang,word:PR.word}:null,same:PR.tipo==="puros"&&(PR.lang==="ar"||PR.lang==="es")})};
 
 // dictado
 const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -756,13 +937,13 @@ dict=SRec?(()=>{let rec=null;return{start(lang,cont){rec=new SRec();rec.lang=lan
   rec.onresult=e=>{let t="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)dBase=join(dBase,r[0].transcript);else t+=r[0].transcript}if(dTarget)dTarget.value=join(dBase,t)};
   rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")$("hint").textContent="Sin permiso para el micrófono: podés escribir."};
   rec.onend=()=>endDict(true);rec.start()},stop(){try{rec&&rec.stop()}catch(e){}}}})():null;
-if(!dict){document.body.classList.add("nomic");$("hint").textContent="Escribí una palabra en cualquiera de los cuatro idiomas."}
+if(!dict){document.body.classList.add("nomic")}
 function micClick(btn,input,lang){if(!dict)return;if(dTarget){dict.stop();return}
  dTarget=input;dBtn=btn;dBase=input.id==="q"?"":input.value;if(input.id==="q")input.value="";btn.classList.add("on");
  if(input.id==="q"){$("hint").textContent="Te escucho…";$("hint").classList.add("live")}
  try{dict.start(lang,input.id!=="q")}catch(e){endDict(false)}}
 function endDict(run){const t=dTarget;dTarget=null;if(dBtn)dBtn.classList.remove("on");dBtn=null;$("hint").classList.remove("live");
- if(!t)return;if(t.id==="q"){$("hint").textContent="Probá decir: «¿Cómo se dice frutilla en catalán?»";if(run&&t.value.trim())runVoiceLike(t.value)}}
+ if(!t)return;if(t.id==="q"){$("hint").textContent="";if(run&&t.value.trim())runVoiceLike(t.value)}}
 $("qmic").onclick=()=>micClick($("qmic"),$("q"),S.scope==="all"?"es-ES":LBY[S.scope].tts);
 $("elangs").addEventListener("click",e=>{const b=e.target.closest(".mic.sm");if(b)micClick(b,b.parentElement.querySelector("input"),LBY[b.dataset.l].tts)});
 if(!("speechSynthesis"in window))document.body.classList.add("nospeak");else{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
@@ -775,13 +956,15 @@ async function loadAll(){const[a,b,t]=await Promise.all([sb.from("entradas").sel
  ENT=a.data.map(v=>{const pw=v.palabras&&typeof v.palabras==="object"?v.palabras:{},fr=v.frases&&typeof v.frases==="object"?v.frases:{};const w={},f={};
   for(const l of LK){if(Array.isArray(pw[l]))w[l]=pw[l].filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,120));if(typeof fr[l]==="string"&&fr[l].trim())f[l]=fr[l].slice(0,300)}
   return{semilla:str(v.semilla,10),fotoCred:str(v.foto_credito,200),fotoSrc:str(v.foto_fuente,300),sig:(()=>{const o={},g=v.significados&&typeof v.significados==="object"?v.significados:{};for(const l of LK)if(typeof g[l]==="string"&&g[l].trim())o[l]=g[l].slice(0,300);return o})(),video:str(v.video,200),videoPoster:str(v.video_poster,220),videoPor:str(v.video_por,30),id:String(v.id),bloque:v.bloque==="locos"?"locos":"puros",palabra:str(v.palabra,60),temaId:v.tema_id??null,words:w,frases:f,nota:str(v.nota,300),foto:str(v.foto),t:Date.parse(v.created_at)||0}});
- const vv={};b.data.forEach(v=>{const k=str(v.clave),p=str(v.persona);if(!k||!p)return;(vv[k]=vv[k]||{})[p]={archivo:str(v.archivo),t:Date.parse(v.updated_at)||0}});VOC=vv;
- loaded=true;render();if(FID)renderFicha();if(ME&&ME.admin)renderTemas();
+ const AS={};a.data.forEach(v=>{const o=v.audios&&typeof v.audios==="object"?v.audios:{};for(const k in o){const u=o[k]&&o[k].url;if(WIKI_OK(u))AS[String(k)]=u}});AUDSTD=AS;
+ const vv={};b.data.forEach(v=>{const k=str(v.clave),p=str(v.persona);if(!k||!p)return;(vv[k]=vv[k]||{})[p]={palabra:str(v.palabra,300),lang:str(v.lang,2),archivo:str(v.archivo),t:Date.parse(v.updated_at)||0}});VOC=vv;
+ loaded=true;render();if(FID)renderFicha();if(VIEW==="stats")renderStats();if(ME&&ME.admin)renderTemas();
  const m=location.hash.match(/^#p-(.+)$/);if(m&&!FID&&ENT.some(e=>e.id===m[1]))openFicha(m[1],false)}
 async function loadMe(){ME=null;
  if(session){const r=await sb.from("miembros").select("*").eq("email",(session.user.email||"").toLowerCase()).maybeSingle();
   if(r.data)ME={nombre:str(r.data.nombre,30),lenguas:Array.isArray(r.data.lenguas)?r.data.lenguas:[],admin:!!r.data.admin}}
- canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!adm;if(!adm)setView("dic");if(adm)loadPeople()}
+ if(!ME&&chatOn)chatStop();
+ canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!ME;document.querySelectorAll("#nav .adminonly").forEach(b=>b.hidden=!adm);if(!ME||(!adm&&VIEW!=="chat"))setView("dic");if(adm)loadPeople();chatStart()}
 async function loadAjustes(){const r=await sb.from("ajustes").select("*").eq("id",1).maybeSingle();
  AJ={publico:!(r.data&&r.data.publico===false),ocultar_standard:!(r.data&&r.data.ocultar_standard===false)};
  document.querySelectorAll("[name=pub]").forEach(x=>x.checked=(x.value==="1")===AJ.publico);$("ocstd").checked=AJ.ocultar_standard;gate()}
@@ -824,9 +1007,9 @@ $("lform").onsubmit=async e=>{e.preventDefault();const email=$("lmail").value.tr
 // pestañas de administración
 let VIEW="dic";
 function setView(v){VIEW=v;document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- const adm=v!=="dic";$("admin").hidden=!adm;document.body.classList.toggle("admview",adm);["aj","tem","per"].forEach(k=>$("v-"+k).hidden=k!==v);
- if(adm&&FID)closeFicha();if(v==="tem")renderTemas();if(v==="per")loadPeople()}
-$("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)setView(b.dataset.v)};
+ const other=v!=="dic",adm=["aj","tem","per","reg"].includes(v);document.body.classList.toggle("chatview",v==="chat");$("admin").hidden=!adm;$("chatv").hidden=v!=="chat";$("statsv").hidden=v!=="stats";if(v==="stats")renderStats();document.body.classList.toggle("admview",other);["aj","tem","per","reg"].forEach(k=>$("v-"+k).hidden=k!==v);if(v==="reg")loadReg();
+ if(other&&FID)closeFicha();if(v==="tem")renderTemas();if(v==="per")loadPeople();if(v==="chat")chatOpen()}
+$("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v==="dic"?"":b.dataset.v)};
 // administración: ajustes
 document.querySelectorAll("[name=pub]").forEach(x=>x.onchange=async()=>{const pub=x.value==="1";const r=await sb.from("ajustes").update({publico:pub}).eq("id",1);
  $("ajmsg").textContent=r.error?"No se pudo cambiar"+errText(r.error):pub?"Ahora la app es pública.":"Ahora la app es privada.";if(!r.error){AJ.publico=pub;gate()}});
@@ -868,7 +1051,7 @@ $("plist").onclick=async e=>{const row=e.target.closest(".prow");if(!row)return;
   if(!nombre)return pmsg("El nombre no puede quedar vacío.");
   const r=await sb.from("miembros").update({nombre,lenguas,admin:adm.disabled?true:adm.checked}).eq("email",email);
   if(r.error)return pmsg(/duplicate|unique/i.test(r.error.message)?"Ya hay otra persona con ese nombre.":"No se pudo guardar"+errText(r.error));
-  if(nombre!==old)await sb.from("voces").update({persona:nombre}).eq("persona",old);
+  if(nombre!==old){await sb.from("voces").update({persona:nombre}).eq("persona",old);await sb.from("mensajes").update({persona:nombre}).eq("persona",old)}
   pmsg("Guardado.");await loadPeople();await loadMe();await loadAll()}
  if(e.target.closest("[data-pw]")){const box=row.querySelector(".pwbox");box.hidden=!box.hidden;if(!box.hidden){const i=box.querySelector(".pwi");if(!i.value)i.value=genPass();i.focus();i.select()}return}
  if(e.target.closest("[data-pgen]")){row.querySelector(".pwi").value=genPass();return}
@@ -886,7 +1069,64 @@ $("pform").onsubmit=async e=>{e.preventDefault();const nombre=$("p-nom").value.t
  if(r.error)return pmsg(/duplicate|unique/i.test(r.error.message)?"Ya existe una persona con ese nombre o ese email.":"No se pudo añadir"+errText(r.error));
  $("pform").reset();pmsg(`${nombre} añadida. Que entre con «Entrar → Primera vez» y ese email.`);loadPeople()};
 
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("vdlg").hidden)return closeVid();if(!$("dlg").hidden)return closeRec();if(!$("edlg").hidden)return $("edlg").hidden=true;if(!$("ldlg").hidden)return $("ldlg").hidden=true;if(FID)closeFicha()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("prdlg").hidden){$("prdlg").hidden=true;return}if(!$("vdlg").hidden)return closeVid();if(!$("dlg").hidden)return closeRec();if(!$("edlg").hidden)return $("edlg").hidden=true;if(!$("ldlg").hidden)return $("ldlg").hidden=true;if(FID)closeFicha()});
+
+// chat del grupo
+let MSGS=[],chatSub=null,chatPoll=null,chatOn=false;
+const seenKey=()=>"chat-visto-"+((session&&session.user.email)||"");
+const getSeen=()=>{try{return +localStorage.getItem(seenKey())||0}catch(e){return 0}};
+const setSeen=t=>{try{localStorage.setItem(seenKey(),String(t))}catch(e){}};
+const PCOL=["#2b7cc4","#c8102e","#b88700","#1f8a5b","#7a4fc2","#d0632a","#0f8a8a"];
+const pcol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return PCOL[h%PCOL.length]};
+function chatBadge(){if(!ME)return;const seen=getSeen(),n=VIEW==="chat"&&!document.hidden?0:MSGS.filter(m=>m.persona!==ME.nombre&&m.t>seen).length;$("chatbadge").textContent=n>9?"9+":n;$("chatbadge").hidden=!n;$("hchatbadge").textContent=n>9?"9+":n;$("hchatbadge").hidden=!n}
+async function loadChat(){if(!sb||!ME)return;const r=await sb.from("mensajes").select("*").order("created_at",{ascending:false}).limit(300);
+ if(r.error){if(VIEW==="chat")$("cmsg").textContent="No se pudo cargar el chat"+errText(r.error);return}
+ MSGS=r.data.map(m=>({id:String(m.id),persona:str(m.persona,30),texto:str(m.texto,2000),t:Date.parse(m.created_at)||0})).reverse();
+ renderChat();chatBadge();if(VIEW==="chat"&&!document.hidden)setSeen(Date.now())}
+function chatStart(){if(!sb||!ME||chatOn)return;chatOn=true;loadChat();
+ try{chatSub=sb.channel("chat").on("postgres_changes",{event:"*",schema:"public",table:"mensajes"},()=>loadChat()).subscribe()}catch(e){}
+ chatPoll=setInterval(()=>{if(!document.hidden)loadChat()},20000)}
+function chatStop(){chatOn=false;try{chatSub&&sb.removeChannel(chatSub)}catch(e){}chatSub=null;clearInterval(chatPoll);MSGS=[];$("chatbadge").hidden=true}
+const dayLabel=t=>{const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()===n.toDateString())return "Hoy";if(d.toDateString()===y.toDateString())return "Ayer";return d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})};
+function renderChat(){if(VIEW!=="chat")return;const box=$("msgs"),atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+ if(!MSGS.length){box.innerHTML='<p class="chatempty">Todavía no hay mensajes. Escribí el primero: lo ven todas las personas dadas de alta en el diccionario.</p>';return}
+ let h="",day="";for(const m of MSGS){const dl=dayLabel(m.t);if(dl!==day){day=dl;h+=`<div class="mday">${esc(dl)}</div>`}
+  const mine=ME&&m.persona===ME.nombre,hora=new Date(m.t).toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+  h+=`<div class="mb${mine?" me":""}">${mine?"":`<div class="who" style="color:${pcol(m.persona)}">${esc(m.persona)}</div>`}<div class="tx">${esc(m.texto)}</div><div class="tm">${esc(hora)}${mine||(ME&&ME.admin)?`<button type="button" class="mdel" data-mdel="${esc(m.id)}">Borrar</button>`:""}</div></div>`}
+ box.innerHTML=h;if(atBottom||box.dataset.first!=="1"){box.scrollTop=box.scrollHeight;box.dataset.first="1"}}
+function sizeChat(){if(VIEW!=="chat")return;const w=document.querySelector(".chatwrap"),top=w.getBoundingClientRect().top+window.scrollY;w.style.height=Math.max(320,window.innerHeight-top-12)+"px"}
+window.addEventListener("resize",sizeChat);
+function chatOpen(){window.scrollTo(0,0);requestAnimationFrame(sizeChat);$("msgs").dataset.first="";renderChat();setSeen(Date.now());chatBadge();loadChat();setTimeout(()=>{if(window.innerWidth>700)$("ctext").focus()},50)}
+$("msgs").onclick=async e=>{const d=e.target.closest("[data-mdel]");if(!d)return;if(!window.confirm("¿Borrar este mensaje para todos?"))return;
+ const r=await sb.from("mensajes").delete().eq("id",d.dataset.mdel);if(r.error)$("cmsg").textContent="No se pudo borrar"+errText(r.error);loadChat()};
+const ctext=$("ctext");ctext.addEventListener("input",()=>{ctext.style.height="auto";ctext.style.height=Math.min(160,ctext.scrollHeight)+"px"});
+ctext.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();$("cform").requestSubmit()}});
+$("cform").onsubmit=async e=>{e.preventDefault();if(dTarget)dict.stop();const t=ctext.value.trim();if(!t||!ME)return;$("csend").disabled=true;$("cmsg").textContent="";
+ const r=await sb.from("mensajes").insert({persona:ME.nombre,email:(session.user.email||"").toLowerCase(),texto:t.slice(0,2000)});$("csend").disabled=false;
+ if(r.error){$("cmsg").textContent="No se pudo enviar"+errText(r.error);return}
+ ctext.value="";ctext.style.height="auto";$("msgs").dataset.first="";await loadChat();setSeen(Date.now());chatBadge()};
+$("cmic").innerHTML=MIC;$("cmic").onclick=()=>micClick($("cmic"),ctext,ME&&ME.lenguas.includes("ar")&&!ME.lenguas.includes("es")?"es-AR":"es-ES");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ME){loadChat();if(VIEW==="chat"){setSeen(Date.now());chatBadge()}}});
+
+// registro (solo administradores)
+let REG=[];
+async function loadReg(){$("rgcount").textContent="Cargando…";const r=await sb.from("registro").select("*").order("fecha",{ascending:false}).limit(3000);
+ if(r.error){$("rgcount").textContent="No se pudo cargar el registro"+errText(r.error);return}
+ REG=r.data.map(x=>({id:x.id,f:Date.parse(x.fecha)||0,p:str(x.persona,60),a:str(x.accion,60),d:str(x.detalle,1000)}));
+ const ps=[...new Set(REG.map(x=>x.p))].sort((a,b)=>a.localeCompare(b,"es")),cur=$("rgp").value;
+ $("rgp").innerHTML='<option value="">Todas las personas</option>'+ps.map(p=>`<option>${esc(p)}</option>`).join("");$("rgp").value=ps.includes(cur)?cur:"";renderReg()}
+const regFilt=()=>{const p=$("rgp").value,q=norm($("rgq").value);return REG.filter(x=>(!p||x.p===p)&&(!q||norm(x.p+" "+x.a+" "+x.d).includes(q)))};
+const fdt=t=>new Date(t).toLocaleString("es",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function renderReg(){const L=regFilt();$("rgcount").textContent=`${L.length} movimiento${L.length===1?"":"s"}${L.length>400?" · se muestran los 400 más recientes (el archivo los tiene todos)":""}`;
+ $("rglist").innerHTML=L.slice(0,400).map(x=>`<div class="rgrow"><span class="rf">${esc(fdt(x.f))}</span><span class="rp">${esc(x.p)}</span><span class="rx"><span class="ra">${esc(x.a)}</span>${x.d?` · <span class="rd">${esc(x.d)}</span>`:""} <button type="button" class="del" data-rgdel="${esc(String(x.id))}">Borrar</button></span></div>`).join("")||'<p class="msg">Todavía no hay movimientos.</p>'}
+$("rglist").onclick=async e=>{const b=e.target.closest("[data-rgdel]");if(!b)return;if(!window.confirm("¿Borrar este movimiento del registro?"))return;
+ const r=await sb.from("registro").delete().eq("id",b.dataset.rgdel);if(r.error){$("rgcount").textContent="No se pudo borrar"+errText(r.error);return}loadReg()};
+$("rgdelall").onclick=async()=>{const L=regFilt();if(!L.length)return;if(!window.confirm(`¿Borrar ${L.length} movimiento${L.length===1?"":"s"} del registro? No se puede deshacer.`))return;
+ const ids=L.map(x=>x.id);for(let i=0;i<ids.length;i+=200){const r=await sb.from("registro").delete().in("id",ids.slice(i,i+200));if(r.error){$("rgcount").textContent="No se pudo borrar"+errText(r.error);break}}loadReg()};
+$("rgp").onchange=renderReg;$("rgq").addEventListener("input",renderReg);
+$("rgcsv").onclick=()=>{const L=regFilt(),c=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const csv="\ufeff"+["Fecha;Persona;Acción;Detalle",...L.map(x=>[fdt(x.f),x.p,x.a,x.d].map(c).join(";"))].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="registro-diccionario-"+new Date().toISOString().slice(0,10)+".csv";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 
 // aviso de versión nueva
 async function checkVersion(){try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV)$("upd").hidden=false}catch(e){}}
