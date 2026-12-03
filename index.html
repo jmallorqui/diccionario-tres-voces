@@ -290,6 +290,8 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 .starin{display:flex;gap:2px}.starin button{border:0;background:transparent;font-size:30px;line-height:1;color:light-dark(#c9ced8,#3a4150);padding:4px 3px;min-height:44px}.starin button.on{color:#d79b00}
 #xf .fbox{max-width:960px}
 .box.drop{outline:3px dashed var(--ar);outline-offset:-10px;background:light-dark(#f3f9ff,#131c28)}
+.trbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.trbox summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}.trbox[open] summary{margin-bottom:6px}
+.xlang{max-width:280px;margin:14px 0 0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -479,6 +481,15 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
       <label for="rc-pas" class="mt">Preparación · un paso por línea</label><textarea class="t" id="rc-pas" rows="8" maxlength="12000"></textarea>
       <label for="rc-yt" class="mt">Videos de YouTube · un enlace por línea (opcional)</label><textarea class="t" id="rc-yt" rows="2" placeholder="https://youtu.be/…"></textarea>
       <label for="rc-not" class="mt">Nota (opcional)</label><textarea class="t" id="rc-not" rows="2" maxlength="2000"></textarea>
+      <details class="trbox mt" id="rc-trbox"><summary id="rc-trsum">Versión en castellano</summary>
+        <p class="note">Es la misma receta, traducida: comparte la foto y los videos. Mantené una línea por ingrediente y por paso, igual que en el original.</p>
+        <div class="row"><button type="button" class="btn ghost sm" id="rc-trgo">Traducir automáticamente</button><span class="msg" id="rc-trmsg" role="status" style="margin:0"></span></div>
+        <label for="rc-t-nom" class="mt">Nombre del plato</label><input class="t" id="rc-t-nom" maxlength="120" lang="es-ES">
+        <div class="g4 mt"><div><label for="rc-t-rac">Raciones</label><input class="t" id="rc-t-rac" maxlength="60" lang="es-ES"></div><div><label for="rc-t-tie">Tiempo</label><input class="t" id="rc-t-tie" maxlength="60" lang="es-ES"></div></div>
+        <label for="rc-t-ing" class="mt">Ingredientes</label><textarea class="t" id="rc-t-ing" rows="7" maxlength="6000" lang="es-ES"></textarea>
+        <label for="rc-t-pas" class="mt">Preparación</label><textarea class="t" id="rc-t-pas" rows="7" maxlength="12000" lang="es-ES"></textarea>
+        <label for="rc-t-not" class="mt">Nota (si la dejás vacía, se muestra la del original)</label><textarea class="t" id="rc-t-not" rows="2" maxlength="2000" lang="es-ES"></textarea>
+      </details>
       <p class="note" id="rc-fotolock" hidden>Esta receta ya tiene foto. Solo quien administra puede cambiarla o quitarla.</p>
       <div class="efoto" id="rc-fotobox"><span id="rc-img"></span><label class="up">Elegir foto<input type="file" id="rc-file" accept="image/*"></label><button type="button" class="btn ghost sm" data-paste="rcdlg">Pegar foto</button><button type="button" class="del" id="rc-nofoto">Quitar foto</button><p class="note dhint" style="flex-basis:100%;margin:0"></p></div>
       <div class="wsrch" id="rc-wbox"><label for="rc-wq">…o buscar una foto libre en Wikipedia</label><div class="fld"><input class="t" id="rc-wq" placeholder="nombre del plato"><select class="t" id="rc-wl" style="width:auto;min-width:80px;flex:none" aria-label="Wikipedia en"><option value="es">ES</option><option value="ca">CA</option><option value="en">EN</option></select><button type="button" class="btn ghost" id="rc-wgo">Buscar</button></div><div class="wgrid" id="rc-wres"></div></div>
@@ -613,7 +624,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-02-v16";
+const APPV="2026-12-02-v17";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -1274,6 +1285,11 @@ const RH={ar:{i:"Ingredientes",p:"Preparación",v:"Videos",n:"Nota",r:"Rinde",t:
 const RPH={ar:{n:"ej. Empanadas tucumanas",i:"500 g de carne picada\n2 cebollas\n…",p:"Picá la cebolla…\nSumá la carne…",r:"ej. 4 porciones",t:"ej. 1 h",o:"ej. la hicimos para el cumple, le pusimos menos sal"},es:{n:"ej. Tortilla de patatas",i:"5 patatas\n6 huevos\n…",p:"Pela y corta las patatas…\nBate los huevos…",r:"ej. 4 raciones",t:"ej. 45 min",o:"ej. mejor con cebolla"},ca:{n:"p. ex. Coca de recapte",i:"2 albergínies\n2 pebrots vermells\n…",p:"Escaliveu les verdures…\nEstireu la massa…",r:"p. ex. 4 persones",t:"p. ex. 1 h",o:"p. ex. la fem cada Sant Joan"},en:{n:"e.g. Shepherd's pie",i:"500 g lamb mince\n1 onion\n…",p:"Fry the onion…\nAdd the mince…",r:"e.g. Serves 4",t:"e.g. 1 hr",o:"e.g. even better the next day"}};
 const RWIKI={"r-ar01":[["es","Empanada"],["en","Empanada"]],"r-ar02":[["es","Milanesa a la napolitana"],["en","Milanesa"]],"r-ar03":[["es","Asado"],["en","Asado"]],"r-ar04":[["es","Chimichurri"],["en","Chimichurri"]],"r-ar05":[["es","Locro"],["en","Locro"]],"r-ar06":[["es","Provoleta"],["en","Provoleta"]],"r-ar07":[["es","Humita"],["en","Humita"]],"r-ar08":[["es","Alfajor"],["en","Alfajor"]],"r-ar09":[["es","Pastelitos criollos"],["es","Pastelito"],["en","Pastelitos"]],"r-ar10":[["es","Flan"],["en","Crème caramel"]],
  "r-ca01":[["ca","Pa amb tomàquet"],["en","Pa amb tomàquet"]],"r-ca02":[["ca","Escalivada"],["en","Escalivada"]],"r-ca03":[["ca","Esqueixada"],["en","Esqueixada"]],"r-ca04":[["ca","Crema catalana"],["en","Crema catalana"]],"r-ca05":[["ca","Fideuà"],["en","Fideuà"]],"r-ca06":[["ca","Suquet"],["en","Suquet"]],"r-ca07":[["ca","Calçot"],["en","Calçot"]],"r-ca08":[["ca","Botifarra amb mongetes"],["en","Botifarra"]],"r-ca09":[["ca","Trinxat"],["en","Trinxat"]],"r-ca10":[["ca","Panellet"],["en","Panellet"]]};
+const TRL=o=>o==="ca"||o==="en";
+function trOf(v){const t=v&&v.trad&&typeof v.trad==="object"&&v.trad.es;if(!TRL(v.origen)||!t||typeof t!=="object")return null;const o={nombre:str(t.nombre,120),raciones:str(t.raciones,60),tiempo:str(t.tiempo,60),ing:str(t.ingredientes,6000),pasos:str(t.pasos,12000),nota:str(t.nota,2000)};return o.nombre||o.ing||o.pasos?o:null}
+let RLANG=(()=>{try{return localStorage.getItem("rec-idioma")==="es"?"es":"orig"}catch(e){return "orig"}})();
+const rview=r=>RLANG==="es"&&r.tr?{...r,nombre:r.tr.nombre||r.nombre,raciones:r.tr.raciones||r.raciones,tiempo:r.tr.tiempo||r.tiempo,ing:r.tr.ing||r.ing,pasos:r.tr.pasos||r.pasos,nota:r.tr.nota||r.nota,vo:"es"}:{...r,vo:r.origen};
+const ONAME={ca:"Català",en:"English"};
 let REC=[],SIT=[],XERR=false,XLOADED=false,XBOOT=false,NOMBRES=null,XF=null,XG=0;
 const RX={q:"",o:"all"},SX={q:"",e:"all"};
 const ytId=u=>{const m=String(u||"").trim().match(/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i);return m?m[1]:""};
@@ -1291,7 +1307,7 @@ const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 async function loadExtra(){if(!sb)return;
  const[a,b]=await Promise.all([sb.from("recetas").select("*"),sb.from("sitios").select("*")]);
  XERR=!!(a.error||b.error);XLOADED=true;if(!XBOOT){XBOOT=true;if(VIEW==="dic"&&/^#(recetas|turismo)$/.test(location.hash))go(location.hash.slice(1),false)}
- REC=(a.data||[]).map(v=>({id:String(v.id),semilla:str(v.semilla,20),nombre:str(v.nombre,120),origen:OBY[v.origen]?v.origen:"ar",raciones:str(v.raciones,60),tiempo:str(v.tiempo,60),ing:str(v.ingredientes,6000),pasos:str(v.pasos,12000),nota:str(v.nota,2000),yt:[...new Set((Array.isArray(v.youtube)?v.youtube:[]).map(ytId).filter(Boolean))],foto:str(v.foto),fotoCred:str(v.foto_credito,200),fotoSrc:str(v.foto_fuente,300),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
+ REC=(a.data||[]).map(v=>({id:String(v.id),semilla:str(v.semilla,20),nombre:str(v.nombre,120),origen:OBY[v.origen]?v.origen:"ar",raciones:str(v.raciones,60),tiempo:str(v.tiempo,60),ing:str(v.ingredientes,6000),pasos:str(v.pasos,12000),nota:str(v.nota,2000),yt:[...new Set((Array.isArray(v.youtube)?v.youtube:[]).map(ytId).filter(Boolean))],foto:str(v.foto),fotoCred:str(v.foto_credito,200),fotoSrc:str(v.foto_fuente,300),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0,tr:trOf(v)}));
  SIT=(b.data||[]).map(v=>({id:String(v.id),nombre:str(v.nombre,120),ciudad:str(v.ciudad,80),pais:str(v.pais,80),estado:v.estado==="visitado"?"visitado":"pendiente",fecha:/^\d{4}-\d{2}-\d{2}$/.test(v.fecha||"")?v.fecha:"",quien:Array.isArray(v.quien)?v.quien.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)):[],val:Math.max(0,Math.min(5,Math.round(+v.valoracion||0))),nota:str(v.nota,3000),mapa:str(v.mapa,600),fotos:(Array.isArray(v.fotos)?v.fotos:[]).filter(f=>f&&typeof f.path==="string"&&f.path).map(f=>({path:f.path.slice(0,200),por:str(f.por,40)})).slice(0,MAXF),por:str(v.creado_por,60),t:Date.parse(v.created_at)||0}));
  homeExtra();if(VIEW==="rec")renderRec();if(VIEW==="tur")renderTur();if(VIEW==="stats")renderStats();if(XF)renderX();if(S.screen==="home"&&S.q&&VIEW==="dic")render();
  const m=location.hash.match(/^#(rc|si)-(\d+)$/);if(m&&!XF&&xfind(m[1],m[2])){if(VIEW!==(m[1]==="rc"?"rec":"tur"))go(m[1]==="rc"?"recetas":"turismo",false);openX(m[1],m[2],false)}}
@@ -1305,15 +1321,15 @@ $("rq").addEventListener("input",()=>{RX.q=$("rq").value;renderRec()});
 $("rorig").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;RX.o=b.dataset.o;renderRec()};
 $("rnew").onclick=()=>openRecEdit(null);
 $("rlist").onclick=e=>{const b=e.target.closest("[data-x]");if(b)openX(b.dataset.x,b.dataset.id)};
-function recRow(r){const f=fotoUrl(r.foto,true),o=OBY[r.origen];
- return `<button type="button" class="xitem" data-x="rc" data-id="${esc(r.id)}"><span class="th">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(r.nombre.charAt(0).toUpperCase())}</span><span><span class="xn" lang="${o.lang}">${esc(r.nombre)}</span><span class="xs"><span class="otag ${r.origen}">${esc(o.n)}</span>${r.tiempo?`<span>${esc(r.tiempo)}</span>`:""}${r.yt.length?`<span title="Tiene videos de YouTube">▶ ${plural(r.yt.length,"video","videos")}</span>`:""}</span></span><span></span><span class="go" aria-hidden="true">›</span></button>`}
+function recRow(r0){const r=rview(r0),f=fotoUrl(r.foto,true),o=OBY[r.origen];
+ return `<button type="button" class="xitem" data-x="rc" data-id="${esc(r.id)}"><span class="th">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:esc(r.nombre.charAt(0).toUpperCase())}</span><span><span class="xn" lang="${r.vo==="es"?"es-ES":o.lang}">${esc(r.nombre)}</span><span class="xs"><span class="otag ${r.origen}">${esc(o.n)}</span>${r0.tr?`<span title="También en castellano">${r.vo==="es"?"traducida del "+(r0.origen==="ca"?"catalán":"inglés"):"+ castellano"}</span>`:""}${r.tiempo?`<span>${esc(r.tiempo)}</span>`:""}${r.yt.length?`<span title="Tiene videos de YouTube">▶ ${plural(r.yt.length,"video","videos")}</span>`:""}</span></span><span></span><span class="go" aria-hidden="true">›</span></button>`}
 function renderRec(){if(!XLOADED)return;$("rwiki").hidden=true;
  if(XERR){$("rorig").innerHTML="";$("rcount").textContent="";$("rlist").innerHTML=XMISS;return}
  const used=ORIG.filter(o=>o.k==="ar"||o.k==="ca"||REC.some(r=>r.origen===o.k));if(RX.o!=="all"&&!used.some(o=>o.k===RX.o))RX.o="all";
  $("rorig").innerHTML='<span class="lbl">Origen</span>'+[["all","Todas"],...used.map(o=>[o.k,o.n])].map(([k,n])=>`<button type="button" class="chip" data-o="${k}" aria-pressed="${RX.o===k}">${esc(n)}</button>`).join("");
  const q=norm(RX.q);let L=REC.filter(r=>RX.o==="all"||r.origen===RX.o);
- if(q)L=L.map(r=>({r,s:norm(r.nombre).includes(q)?2:norm(r.ing).includes(q)?1:0})).filter(x=>x.s).sort((a,b)=>b.s-a.s||a.r.nombre.localeCompare(b.r.nombre,"es")).map(x=>x.r);
- else L.sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+ if(q)L=L.map(r=>({r,s:norm(r.nombre+" "+(r.tr?r.tr.nombre:"")).includes(q)?2:norm(r.ing+" "+(r.tr?r.tr.ing:"")).includes(q)?1:0})).filter(x=>x.s).sort((a,b)=>b.s-a.s||a.r.nombre.localeCompare(b.r.nombre,"es")).map(x=>x.r);
+ else L.sort((a,b)=>rview(a).nombre.localeCompare(rview(b).nombre,"es"));
  $("rcount").textContent=q?`${plural(L.length,"receta","recetas")} para «${RX.q}»`:plural(L.length,"receta","recetas");
  $("rwiki").hidden=!(ME&&ME.admin&&REC.some(r=>!r.foto));
  $("rlist").innerHTML=L.length?`<div class="list">${L.map(recRow).join("")}</div>`:`<div class="empty">${q?"Ninguna receta coincide con la búsqueda.":"Todavía no hay recetas aquí."}</div>`}
@@ -1341,9 +1357,10 @@ function closeX(fromPop){XF=null;$("xf").hidden=true;document.body.style.overflo
 function renderX(){if(!XF)return;const x=xfind(XF.k,XF.id);if(!x){closeX();return}$("xbox").innerHTML=XF.k==="rc"?recHTML(x):sitHTML(x)}
 const xhead=lab=>`<div class="fh"><button type="button" class="btn ghost sm" id="xback">← Volver</button><span class="t">${lab}</span><div class="fact wonly"><button type="button" class="btn sm" id="xedit">Editar</button>${ME&&ME.admin?'<button type="button" class="del" id="xdel">Eliminar</button>':""}</div></div>`;
 const byLine=(x,ej)=>x.por&&x.por!=="Sistema"?`<p class="xby">Añadido por ${esc(x.por)}${x.t?" · "+esc(fdate(new Date(x.t).toISOString())):""}</p>`:ej?`<p class="xby">${ej}</p>`:"";
-function recHTML(r){const h=RH[r.origen],o=OBY[r.origen],f=fotoUrl(r.foto);
+function recHTML(r0){const r=rview(r0),h=RH[r.vo],o=OBY[r.origen],f=fotoUrl(r.foto);
+ const sw=r0.tr?`<div class="seg xlang" role="group" aria-label="Idioma de la receta"><button type="button" data-rl="orig" aria-pressed="${r.vo!=="es"}">${ONAME[r0.origen]}</button><button type="button" data-rl="es" aria-pressed="${r.vo==="es"}">Castellano</button></div>`:"";
  const ing=lines(r.ing).map(l=>/:$/.test(l)?`<li class="isub">${esc(l)}</li>`:`<li>${esc(l)}</li>`).join(""),pas=lines(r.pasos).map(l=>`<li>${esc(l)}</li>`).join("");
- return xhead("Receta · "+esc(o.n))+`<article lang="${o.lang}">${f?`<img class="xhero" src="${esc(f)}" alt="">${r.fotoCred?`<p class="fcred">Foto: ${isUrl(r.fotoSrc)?`<a href="${esc(r.fotoSrc)}" target="_blank" rel="noopener">${esc(r.fotoCred)}</a>`:esc(r.fotoCred)}</p>`:""}`:""}
+ return xhead("Receta · "+esc(o.n))+sw+`<article lang="${r.vo==="es"?"es-ES":o.lang}">${f?`<img class="xhero" src="${esc(f)}" alt="">${r.fotoCred?`<p class="fcred">Foto: ${isUrl(r.fotoSrc)?`<a href="${esc(r.fotoSrc)}" target="_blank" rel="noopener">${esc(r.fotoCred)}</a>`:esc(r.fotoCred)}</p>`:""}`:""}
  <h2 class="xt">${esc(r.nombre)}</h2>
  <div class="xmeta"><span class="otag ${r.origen}">${esc(o.n)}</span>${r.raciones?`<span><b>${h.r}:</b> ${esc(r.raciones)}</span>`:""}${r.tiempo?`<span><b>${h.t}:</b> ${esc(r.tiempo)}</span>`:""}</div>
  <div class="rcols"><section><h3>${h.i}</h3>${ing?`<ul class="ingl">${ing}</ul>`:'<p class="msg">—</p>'}</section><section><h3>${h.p}</h3>${pas?`<ol class="pasl">${pas}</ol>`:'<p class="msg">—</p>'}</section></div>
@@ -1362,6 +1379,7 @@ function sitHTML(s){const fs=s.fotos.map(f=>fotoUrl(f.path)).filter(Boolean),gi=
 $("xf").onclick=e=>{if(e.target===$("xf")||e.target.closest("#xback"))return closeX();
  if(e.target.closest("#xedit"))return XF.k==="rc"?openRecEdit(XF.id):openSitEdit(XF.id);
  if(e.target.closest("#xdel"))return delX();
+ const rl=e.target.closest("[data-rl]");if(rl){RLANG=rl.dataset.rl;try{localStorage.setItem("rec-idioma",RLANG)}catch(x){}renderX();if(VIEW==="rec")renderRec();const b=document.querySelector(`#xbox [data-rl="${RLANG}"]`);b&&b.focus();return}
  const g=e.target.closest("[data-g]");if(g){XG=+g.dataset.g;renderX();const b=document.querySelector(`#xbox [data-g="${XG}"]`);b&&b.focus()}};
 async function delX(){if(!XF)return;const rc=XF.k==="rc",x=xfind(XF.k,XF.id);if(!x)return;
  if(!window.confirm(`¿Eliminar ${rc?"la receta":"el sitio"} «${x.nombre}»?${rc?"":" También se borran sus fotos."}`))return;
@@ -1386,12 +1404,12 @@ $("rwiki").onclick=async()=>{const btn=$("rwiki"),st=t=>$("rwmsg").textContent=t
 let RCE={id:null,foto:null,nofoto:false,wiki:null,wres:[]};
 $("rc-ori").innerHTML=ORIG.map(o=>`<option value="${o.k}">${o.n}</option>`).join("");
 function rcPH(){const o=$("rc-ori").value,p=RPH[o];$("rc-nom").placeholder=p.n;$("rc-ing").placeholder=p.i;$("rc-pas").placeholder=p.p;$("rc-rac").placeholder=p.r;$("rc-tie").placeholder=p.t;$("rc-not").placeholder=p.o;$("rc-lhint").textContent=`Toda la receta en ${OBY[o].idi}, el idioma de ${OBY[o].n}.`;
- ["rc-nom","rc-ing","rc-pas","rc-rac","rc-tie","rc-not"].forEach(i=>$(i).lang=OBY[o].lang)}
+ ["rc-nom","rc-ing","rc-pas","rc-rac","rc-tie","rc-not"].forEach(i=>$(i).lang=OBY[o].lang);$("rc-trbox").hidden=!TRL(o);$("rc-trsum").textContent=`Versión en castellano (la misma receta, traducida del ${o==="ca"?"catalán":"inglés"})`}
 $("rc-ori").onchange=()=>{rcPH();$("rc-wl").value=OBY[$("rc-ori").value].w};
 function rcImg(u){$("rc-img").innerHTML=u?`<img src="${esc(u)}" alt="Foto">`:'<span class="ph0" style="display:inline-block"></span>';$("rc-nofoto").hidden=!u}
 function openRecEdit(id){if(!canWrite)return openLogin();const r=id?REC.find(x=>x.id===id):null;RCE={id,foto:null,nofoto:false,wiki:null,wres:[]};
  $("rct").textContent=r?"Editar receta":"Receta nueva";$("rc-ori").value=r?r.origen:(RX.o!=="all"?RX.o:"ar");
- $("rc-nom").value=r?r.nombre:"";$("rc-rac").value=r?r.raciones:"";$("rc-tie").value=r?r.tiempo:"";$("rc-ing").value=r?r.ing:"";$("rc-pas").value=r?r.pasos:"";$("rc-yt").value=r?r.yt.map(ytUrl).join("\n"):"";$("rc-not").value=r?r.nota:"";rcPH();
+ $("rc-nom").value=r?r.nombre:"";$("rc-rac").value=r?r.raciones:"";$("rc-tie").value=r?r.tiempo:"";$("rc-ing").value=r?r.ing:"";$("rc-pas").value=r?r.pasos:"";$("rc-yt").value=r?r.yt.map(ytUrl).join("\n"):"";$("rc-not").value=r?r.nota:"";rcPH();const t=r&&r.tr;$("rc-t-nom").value=t?t.nombre:"";$("rc-t-rac").value=t?t.raciones:"";$("rc-t-tie").value=t?t.tiempo:"";$("rc-t-ing").value=t?t.ing:"";$("rc-t-pas").value=t?t.pasos:"";$("rc-t-not").value=t?t.nota:"";$("rc-trbox").open=!!t;$("rc-trmsg").textContent="";
  const lock=!!(r&&r.foto)&&!(ME&&ME.admin);$("rc-fotolock").hidden=!lock;$("rc-fotobox").hidden=lock;$("rc-wbox").hidden=lock;rcImg(r?fotoUrl(r.foto):"");
  $("rc-wq").value=r?r.nombre:"";$("rc-wl").value=OBY[$("rc-ori").value].w;$("rc-wres").innerHTML="";$("rcmsg").textContent="";$("rcsave").disabled=false;$("rcdlg").hidden=false;$("rcdlg").scrollTop=0;$("rc-nom").focus()}
 $("rccancel").onclick=()=>$("rcdlg").hidden=true;
@@ -1410,6 +1428,11 @@ $("rcform").onsubmit=async ev=>{ev.preventDefault();const old=RCE.id?REC.find(x=
  const yl=lines($("rc-yt").value),bad=yl.find(u=>!ytId(u));if(bad)return fail(`Este enlace no es de un video de YouTube: ${bad.slice(0,70)}`,$("rc-yt"));if(yl.length>10)return fail("Como mucho 10 videos por receta.",$("rc-yt"));
  const v={nombre,origen:$("rc-ori").value,raciones:$("rc-rac").value.trim()||null,tiempo:$("rc-tie").value.trim()||null,ingredientes:$("rc-ing").value.trim(),pasos:$("rc-pas").value.trim(),nota:$("rc-not").value.trim()||null,youtube:[...new Set(yl.map(u=>ytUrl(ytId(u))))]};
  if(!v.ingredientes&&!v.pasos)return fail("Escribí al menos los ingredientes o la preparación.",$("rc-ing"));
+ const T={nombre:$("rc-t-nom").value.trim(),raciones:$("rc-t-rac").value.trim(),tiempo:$("rc-t-tie").value.trim(),ingredientes:$("rc-t-ing").value.trim(),pasos:$("rc-t-pas").value.trim(),nota:$("rc-t-not").value.trim()};
+ if(TRL(v.origen)&&Object.values(T).some(Boolean)){if(!T.nombre)return fail("En la versión en castellano falta el nombre del plato.",$("rc-t-nom"));
+  const di=lines(T.ingredientes).length,oi=lines(v.ingredientes).length,dp=lines(T.pasos).length,op=lines(v.pasos).length;
+  if((di!==oi||dp!==op)&&!window.confirm(`La versión en castellano no coincide con la original: tiene ${plural(di,"ingrediente","ingredientes")} (el original, ${oi}) y ${plural(dp,"paso","pasos")} (el original, ${op}). ¿Guardar igualmente?`))return;
+  v.trad={es:Object.fromEntries(Object.entries(T).filter(([k,x])=>x))}}else v.trad={};
  $("rcsave").disabled=true;$("rcmsg").textContent="Guardando…";
  try{let id=RCE.id;
   if(id){const r=await sb.from("recetas").update(v).eq("id",id);if(r.error)throw r.error}
@@ -1500,6 +1523,16 @@ async function pasteBtn(k){const t=PT[k];if(!t.ok())return;
 document.querySelectorAll("[data-paste]").forEach(b=>b.onclick=()=>pasteBtn(b.dataset.paste));
 const TOUCH=matchMedia("(pointer:coarse)").matches;
 document.querySelectorAll(".dhint").forEach(p=>p.textContent=TOUCH?"También podés copiar una foto (de la galería, WhatsApp o una web) y tocar «Pegar foto».":"También podés arrastrar una foto hasta este cuadro, o copiarla y pegarla con Ctrl+V (⌘+V en Mac).");
+
+// traducir receta automáticamente (MyMemory, gratis)
+async function trLine(t,from){if(!t.trim())return t;try{const j=await jget(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(t.slice(0,480))}&langpair=${from}|es`);const x=j&&j.responseData&&j.responseData.translatedText;if(typeof x!=="string"||!x.trim()||/MYMEMORY|INVALID|QUERY LENGTH|LIMIT/i.test(x))return null;return x.trim()}catch(e){return null}}
+$("rc-trgo").onclick=async()=>{const o=$("rc-ori").value;if(!TRL(o))return;const btn=$("rc-trgo"),msg=t=>$("rc-trmsg").textContent=t;
+ const F=[["rc-nom","rc-t-nom"],["rc-rac","rc-t-rac"],["rc-tie","rc-t-tie"],["rc-ing","rc-t-ing"],["rc-pas","rc-t-pas"],["rc-not","rc-t-not"]];
+ if(F.some(([a,b])=>$(b).value.trim())&&!window.confirm("Ya hay texto en la versión en castellano. ¿Reemplazarlo por la traducción automática?"))return;
+ const total=F.reduce((n,[a])=>n+lines($(a).value).length,0);if(!total)return msg("Primero escribí la receta original.");
+ btn.disabled=true;let k=0,bad=0;
+ for(const[a,b]of F){const out=[];for(const l of lines($(a).value)){k++;msg(`Traduciendo… ${k} de ${total}`);const t=await trLine(l,o);if(t===null){bad++;out.push(l)}else out.push(t)}$(b).value=out.join("\n")}
+ btn.disabled=false;msg(bad?`Listo, pero ${plural(bad,"línea no se pudo traducir","líneas no se pudieron traducir")} y quedó en el original: corregila a mano.`:"Listo. Revisala antes de guardar: la traducción automática puede equivocarse.")};
 
 function extraSearch(q){if(!XLOADED||XERR||!q)return{n:0,h:""};const R=REC.filter(r=>norm(r.nombre).includes(q)||norm(r.ing).includes(q)).sort((a,b)=>(norm(b.nombre).includes(q))-(norm(a.nombre).includes(q))||a.nombre.localeCompare(b.nombre,"es")),T=SIT.filter(s=>norm([s.nombre,s.ciudad,s.pais].join(" ")).includes(q)).sort((a,b)=>sitKey(b)-sitKey(a));
  let h="";if(R.length)h+=`<h3 class="gh">Recetas de cocina<small>${R.length}</small></h3><div class="list">${R.map(recRow).join("")}</div>`;if(T.length)h+=`<h3 class="gh">Turismo<small>${T.length}</small></h3><div class="list">${T.map(sitRow).join("")}</div>`;return{n:R.length+T.length,h}}
