@@ -339,6 +339,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 @keyframes mflip{0%,38%{transform:scaleX(1)}44%{transform:scaleX(0)}50%,88%{transform:scaleX(1)}94%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes mface{0%{opacity:0}44%{opacity:1}94%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.jill .mf,.jill .mff{animation:none}.jill .mff{opacity:1}}
+#ficha.ro .wonly,#ficha.ro .rec,#ficha.ro [data-vid],#ficha.ro [data-vdel]{display:none!important}
 .mcard .bk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 160%22%3E%3Crect width=%22120%22 height=%22160%22 fill=%22%23161b26%22/%3E%3Cg transform=%22translate%2814 34%29%22%3E%3Crect x=%220%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%236f9fd8%22/%3E%3Crect x=%2248%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23c8102e%22/%3E%3Crect x=%220%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23f1bf00%22/%3E%3Crect x=%2248%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%231f8a5b%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%2222%22 fill=%22%23fff%22 stroke=%22%23161b26%22 stroke-width=%223%22/%3E%3Ctext x=%2246%22 y=%2253%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2219%22 font-weight=%22700%22 fill=%22%23161b26%22%3EJ%C2%B7J%3C/text%3E%3C/g%3E%3C/svg%3E")}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -697,7 +698,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 
 <script>
 {
-const APPV="2026-12-02-v20";
+const APPV="2026-12-02-v22";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -864,7 +865,7 @@ function renderFicha(){const e=ENT.find(x=>x.id===FID);if(!e){closeFicha();retur
 function toggleFrase(k,on){const b=document.querySelector(`#fbox [data-fr="${k}"]`),d=$("fr-"+k);if(!b||!d)return;on=on??d.hidden;d.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Ocultar frase":"Ver frase"}
 function openFicha(id,push=true){FID=id;renderFicha();$("ficha").hidden=false;document.body.style.overflow="hidden";if(push&&location.hash!=="#p-"+id)history.pushState({f:id},"","#p-"+id);setTimeout(()=>{const b=$("fback");b&&b.focus()},0)}
 let SKIPPOP=false;
-function closeFicha(fromPop){FID=null;$("ficha").hidden=true;document.body.style.overflow="";stopAll();if(!fromPop&&location.hash.startsWith("#p-")){if(history.state&&history.state.f){SKIPPOP=true;history.back()}else history.replaceState(null,"",location.pathname)}}
+function closeFicha(fromPop){FID=null;$("ficha").hidden=true;$("ficha").classList.remove("ro");document.body.style.overflow="";stopAll();if(!fromPop&&location.hash.startsWith("#p-")){if(history.state&&history.state.f){SKIPPOP=true;history.back()}else history.replaceState(null,"",location.pathname)}}
 window.addEventListener("popstate",()=>{if(SKIPPOP){SKIPPOP=false;return}const h=location.hash,m=h.match(/^#p-(.+)$/);if(m&&ENT.some(e=>e.id===m[1])){openFicha(m[1],false);return}const xm=h.match(/^#(rc|si)-(\d+)$/);if(xm&&xfind(xm[1],xm[2])){openX(xm[1],xm[2],false);return}if(XF){closeX(true);return}if(FID){closeFicha(true);return}go(h.slice(1),false)});
 $("ficha").onclick=e=>{if(e.target===$("ficha"))return closeFicha();
  if(e.target.closest("#fback"))return closeFicha();
@@ -1662,7 +1663,7 @@ const jFew=t=>{$("jgame").innerHTML=`<div class="empty"><p>${t}</p><button type=
 function newQ(){const P=jPool();if(P.length<6)return jFew("Hacen falta al menos 6 sinónimos puros con palabras en dos idiomas distintos para jugar.");
  const{e,u}=pick(P),ls=shuf(Object.keys(u)),l1=ls[0],l2=ls[1],w1=pick(u[l1]),syn=pick(u[l2]);
  const bad=new Set(LK.flatMap(l=>(e.words[l]||[]).map(norm))),seen=new Set([norm(syn)]),dist=[];
- const pool=shuf(ENT.filter(x=>x.bloque==="puros"&&x.id!==e.id).flatMap(x=>LK.flatMap(l=>(x.words[l]||[]).filter(w=>w.trim()))));
+ const pool=shuf(ENT.filter(x=>x.bloque==="puros"&&x.id!==e.id).flatMap(x=>LK.filter(l=>l!==l1).flatMap(l=>(x.words[l]||[]).filter(w=>w.trim()))));
  for(const w of pool){const n=norm(w);if(bad.has(n)||seen.has(n))continue;seen.add(n);dist.push(w);if(dist.length===4)break}
  JG={k:"contando",e,l1,l2,w1,syn,opts:shuf([syn,...dist]),a:{},done:false,pts:0};renderQ();window.scrollTo(0,0)}
 function renderQ(){const q=JG,f=fotoUrl(q.e.foto),dn=q.done,ready=q.a.l1&&q.a.l2&&q.a.syn!=null;
@@ -1707,15 +1708,15 @@ function mTick(){const m=JG;if(!m||m.k!=="memory"||m.over){clearInterval(MT);MT=
  const left=Math.max(0,MSEG-(Date.now()-m.start)/1000),c=Math.ceil(left);$("mtime").textContent=Math.floor(c/60)+":"+String(c%60).padStart(2,"0");$("mtime").classList.toggle("low",left<=10);$("mbar").style.width=(left/MSEG*100)+"%";if(left<=0)mEnd(false)}
 function mEnd(win){const m=JG;m.over=true;clearInterval(MT);MT=null;const secs=Math.round((Date.now()-m.start)/1000),np=m.done.size/2;
  if(win){m.pts=20;$("mstat").textContent="Parejas: 8 de 8 · 20 puntos"}else{$("mtime").textContent="0:00";$("mbar").style.width="0%"}
- document.querySelectorAll("#mgrid .mcard").forEach((b,i)=>{b.disabled=true;if(!m.done.has(i))mShow(i,true)});
- $("mmsg").innerHTML=win?`¡Tablero completo en ${secs} segundos! 16 puntos por las 8 parejas <b>+ 4 de premio = 20 puntos</b>.`:np?`¡Se acabó el tiempo! Encontraste ${plural(np,"pareja","parejas")}: <b>+${m.pts} puntos</b>. Ahora podés ver todas las tarjetas.`:"¡Se acabó el tiempo! Esta vez no salió ninguna pareja. Ahora podés ver todas las tarjetas.";
+ document.querySelectorAll("#mgrid .mcard").forEach((b,i)=>{b.disabled=true;if(!m.done.has(i))mShow(i,false)});
+ $("mmsg").innerHTML=win?`¡Tablero completo en ${secs} segundos! 16 puntos por las 8 parejas <b>+ 4 de premio = 20 puntos</b>.`:np?`¡Se acabó el tiempo! Encontraste ${plural(np,"pareja","parejas")}: <b>+${m.pts} puntos</b>. Las que faltaban quedan tapadas.`:"¡Se acabó el tiempo! Esta vez no salió ninguna pareja.";
  $("mbtns").hidden=false;addPts("memory",m.pts)}
 $("jgame").onclick=e=>{const t=e.target;
  const c=t.closest("[data-mc]");if(c)return mTap(+c.dataset.mc);
  const qa=t.closest("[data-qk]");if(qa&&JG&&JG.k==="contando"&&!JG.done){const k=qa.dataset.qk;JG.a[k]=k==="syn"?+qa.dataset.qv:qa.dataset.qv;renderQ();const b=document.querySelector(`#jgame [data-qk="${k}"][data-qv="${qa.dataset.qv}"]`);b&&b.focus({preventScroll:true});return}
  if(t.closest("#qcheck"))return checkQ();
  if(t.closest("#qskip")||t.closest("#qnext"))return newQ();
- if(t.closest("#qficha")&&JG)return openFicha(JG.e.id);
+ if(t.closest("#qficha")&&JG){openFicha(JG.e.id);$("ficha").classList.add("ro");return}
  if(t.closest("#magain"))return newM();
  const g=t.closest("[data-jgo]");if(g)go(g.dataset.jgo)};
 
