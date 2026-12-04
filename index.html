@@ -648,7 +648,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 <div class="dlg" id="ldlg" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="lt">
     <h3 id="lt">Entrar</h3>
-    <div class="seg" id="lseg"><button type="button" data-lm="in" aria-pressed="true">Ya tengo contraseña</button><button type="button" data-lm="up" aria-pressed="false">Primera vez</button></div>
+    <div class="seg" id="lmseg"><button type="button" data-lm="in" aria-pressed="true">Ya tengo contraseña</button><button type="button" data-lm="up" aria-pressed="false">Primera vez</button></div>
     <p id="lhelp"></p>
     <form id="lform">
       <label for="lmail">Email</label><input class="t" id="lmail" type="email" placeholder="tu@email.com" autocomplete="email" required>
@@ -698,7 +698,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 
 <script>
 {
-const APPV="2026-12-02-v22";
+const APPV="2026-12-02-v23";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -1206,7 +1206,7 @@ function setLM(m){LM=m;document.querySelectorAll("[data-lm]").forEach(b=>b.setAt
  $("lpwrap").hidden=m==="reset";$("lpass").required=m!=="reset";$("lforgot").hidden=m!=="in";$("lmsg").textContent=""}
 $("lforgot").onclick=()=>{setLM("reset");$("lmail").focus()};
 function openLogin(){if(!sb)return;$("ldlg").hidden=false;setLM("in");$("lmail").focus()}
-$("lseg").onclick=e=>{const b=e.target.closest("[data-lm]");if(b)setLM(b.dataset.lm)};
+$("lmseg").onclick=e=>{const b=e.target.closest("[data-lm]");if(b)setLM(b.dataset.lm)};
 $("lcancel").onclick=()=>$("ldlg").hidden=true;
 document.querySelectorAll("[data-login]").forEach(b=>b.onclick=openLogin);
 function openNewPass(){$("npdlg").hidden=false;$("npmsg").textContent="";$("npform").reset();$("np1").focus()}
