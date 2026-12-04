@@ -292,6 +292,48 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 .box.drop{outline:3px dashed var(--ar);outline-offset:-10px;background:light-dark(#f3f9ff,#131c28)}
 .trbox{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.trbox summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}.trbox[open] summary{margin-bottom:6px}
 .xlang{max-width:280px;margin:14px 0 0}
+.hcards .hcard .hico svg{width:24px;height:24px}
+.jscore{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--panel);border-radius:14px;padding:14px 18px;margin:4px 0 18px}
+.jscore .jme{display:flex;align-items:baseline;gap:10px}.jscore .jme span{font-size:15px;color:var(--mute)}
+.jscore .jme b{font:800 34px/1 Newsreader,Georgia,serif}
+.jrank{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}.jrank b{color:var(--ink)}
+.jplus{display:inline-block;font-weight:800;color:var(--en);animation:jpop 1.4s ease-out}
+@keyframes jpop{0%{transform:scale(1.6);opacity:0}20%{opacity:1}100%{transform:scale(1)}}
+.jmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.jopt{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:18px}
+.jopt:hover{border-color:var(--ink)}.jopt b{font:700 22px/1.2 Newsreader,Georgia,serif}.jopt span{color:var(--mute);font-size:15px}.jopt small{font-weight:700;color:var(--en);font-size:13px}
+.jq{max-width:640px}
+.jq .qfoto{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;background:var(--panel)}
+.qword{font:800 clamp(32px,7vw,46px)/1.1 Newsreader,Georgia,serif;margin:14px 0 4px;text-align:center;overflow-wrap:anywhere}
+.jq h4{font-size:16px;margin:20px 0 8px}
+.qlangs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.qlangs button,.qopts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:46px;padding:8px 6px;font-weight:600;font-size:15px}
+.qopts{display:grid;gap:6px}.qopts button{text-align:left;padding:10px 14px;font-size:17px}
+.qlangs button[aria-pressed=true],.qopts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qlangs button.ok,.qopts button.ok{background:var(--enbg);color:var(--en);border-color:var(--en);border-width:2px}
+.qlangs button.ko,.qopts button.ko{background:var(--esbg);color:var(--es);border-color:var(--es);border-width:2px;text-decoration:line-through}
+.qres{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--panel)}
+.qres .big{font:800 26px/1.2 Newsreader,Georgia,serif;display:block;margin-bottom:4px}
+.qres ul{margin:6px 0 0;padding-left:18px}
+.jbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+.mtime{font:800 30px/1 Newsreader,Georgia,serif;min-width:70px}.mtime.low{color:var(--es)}
+.mbar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden;margin-bottom:12px}.mbar i{display:block;height:100%;background:var(--en);transition:width .25s linear}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto}
+.mcard{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:12px;background:transparent;perspective:600px}
+.mcard .in{position:absolute;inset:0;transition:transform .3s;transform-style:preserve-3d}
+.mcard.up .in{transform:rotateY(180deg)}
+.mcard .bk,.mcard .fr{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.mcard .bk{background:#25324d center/cover no-repeat;box-shadow:0 1px 4px #0003;border:3px solid #fff}
+.mcard .fr{transform:rotateY(180deg);display:grid;place-items:center;padding:6px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:clamp(12px,3.6vw,18px);line-height:1.15;text-align:center;overflow-wrap:break-word;word-break:normal}
+.mcard .fr.s{font-size:clamp(11px,3vw,15px)}.mcard .fr.xs{font-size:clamp(10px,2.5vw,13px)}
+.mcard.done .fr{background:var(--enbg);border-color:var(--en);color:var(--en)}
+.mcard:disabled{cursor:default}
+.mmsg{text-align:center;margin:14px 0 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){.mcard .in{transition:none}.jplus{animation:none}}
+body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}body.gameview header.band{padding-top:14px;padding-bottom:14px}body.gameview #jugv{padding-top:14px}
+.mgrid{max-width:min(560px,calc((100svh - 300px) * .75))}@media(max-height:500px){.mgrid{max-width:560px}}
+.mcard .bk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 160%22%3E%3Crect width=%22120%22 height=%22160%22 fill=%22%23161b26%22/%3E%3Cg transform=%22translate%2814 34%29%22%3E%3Crect x=%220%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%236f9fd8%22/%3E%3Crect x=%2248%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23c8102e%22/%3E%3Crect x=%220%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23f1bf00%22/%3E%3Crect x=%2248%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%231f8a5b%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%2222%22 fill=%22%23fff%22 stroke=%22%23161b26%22 stroke-width=%223%22/%3E%3Ctext x=%2246%22 y=%2253%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2219%22 font-weight=%22700%22 fill=%22%23161b26%22%3EJ%C2%B7J%3C/text%3E%3C/g%3E%3C/svg%3E")}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -303,6 +345,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
     <nav class="nav" id="nav" aria-label="Secciones" hidden>
       <button type="button" data-v="dic" aria-pressed="true">Diccionario</button>
       <button type="button" data-v="chat" aria-pressed="false">Chat<b class="badge" id="chatbadge" hidden></b></button>
+      <button type="button" data-v="stats" aria-pressed="false">Estadísticas</button>
       <button type="button" data-v="aj" aria-pressed="false" class="adminonly">Ajustes</button>
       <button type="button" data-v="tem" aria-pressed="false" class="adminonly">Temas</button>
       <button type="button" data-v="per" aria-pressed="false" class="adminonly">Personas</button>
@@ -346,6 +389,12 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <circle cx="200" cy="56" r="14" fill="#c8102e" stroke="#fff" stroke-width="1.5"/><text x="200" y="60" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#fff">+18</text>
 <text x="162" y="117" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:11px;font-weight:700;fill:#2b7cc4">AR</text>
 </svg><span>Sinónimos locos<small id="n-locos"></small></span></button>
+      <button type="button" data-b="juegos"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
+<g transform="rotate(-11 72 66)"><rect x="40" y="22" width="62" height="86" rx="9" fill="#25324d"/><rect x="46" y="28" width="50" height="74" rx="6" fill="none" stroke="#74acdf" stroke-width="2"/><text x="71" y="78" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:38px;font-weight:800;fill:#f1bf00">?</text></g>
+<g transform="rotate(9 146 66)"><rect x="114" y="22" width="62" height="86" rx="9" fill="#fff" stroke="#141925" stroke-width="1.5"/><text x="145" y="60" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:14px;font-weight:700;fill:#2b7cc4">casa</text><path d="M133 68h24" stroke="#c9ced8" stroke-width="1.5"/><text x="145" y="86" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:14px;font-weight:700;fill:#1f8a5b">house</text></g>
+<circle cx="190" cy="28" r="22" fill="#f1bf00"/><text x="190" y="34" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:16px;font-weight:800;fill:#3a2c00">+10</text>
+<rect x="4" y="88" width="58" height="22" rx="11" fill="#c8102e"/><text x="33" y="103" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">0:30</text>
+</svg><span>Juegos<small id="n-juegos"></small></span></button>
       <button type="button" data-b="recetas"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
 <g stroke="#9aa3b2" stroke-width="2" fill="none" stroke-linecap="round"><path d="M96 34c-6-7 6-11 0-18"/><path d="M110 31c-6-7 6-11 0-18"/><path d="M124 34c-6-7 6-11 0-18"/></g>
 <path d="M60 52 h10 M150 52 h10" stroke="#9c4a26" stroke-width="6" stroke-linecap="round"/>
@@ -357,19 +406,10 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 <rect x="2" y="10" width="80" height="22" rx="11" fill="#74acdf"/><text x="42" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#0b2a45">empanadas</text>
 <rect x="140" y="10" width="78" height="22" rx="11" fill="#f1bf00"/><text x="179" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#3a2c00">escalivada</text>
 </svg><span>Recetas de cocina<small id="n-recetas"></small></span></button>
-      <button type="button" data-b="turismo"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
-<path d="M58 34 L94 26 L130 34 L166 26 L166 100 L130 108 L94 100 L58 108 Z" fill="#e4efe1" stroke="#9aa3b2" stroke-width="1.2"/>
-<path d="M94 26 V100 M130 34 V108" stroke="#9aa3b2" stroke-width="1.2"/>
-<path d="M70 96 C84 76 98 92 110 72 S136 60 148 52" fill="none" stroke="#c8102e" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
-<circle cx="70" cy="96" r="4.5" fill="#2b7cc4" stroke="#fff" stroke-width="1.5"/>
-<path d="M148 16 c-9 0-15 7-15 14 0 10 15 23 15 23 s15-13 15-23 c0-7-6-14-15-14z" fill="#c8102e"/><circle cx="148" cy="30" r="5" fill="#fff"/>
-<rect x="2" y="10" width="84" height="22" rx="11" fill="#fff" stroke="#141925" stroke-width="1.2"/><text x="44" y="25" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#141925">queremos ir</text>
-<rect x="150" y="88" width="66" height="22" rx="11" fill="#1f8a5b"/><text x="183" y="103" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">visitado ✓</text>
-</svg><span>Turismo<small id="n-turismo"></small></span></button>
     </div>
       <div class="hcards">
         <button type="button" class="hcard" id="hchat"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span class="htx"><b>Chat</b><small id="hchatsub">Para hablar entre todos</small></span><b class="badge" id="hchatbadge" hidden></b></button>
-        <button type="button" class="hcard" id="hstats"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="htx"><b>Estadísticas</b><small id="hstatsub"></small></span></button>
+        <button type="button" class="hcard" id="htur"><span class="hico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="htx"><b>Turismo</b><small id="n-turismo"></small></span></button>
       </div>
     </div>
     <div id="listv" hidden>
@@ -406,6 +446,20 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
     <div class="xtools"><input class="t" id="tq" type="search" autocomplete="off" placeholder="Buscar sitio, ciudad o país" aria-label="Buscar sitio, ciudad o país"><div class="bar" id="test"></div></div>
     <div class="tools"><p class="count" id="tcount"></p><button type="button" class="btn wonly" id="tnew">+ Añadir sitio</button></div>
     <div id="tlistx"></div>
+  </div>
+</section>
+
+<section class="band" id="jugv" hidden>
+  <div class="wrap">
+    <div class="lhead"><button type="button" class="btn ghost sm" id="jback">← Inicio</button><h2 class="sth" id="jtit">Juegos</h2></div>
+    <div class="jscore" id="jscore" aria-live="polite"></div>
+    <div id="jmenu">
+      <div class="jmenu">
+        <button type="button" class="jopt" data-jg="contando"><b>¿Qué me estás contando?</b><span>Una palabra al azar: adiviná en qué idioma está, cuál es su sinónimo y en qué idioma está el sinónimo.</span><small>Hasta 10 puntos por palabra</small></button>
+        <button type="button" class="jopt" data-jg="memory"><b>Memory de parejas</b><span>16 tarjetas y 30 segundos para encontrar las 8 parejas de sinónimos.</span><small>2 puntos por pareja · 20 si completás el tablero</small></button>
+      </div>
+    </div>
+    <div id="jgame" hidden></div>
   </div>
 </section>
 
@@ -624,7 +678,7 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 
 <script>
 {
-const APPV="2026-12-02-v17";
+const APPV="2026-12-02-v18";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -680,7 +734,7 @@ function syncSeg(){$("lseg").querySelectorAll("[data-b]").forEach(c=>c.setAttrib
 $("lback").onclick=()=>{if(S.screen==="home"){S.q="";$("q").value="";S.target=null;render();return}if(history.state&&history.state.r)history.back();else go("")};
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{if(history.state&&history.state.r)history.back();else go("")});
 $("hchat").onclick=()=>{if(!ME){openLogin();$("lmsg").textContent="El chat es para las personas dadas de alta: entrá con tu cuenta.";return}go("chat")};
-$("hstats").onclick=()=>go("stats");
+$("htur").onclick=()=>go("turismo");
 $("tema").onchange=()=>{S.tema=$("tema").value;render()};
 $("sort").onclick=e=>{const b=e.target.closest("[data-sort]");if(!b)return;S.sort=b.dataset.sort;render()};
 const SO=()=>S.bloque==="locos"&&S.sort==="tema"?"az":S.sort;
@@ -739,13 +793,14 @@ function runVoiceLike(t){let s=norm(t),target=null;
 // navegación: inicio, listas, chat, estadísticas
 function go(r,push=true){r=r||"";
  if(r==="puros"||r==="locos"){if(VIEW!=="dic")setView("dic");const ch=S.screen!=="list"||S.bloque!==r;S.bloque=r;S.screen="list";S.q="";$("q").value="";S.target=null;render();if(ch)window.scrollTo(0,0)}
+ else if(r==="juegos"||r==="juego-contando"||r==="juego-memory"){if(VIEW!=="jug")setView("jug");jRoute(r);window.scrollTo(0,0)}
  else if(r==="recetas"||r==="turismo"){setView(r==="recetas"?"rec":"tur");window.scrollTo(0,0)}
  else if(["chat","stats","aj","tem","per","reg"].includes(r)){if(r==="chat"&&!ME)return go("",push);if(["aj","tem","per","reg"].includes(r)&&!(ME&&ME.admin))return go("",push);setView(r);window.scrollTo(0,0)}
  else{r="";if(VIEW!=="dic")setView("dic");S.screen="home";S.q="";$("q").value="";S.target=null;render();window.scrollTo(0,0)}
  if(push){const h=r?"#"+r:"";if(location.hash!==h)history.pushState({r:r||"inicio"},"",h||location.pathname)}}
 function renderHome(){for(const b of ["puros","locos"])$("n-"+b).textContent=ENT.filter(e=>e.bloque===b).length+" palabras";
- let nv=0;for(const k in VOC)nv+=Object.keys(VOC[k]).length;$("hstatsub").textContent=`${ENT.length} palabras · ${nv} voces`;
- $("hchatsub").textContent=ME?"Para hablar entre todos":"Entrá para chatear";homeExtra()}
+ let nv=0;for(const k in VOC)nv+=Object.keys(VOC[k]).length;
+ $("hchatsub").textContent=ME?"Para hablar entre todos":"Entrá para chatear";homeExtra();homeJ()}
 const ago=t=>{const d=(Date.now()-t)/1000;if(d<90)return "hace un momento";if(d<3600)return `hace ${Math.round(d/60)} min`;if(d<86400)return `hace ${Math.round(d/3600)} h`;if(d<86400*30)return `hace ${Math.round(d/86400)} días`;return new Date(t).toLocaleDateString("es",{day:"numeric",month:"short"})};
 function bars(rows,max){return rows.map(r=>`<div class="brow"><span>${r.lab}</span><span class="bar2"><i style="width:${max?Math.max(2,Math.round(r.n/max*100)):0}%;background:${r.col||"var(--ink)"}"></i></span><span class="v">${r.txt??r.n}</span></div>`).join("")}
 function renderStats(){if(!loaded)return;const P=ENT.filter(e=>e.bloque==="puros"),LO=ENT.filter(e=>e.bloque==="locos");
@@ -1114,7 +1169,7 @@ async function loadMe(){ME=null;
  if(session){const r=await sb.from("miembros").select("*").eq("email",(session.user.email||"").toLowerCase()).maybeSingle();
   if(r.data)ME={nombre:str(r.data.nombre,30),lenguas:Array.isArray(r.data.lenguas)?r.data.lenguas:[],admin:!!r.data.admin}}
  if(!ME&&chatOn)chatStop();
- canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!ME;document.querySelectorAll("#nav .adminonly").forEach(b=>b.hidden=!adm);if((!ME&&VIEW==="chat")||(!adm&&["aj","tem","per","reg"].includes(VIEW)))setView("dic");if(adm)loadPeople();chatStart()}
+ canWrite=!!ME;document.body.classList.toggle("nowrite",!canWrite);renderAcct();const adm=!!(ME&&ME.admin);$("nav").hidden=!ME;document.querySelectorAll("#nav .adminonly").forEach(b=>b.hidden=!adm);if((!ME&&VIEW==="chat")||(!adm&&["aj","tem","per","reg"].includes(VIEW)))setView("dic");if(adm)loadPeople();chatStart();loadPuntos()}
 async function loadAjustes(){const r=await sb.from("ajustes").select("*").eq("id",1).maybeSingle();
  AJ={publico:!(r.data&&r.data.publico===false),ocultar_standard:!(r.data&&r.data.ocultar_standard===false)};
  document.querySelectorAll("[name=pub]").forEach(x=>x.checked=(x.value==="1")===AJ.publico);$("ocstd").checked=AJ.ocultar_standard;gate()}
@@ -1157,7 +1212,7 @@ $("lform").onsubmit=async e=>{e.preventDefault();const email=$("lmail").value.tr
 // pestañas de administración
 let VIEW="dic";
 function setView(v){VIEW=v;document.querySelectorAll("#nav [data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
- const other=v!=="dic",adm=["aj","tem","per","reg"].includes(v);document.body.classList.toggle("chatview",v==="chat");$("admin").hidden=!adm;$("chatv").hidden=v!=="chat";$("statsv").hidden=v!=="stats";$("recv").hidden=v!=="rec";$("turv").hidden=v!=="tur";if(v==="rec")renderRec();if(v==="tur")renderTur();if(v==="stats")renderStats();document.body.classList.toggle("admview",other);["aj","tem","per","reg"].forEach(k=>$("v-"+k).hidden=k!==v);if(v==="reg")loadReg();
+ const other=v!=="dic",adm=["aj","tem","per","reg"].includes(v);document.body.classList.toggle("chatview",v==="chat");$("admin").hidden=!adm;$("chatv").hidden=v!=="chat";$("statsv").hidden=v!=="stats";$("recv").hidden=v!=="rec";$("jugv").hidden=v!=="jug";document.body.classList.toggle("gameview",v==="jug");if(v!=="jug")jStop();else loadPuntos();$("turv").hidden=v!=="tur";if(v==="rec")renderRec();if(v==="tur")renderTur();if(v==="stats")renderStats();document.body.classList.toggle("admview",other);["aj","tem","per","reg"].forEach(k=>$("v-"+k).hidden=k!==v);if(v==="reg")loadReg();
  if(other&&FID)closeFicha();if(v==="tem")renderTemas();if(v==="per")loadPeople();if(v==="chat")chatOpen()}
 $("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v==="dic"?"":b.dataset.v)};
 // administración: ajustes
@@ -1542,6 +1597,102 @@ function statsExtra(){if(!XLOADED||XERR)return "";const ro=ORIG.map(o=>({lab:esc
  return `<div class="sbox"><h3>Recetas por origen</h3>${ro.length?bars(ro,Math.max(...ro.map(r=>r.n))):'<p class="msg">Todavía no hay recetas.</p>'}</div>
  <div class="sbox"><h3>Turismo por país</h3>${pr.length?bars(pr,Math.max(...pr.map(r=>r.n))):'<p class="msg">Todavía no hay sitios.</p>'}</div>
  ${last.length?`<div class="sbox"><h3>Últimas recetas y sitios</h3><ul class="lastl">${last.map(l=>`<li><button type="button" data-x="${l.k}" data-id="${esc(l.x.id)}"><span>«${esc(l.x.nombre)}» <small>${l.lab}</small></span><small>${esc(ago(l.x.t))}</small></button></li>`).join("")}</ul></div>`:""}`}
+
+// ===== juegos =====
+const LTAG={ar:"Argentina",es:"España",ca:"Català",en:"English"};
+let PTS=[],PTSOK=false,PTSERR=false,JG=null,MT=null;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const myEmail=()=>((session&&session.user&&session.user.email)||"").toLowerCase();
+// palabras de cada idioma que no se repiten en los otros idiomas de la misma entrada
+function uniq(e){const out={};for(const l of LK){const others=new Set(LK.filter(x=>x!==l).flatMap(x=>(e.words[x]||[]).map(norm)));const u=(e.words[l]||[]).filter(w=>w.trim()&&!others.has(norm(w)));if(u.length)out[l]=[...new Set(u)]}return out}
+const jPool=()=>ENT.filter(e=>e.bloque==="puros").map(e=>({e,u:uniq(e)})).filter(x=>Object.keys(x.u).length>=2);
+const myPts=()=>{const m=myEmail();return PTS.filter(x=>x.email===m).reduce((n,x)=>n+x.p,0)};
+
+async function loadPuntos(){if(!sb||!ME){PTS=[];PTSOK=false;PTSERR=false;renderJScore();homeJ();return}
+ const r=await sb.from("puntos").select("email,nombre,puntos");PTSERR=!!r.error;PTSOK=!r.error;
+ PTS=(r.data||[]).map(x=>({email:str(x.email,120).toLowerCase(),nombre:str(x.nombre,40),p:Math.max(0,+x.puntos||0)}));renderJScore();homeJ()}
+function homeJ(){$("n-juegos").textContent=ME&&PTSOK?`Tus puntos: ${myPts()}`:"2 juegos"}
+function renderJScore(plus){const el=$("jscore");
+ if(!ME){el.innerHTML='<span>Podés jugar todo lo que quieras. Para ir sumando puntos, entrá con tu cuenta.</span><button type="button" class="btn ghost sm" id="jlogin">Entrar</button>';return}
+ if(PTSERR){el.innerHTML='<span>Para guardar los puntos todavía falta ejecutar <b>juegos.sql</b> en Supabase. Mientras, se puede jugar igual.</span>';return}
+ const tot={};PTS.forEach(x=>tot[x.nombre]=(tot[x.nombre]||0)+x.p);const rk=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+ el.innerHTML=`<div class="jme"><span>Tus puntos, ${esc(ME.nombre)}</span><b>${myPts()}</b>${plus?`<span class="jplus">+${plus}</span>`:""}</div>${rk.length>1||(rk.length===1&&rk[0][0]!==ME.nombre)?`<div class="jrank" aria-label="Marcador">${rk.map(([n,p],i)=>`<span>${i===0&&p>0?"🏆 ":""}<b>${esc(n)}</b> ${p}</span>`).join("")}</div>`:""}`}
+$("jscore").onclick=e=>{if(e.target.closest("#jlogin"))openLogin()};
+async function addPts(juego,n){if(!n||!ME||PTSERR)return;const r=await sb.from("puntos").insert({juego,puntos:n});
+ if(r.error){$("jscore").insertAdjacentHTML("beforeend",`<span class="msg">No se pudieron guardar los puntos${esc(errText(r.error))}</span>`);return}
+ PTS.push({email:myEmail(),nombre:ME.nombre,p:n});renderJScore(n);homeJ()}
+
+// navegación
+const JNAME={contando:"¿Qué me estás contando?",memory:"Memory de parejas"};
+function jStop(){if(MT){clearInterval(MT);MT=null}if(JG&&JG.k==="memory")JG.over=true}
+function jRoute(r){const k=r.startsWith("juego-")?r.slice(6):"";if(JNAME[k]&&JG&&JG.k===k&&!$("jgame").hidden)return;jStop();
+ if(!JNAME[k]){JG=null;$("jmenu").hidden=false;$("jgame").hidden=true;$("jgame").innerHTML="";$("jtit").textContent="Juegos";$("jback").textContent="← Inicio";return}
+ $("jmenu").hidden=true;$("jgame").hidden=false;$("jtit").textContent=JNAME[k];$("jback").textContent="← Juegos";k==="contando"?newQ():newM()}
+$("jback").onclick=()=>go($("jmenu").hidden?"juegos":"");
+$("jmenu").onclick=e=>{const b=e.target.closest("[data-jg]");if(b)go("juego-"+b.dataset.jg)};
+const jFew=t=>{$("jgame").innerHTML=`<div class="empty"><p>${t}</p><button type="button" class="btn ghost" data-jgo="juegos">Volver a Juegos</button></div>`};
+
+// ¿Qué me estás contando?
+function newQ(){const P=jPool();if(P.length<6)return jFew("Hacen falta al menos 6 sinónimos puros con palabras en dos idiomas distintos para jugar.");
+ const{e,u}=pick(P),ls=shuf(Object.keys(u)),l1=ls[0],l2=ls[1],w1=pick(u[l1]),syn=pick(u[l2]);
+ const bad=new Set(LK.flatMap(l=>(e.words[l]||[]).map(norm))),seen=new Set([norm(syn)]),dist=[];
+ const pool=shuf(ENT.filter(x=>x.bloque==="puros"&&x.id!==e.id).flatMap(x=>LK.flatMap(l=>(x.words[l]||[]).filter(w=>w.trim()))));
+ for(const w of pool){const n=norm(w);if(bad.has(n)||seen.has(n))continue;seen.add(n);dist.push(w);if(dist.length===4)break}
+ JG={k:"contando",e,l1,l2,w1,syn,opts:shuf([syn,...dist]),a:{},done:false,pts:0};renderQ();window.scrollTo(0,0)}
+function renderQ(){const q=JG,f=fotoUrl(q.e.foto),dn=q.done,ready=q.a.l1&&q.a.l2&&q.a.syn!=null;
+ const langs=(key,right)=>`<div class="qlangs" role="group" aria-label="Idiomas">${LANGS.map(l=>{const c=dn?(l.k===right?"ok":q.a[key]===l.k?"ko":""):"";return `<button type="button" data-qk="${key}" data-qv="${l.k}" aria-pressed="${q.a[key]===l.k}" class="${c}"${dn?" disabled":""}>${esc(LTAG[l.k])}</button>`}).join("")}</div>`;
+ const opts=`<div class="qopts" role="group" aria-label="Sinónimos posibles">${q.opts.map((w,i)=>{const c=dn?(w===q.syn?"ok":q.a.syn===i?"ko":""):"";return `<button type="button" data-qk="syn" data-qv="${i}" aria-pressed="${q.a.syn===i}" class="${c}"${dn?" disabled":""}>${esc(w)}</button>`}).join("")}</div>`;
+ let res="";if(dn){const s=q.opts[q.a.syn]===q.syn,a=q.a.l1===q.l1,b=q.a.l2===q.l2;
+  res=`<div class="qres" role="status"><span class="big">${q.pts===10?"¡Acierto total! +10 puntos":q.pts?`+${q.pts} puntos`:"Esta vez, ningún punto"}</span>${q.pts===10?"Las tres respuestas bien: en vez de 9, te llevás 10.":`<ul>
+   <li>Idioma de «${esc(q.w1)}»: ${a?"bien, +2":`era ${esc(LTAG[q.l1])}`}</li>
+   <li>Sinónimo: ${s?"bien, +5":`era «${esc(q.syn)}»`}</li>
+   <li>Idioma del sinónimo: ${b?"bien, +2":`era ${esc(LTAG[q.l2])}`}</li></ul>`}</div>
+   <div class="jbtns"><button type="button" class="btn" id="qnext">Otra palabra</button><button type="button" class="btn ghost" id="qficha">Ver la ficha</button></div>`}
+ $("jgame").innerHTML=`<div class="jq">${f?`<img class="qfoto" src="${esc(f)}" alt="">`:""}<p class="qword">${esc(q.w1)}</p>
+ <h4>1. ¿En qué idioma está esta palabra?</h4>${langs("l1",q.l1)}
+ <h4>2. ¿Cuál es su sinónimo?</h4>${opts}
+ <h4>3. ¿En qué idioma está el sinónimo?</h4>${langs("l2",q.l2)}
+ ${dn?res:`<div class="jbtns"><button type="button" class="btn" id="qcheck"${ready?"":" disabled"}>Comprobar</button><button type="button" class="btn ghost" id="qskip">Pasar a otra</button></div>`}</div>`}
+async function checkQ(){const q=JG;if(!q||q.done)return;const s=q.opts[q.a.syn]===q.syn,a=q.a.l1===q.l1,b=q.a.l2===q.l2;
+ q.pts=s&&a&&b?10:(s?5:0)+(a?2:0)+(b?2:0);q.done=true;renderQ();const r=document.querySelector("#jgame .qres");r&&r.scrollIntoView({block:"center",behavior:"smooth"});addPts("contando",q.pts)}
+
+// Memory de parejas
+function newM(){const P=shuf(jPool()),cards=[],seen=new Set();let n=0;
+ for(const x of P){const ls=shuf(Object.keys(x.u));let ok=false;
+  for(let i=0;i<ls.length&&!ok;i++)for(let j=i+1;j<ls.length&&!ok;j++){const a=pick(x.u[ls[i]]),b=pick(x.u[ls[j]]),na=norm(a),nb=norm(b);
+   if(na!==nb&&!seen.has(na)&&!seen.has(nb)){seen.add(na);seen.add(nb);cards.push({w:a,p:n,l:ls[i]},{w:b,p:n,l:ls[j]});n++;ok=true}}
+  if(n===8)break}
+ if(n<8)return jFew("Hacen falta al menos 8 sinónimos puros con palabras en dos idiomas distintos para jugar.");
+ JG={k:"memory",cards:shuf(cards),open:null,done:new Set(),start:0,over:false,pts:0};
+ $("jgame").innerHTML=`<div class="mhead"><span class="mtime" id="mtime" aria-label="Tiempo">0:30</span><span id="mstat">Parejas: 0 de 8 · 0 puntos</span></div><div class="mbar"><i id="mbar" style="width:100%"></i></div>
+ <div class="mgrid" id="mgrid">${JG.cards.map((c,i)=>`<button type="button" class="mcard" data-mc="${i}" aria-label="Tarjeta ${i+1}, tapada"><span class="in"><span class="bk"></span><span class="fr${mSize(c.w)}" lang="${LBY[c.l].tts}">${esc(c.w)}</span></span></button>`).join("")}</div>
+ <p class="mmsg" id="mmsg" role="status">Tocá una tarjeta para empezar: el reloj arranca con el primer toque.</p><div class="jbtns" id="mbtns" hidden><button type="button" class="btn" id="magain">Jugar otra vez</button><button type="button" class="btn ghost" data-jgo="juegos">Volver a Juegos</button></div>`;window.scrollTo(0,0)}
+const mSize=w=>{const L=Math.max(...w.split(/\s+/).map(x=>x.length));return L>10?" xs":L>7||w.length>16?" s":""};
+const mCard=i=>document.querySelector(`#mgrid [data-mc="${i}"]`);
+function mShow(i,on){const b=mCard(i);b.classList.toggle("up",on);b.setAttribute("aria-label",on?`Tarjeta ${i+1}: ${JG.cards[i].w}`:`Tarjeta ${i+1}, tapada`)}
+function mTap(i){const m=JG;if(!m||m.k!=="memory"||m.over||m.done.has(i)||m.open===i)return;
+ if(!m.start){m.start=Date.now();$("mmsg").textContent="Buscá las parejas de sinónimos.";MT=setInterval(mTick,200)}
+ if(m.open===null){m.open=i;mShow(i,true);return}
+ const j=m.open;
+ if(m.cards[j].p===m.cards[i].p){mShow(i,true);for(const k of[i,j]){m.done.add(k);const b=mCard(k);b.classList.add("done");b.disabled=true}m.open=null;m.pts+=2;
+  $("mstat").textContent=`Parejas: ${m.done.size/2} de 8 · ${m.pts} puntos`;if(m.done.size===16)mEnd(true)}
+ else{mShow(j,false);mShow(i,true);m.open=i}}
+function mTick(){const m=JG;if(!m||m.k!=="memory"||m.over){clearInterval(MT);MT=null;return}
+ const left=Math.max(0,30-(Date.now()-m.start)/1000);$("mtime").textContent="0:"+String(Math.ceil(left)).padStart(2,"0");$("mtime").classList.toggle("low",left<=10);$("mbar").style.width=(left/30*100)+"%";if(left<=0)mEnd(false)}
+function mEnd(win){const m=JG;m.over=true;clearInterval(MT);MT=null;const secs=Math.round((Date.now()-m.start)/1000),np=m.done.size/2;
+ if(win){m.pts=20;$("mstat").textContent="Parejas: 8 de 8 · 20 puntos"}else{$("mtime").textContent="0:00";$("mbar").style.width="0%"}
+ document.querySelectorAll("#mgrid .mcard").forEach((b,i)=>{b.disabled=true;if(!m.done.has(i))mShow(i,true)});
+ $("mmsg").innerHTML=win?`¡Tablero completo en ${secs} segundos! 16 puntos por las 8 parejas <b>+ 4 de premio = 20 puntos</b>.`:np?`¡Se acabó el tiempo! Encontraste ${plural(np,"pareja","parejas")}: <b>+${m.pts} puntos</b>. Ahora podés ver todas las tarjetas.`:"¡Se acabó el tiempo! Esta vez no salió ninguna pareja. Ahora podés ver todas las tarjetas.";
+ $("mbtns").hidden=false;addPts("memory",m.pts)}
+$("jgame").onclick=e=>{const t=e.target;
+ const c=t.closest("[data-mc]");if(c)return mTap(+c.dataset.mc);
+ const qa=t.closest("[data-qk]");if(qa&&JG&&JG.k==="contando"&&!JG.done){const k=qa.dataset.qk;JG.a[k]=k==="syn"?+qa.dataset.qv:qa.dataset.qv;renderQ();const b=document.querySelector(`#jgame [data-qk="${k}"][data-qv="${qa.dataset.qv}"]`);b&&b.focus({preventScroll:true});return}
+ if(t.closest("#qcheck"))return checkQ();
+ if(t.closest("#qskip")||t.closest("#qnext"))return newQ();
+ if(t.closest("#qficha")&&JG)return openFicha(JG.e.id);
+ if(t.closest("#magain"))return newM();
+ const g=t.closest("[data-jgo]");if(g)go(g.dataset.jgo)};
 
 // aviso de versión nueva
 async function checkVersion(){try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV)$("upd").hidden=false}catch(e){}}
