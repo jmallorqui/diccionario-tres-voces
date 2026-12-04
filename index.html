@@ -333,6 +333,12 @@ body.nowrite .rec,body.nowrite .wonly{display:none!important}
 @media (prefers-reduced-motion:reduce){.mcard .in{transition:none}.jplus{animation:none}}
 body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}body.gameview header.band{padding-top:14px;padding-bottom:14px}body.gameview #jugv{padding-top:14px}
 .mgrid{max-width:min(560px,calc((100svh - 300px) * .75))}@media(max-height:500px){.mgrid{max-width:560px}}
+.jreset{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex-basis:100%;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}.jreset .btn{min-height:34px}
+.jill{width:100%;max-width:240px;height:auto;align-self:center;margin-bottom:4px}
+.jill .mf{animation:mflip 4s infinite ease-in-out}.jill .mff{animation:mface 4s infinite steps(1)}.jill .mf:nth-of-type(2) .mff{animation-delay:.25s}
+@keyframes mflip{0%,38%{transform:scaleX(1)}44%{transform:scaleX(0)}50%,88%{transform:scaleX(1)}94%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes mface{0%{opacity:0}44%{opacity:1}94%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.jill .mf,.jill .mff{animation:none}.jill .mff{opacity:1}}
 .mcard .bk{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 160%22%3E%3Crect width=%22120%22 height=%22160%22 fill=%22%23161b26%22/%3E%3Cg transform=%22translate%2814 34%29%22%3E%3Crect x=%220%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%236f9fd8%22/%3E%3Crect x=%2248%22 y=%220%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23c8102e%22/%3E%3Crect x=%220%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%23f1bf00%22/%3E%3Crect x=%2248%22 y=%2248%22 width=%2244%22 height=%2244%22 rx=%229%22 fill=%22%231f8a5b%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%2222%22 fill=%22%23fff%22 stroke=%22%23161b26%22 stroke-width=%223%22/%3E%3Ctext x=%2246%22 y=%2253%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2219%22 font-weight=%22700%22 fill=%22%23161b26%22%3EJ%C2%B7J%3C/text%3E%3C/g%3E%3C/svg%3E")}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -393,7 +399,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 <g transform="rotate(-11 72 66)"><rect x="40" y="22" width="62" height="86" rx="9" fill="#25324d"/><rect x="46" y="28" width="50" height="74" rx="6" fill="none" stroke="#74acdf" stroke-width="2"/><text x="71" y="78" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:38px;font-weight:800;fill:#f1bf00">?</text></g>
 <g transform="rotate(9 146 66)"><rect x="114" y="22" width="62" height="86" rx="9" fill="#fff" stroke="#141925" stroke-width="1.5"/><text x="145" y="60" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:14px;font-weight:700;fill:#2b7cc4">casa</text><path d="M133 68h24" stroke="#c9ced8" stroke-width="1.5"/><text x="145" y="86" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:14px;font-weight:700;fill:#1f8a5b">house</text></g>
 <circle cx="190" cy="28" r="22" fill="#f1bf00"/><text x="190" y="34" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:16px;font-weight:800;fill:#3a2c00">+10</text>
-<rect x="4" y="88" width="58" height="22" rx="11" fill="#c8102e"/><text x="33" y="103" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">0:30</text>
+<rect x="4" y="88" width="58" height="22" rx="11" fill="#c8102e"/><text x="33" y="103" text-anchor="middle" style="font-family:Figtree,system-ui,sans-serif;font-size:12px;font-weight:700;fill:#fff">1:00</text>
 </svg><span>Juegos<small id="n-juegos"></small></span></button>
       <button type="button" data-b="recetas"><svg class="bill" viewBox="0 0 220 120" aria-hidden="true">
 <g stroke="#9aa3b2" stroke-width="2" fill="none" stroke-linecap="round"><path d="M96 34c-6-7 6-11 0-18"/><path d="M110 31c-6-7 6-11 0-18"/><path d="M124 34c-6-7 6-11 0-18"/></g>
@@ -455,8 +461,21 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
     <div class="jscore" id="jscore" aria-live="polite"></div>
     <div id="jmenu">
       <div class="jmenu">
-        <button type="button" class="jopt" data-jg="contando"><b>¿Qué me estás contando?</b><span>Una palabra al azar: adiviná en qué idioma está, cuál es su sinónimo y en qué idioma está el sinónimo.</span><small>Hasta 10 puntos por palabra</small></button>
-        <button type="button" class="jopt" data-jg="memory"><b>Memory de parejas</b><span>16 tarjetas y 30 segundos para encontrar las 8 parejas de sinónimos.</span><small>2 puntos por pareja · 20 si completás el tablero</small></button>
+        <button type="button" class="jopt" data-jg="contando"><svg class="jill" viewBox="0 0 220 120" aria-hidden="true">
+<path d="M150 14 h52 a12 12 0 0 1 12 12 v24 a12 12 0 0 1 -12 12 h-30 l-12 12 v-12 h-10 a12 12 0 0 1 -12 -12 v-24 a12 12 0 0 1 12 -12z" fill="#fff" stroke="#141925" stroke-width="2"/>
+<text x="164" y="52" text-anchor="middle" style="font-family:Georgia,serif;font-size:28px;font-weight:800;fill:#2b7cc4">?</text><text x="188" y="52" text-anchor="middle" style="font-family:Georgia,serif;font-size:28px;font-weight:800;fill:#c8102e">!</text>
+<circle cx="128" cy="84" r="4" fill="#fff" stroke="#141925" stroke-width="1.5"/><circle cx="138" cy="74" r="6" fill="#fff" stroke="#141925" stroke-width="1.5"/>
+<path d="M44 120 c0-22 18-32 40-32 s40 10 40 32z" fill="#2b7cc4"/>
+<circle cx="84" cy="56" r="36" fill="#f6c9a3" stroke="#141925" stroke-width="2"/>
+<path d="M50 46 c4-22 22-30 38-28 c16 2 30 12 30 30 c-10-8-20-12-34-12 c-14 0-24 4-34 10z" fill="#4a3426"/>
+<path d="M64 42 q7-7 14-1 M92 41 q7-6 14 1" fill="none" stroke="#141925" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="71" cy="54" r="6" fill="#fff" stroke="#141925" stroke-width="1.5"/><circle cx="99" cy="54" r="6" fill="#fff" stroke="#141925" stroke-width="1.5"/>
+<circle cx="72" cy="55" r="2.6" fill="#141925"/><circle cx="100" cy="55" r="2.6" fill="#141925"/>
+<ellipse cx="85" cy="76" rx="6" ry="8" fill="#7a2a2a" stroke="#141925" stroke-width="1.5"/>
+<circle cx="62" cy="66" r="4" fill="#f2a08b" opacity=".7"/><circle cx="108" cy="66" r="4" fill="#f2a08b" opacity=".7"/>
+<path d="M104 104 q10-8 8-20 q-1-5 4-6 q5 0 5 6 l-1 14 q-2 10-12 14z" fill="#f6c9a3" stroke="#141925" stroke-width="1.8" stroke-linejoin="round"/>
+</svg><b>¿Qué me estás contando?</b><span>Una palabra al azar: adiviná en qué idioma está, cuál es su sinónimo y en qué idioma está el sinónimo.</span><small>Hasta 10 puntos por palabra</small></button>
+        <button type="button" class="jopt" data-jg="memory"><svg class="jill" viewBox="0 0 220 120" aria-hidden="true"><g class="mf" style="animation-delay:0s;transform-origin:74px 60px"><g class="mfb"><rect x="46" y="18" width="56" height="84" rx="9" fill="#161b26"/><g transform="translate(52 38)"><rect width="21" height="21" rx="5" fill="#6f9fd8"/><rect x="23" width="21" height="21" rx="5" fill="#c8102e"/><rect y="23" width="21" height="21" rx="5" fill="#f1bf00"/><rect x="23" y="23" width="21" height="21" rx="5" fill="#1f8a5b"/><circle cx="22" cy="22" r="10" fill="#fff" stroke="#161b26" stroke-width="2"/><text x="22" y="26" text-anchor="middle" style="font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#161b26">J·J</text></g></g><g class="mff"><rect x="46" y="18" width="56" height="84" rx="9" fill="#fff" stroke="#141925" stroke-width="2"/><path d="M74 52 c-6-10-20-8-20 4 c0 9 12 16 20 24 c8-8 20-15 20-24 c0-12-14-14-20-4z" fill="#d9363e"/><circle cx="66" cy="55" r="2" fill="#f1bf00"/><circle cx="80" cy="62" r="2" fill="#f1bf00"/><circle cx="72" cy="68" r="2" fill="#f1bf00"/><path d="M68 46 l6-6 l6 6" fill="#2f9e5b"/></g></g><g class="mf" style="animation-delay:0.25s;transform-origin:146px 60px"><g class="mfb"><rect x="118" y="18" width="56" height="84" rx="9" fill="#161b26"/><g transform="translate(124 38)"><rect width="21" height="21" rx="5" fill="#6f9fd8"/><rect x="23" width="21" height="21" rx="5" fill="#c8102e"/><rect y="23" width="21" height="21" rx="5" fill="#f1bf00"/><rect x="23" y="23" width="21" height="21" rx="5" fill="#1f8a5b"/><circle cx="22" cy="22" r="10" fill="#fff" stroke="#161b26" stroke-width="2"/><text x="22" y="26" text-anchor="middle" style="font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#161b26">J·J</text></g></g><g class="mff"><rect x="118" y="18" width="56" height="84" rx="9" fill="#fff" stroke="#141925" stroke-width="2"/><path d="M146 52 c-6-10-20-8-20 4 c0 9 12 16 20 24 c8-8 20-15 20-24 c0-12-14-14-20-4z" fill="#d9363e"/><circle cx="138" cy="55" r="2" fill="#f1bf00"/><circle cx="152" cy="62" r="2" fill="#f1bf00"/><circle cx="144" cy="68" r="2" fill="#f1bf00"/><path d="M140 46 l6-6 l6 6" fill="#2f9e5b"/></g></g><path d="M104 60 h10" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="3 3"/></svg><b>Memory de parejas</b><span>16 tarjetas y 60 segundos para encontrar las 8 parejas de sinónimos.</span><small>2 puntos por pareja · 20 si completás el tablero</small></button>
       </div>
     </div>
     <div id="jgame" hidden></div>
@@ -678,7 +697,7 @@ body.gameview header h1{font-size:24px;margin:0}body.gameview .sub{display:none}
 
 <script>
 {
-const APPV="2026-12-02-v18";
+const APPV="2026-12-02-v20";
 // ▼▼▼ DATOS DE SUPABASE ▼▼▼
 const SUPABASE_URL="https://vdklrwxlensglcqoxwgd.supabase.co";
 const SUPABASE_KEY="sb_publishable_e_0ms8z5WWP4ZlOeqelFQw_4g9c6j_q";
@@ -1617,13 +1636,19 @@ function renderJScore(plus){const el=$("jscore");
  if(!ME){el.innerHTML='<span>Podés jugar todo lo que quieras. Para ir sumando puntos, entrá con tu cuenta.</span><button type="button" class="btn ghost sm" id="jlogin">Entrar</button>';return}
  if(PTSERR){el.innerHTML='<span>Para guardar los puntos todavía falta ejecutar <b>juegos.sql</b> en Supabase. Mientras, se puede jugar igual.</span>';return}
  const tot={};PTS.forEach(x=>tot[x.nombre]=(tot[x.nombre]||0)+x.p);const rk=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
- el.innerHTML=`<div class="jme"><span>Tus puntos, ${esc(ME.nombre)}</span><b>${myPts()}</b>${plus?`<span class="jplus">+${plus}</span>`:""}</div>${rk.length>1||(rk.length===1&&rk[0][0]!==ME.nombre)?`<div class="jrank" aria-label="Marcador">${rk.map(([n,p],i)=>`<span>${i===0&&p>0?"🏆 ":""}<b>${esc(n)}</b> ${p}</span>`).join("")}</div>`:""}`}
-$("jscore").onclick=e=>{if(e.target.closest("#jlogin"))openLogin()};
+ const adm=ME.admin&&rk.length?`<div class="jreset"><span>Poner a cero:</span><button type="button" class="btn ghost sm" data-jz="*">Todos</button>${rk.map(([n])=>`<button type="button" class="btn ghost sm" data-jz="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:"";
+ el.innerHTML=`<div class="jme"><span>Tus puntos, ${esc(ME.nombre)}</span><b>${myPts()}</b>${plus?`<span class="jplus">+${plus}</span>`:""}</div>${rk.length>1||(rk.length===1&&rk[0][0]!==ME.nombre)?`<div class="jrank" aria-label="Marcador">${rk.map(([n,p],i)=>`<span>${i===0&&p>0?"🏆 ":""}<b>${esc(n)}</b> ${p}</span>`).join("")}</div>`:""}${adm}`}
+$("jscore").onclick=e=>{if(e.target.closest("#jlogin"))return openLogin();const z=e.target.closest("[data-jz]");if(z)jZero(z.dataset.jz)};
+async function jZero(n){if(!(ME&&ME.admin))return;const all=n==="*";
+ if(!window.confirm(all?"¿Poner a cero los puntos de todos? No se puede deshacer.":`¿Poner a cero los puntos de ${n}? No se puede deshacer.`))return;
+ let q=sb.from("puntos").delete();q=all?q.gt("id",0):q.eq("nombre",n);const r=await q.select("id");
+ if(r.error)return alert("No se pudo poner a cero"+errText(r.error));await loadPuntos()}
 async function addPts(juego,n){if(!n||!ME||PTSERR)return;const r=await sb.from("puntos").insert({juego,puntos:n});
  if(r.error){$("jscore").insertAdjacentHTML("beforeend",`<span class="msg">No se pudieron guardar los puntos${esc(errText(r.error))}</span>`);return}
  PTS.push({email:myEmail(),nombre:ME.nombre,p:n});renderJScore(n);homeJ()}
 
 // navegación
+const MSEG=60;
 const JNAME={contando:"¿Qué me estás contando?",memory:"Memory de parejas"};
 function jStop(){if(MT){clearInterval(MT);MT=null}if(JG&&JG.k==="memory")JG.over=true}
 function jRoute(r){const k=r.startsWith("juego-")?r.slice(6):"";if(JNAME[k]&&JG&&JG.k===k&&!$("jgame").hidden)return;jStop();
@@ -1665,7 +1690,7 @@ function newM(){const P=shuf(jPool()),cards=[],seen=new Set();let n=0;
   if(n===8)break}
  if(n<8)return jFew("Hacen falta al menos 8 sinónimos puros con palabras en dos idiomas distintos para jugar.");
  JG={k:"memory",cards:shuf(cards),open:null,done:new Set(),start:0,over:false,pts:0};
- $("jgame").innerHTML=`<div class="mhead"><span class="mtime" id="mtime" aria-label="Tiempo">0:30</span><span id="mstat">Parejas: 0 de 8 · 0 puntos</span></div><div class="mbar"><i id="mbar" style="width:100%"></i></div>
+ $("jgame").innerHTML=`<div class="mhead"><span class="mtime" id="mtime" aria-label="Tiempo">1:00</span><span id="mstat">Parejas: 0 de 8 · 0 puntos</span></div><div class="mbar"><i id="mbar" style="width:100%"></i></div>
  <div class="mgrid" id="mgrid">${JG.cards.map((c,i)=>`<button type="button" class="mcard" data-mc="${i}" aria-label="Tarjeta ${i+1}, tapada"><span class="in"><span class="bk"></span><span class="fr${mSize(c.w)}" lang="${LBY[c.l].tts}">${esc(c.w)}</span></span></button>`).join("")}</div>
  <p class="mmsg" id="mmsg" role="status">Tocá una tarjeta para empezar: el reloj arranca con el primer toque.</p><div class="jbtns" id="mbtns" hidden><button type="button" class="btn" id="magain">Jugar otra vez</button><button type="button" class="btn ghost" data-jgo="juegos">Volver a Juegos</button></div>`;window.scrollTo(0,0)}
 const mSize=w=>{const L=Math.max(...w.split(/\s+/).map(x=>x.length));return L>10?" xs":L>7||w.length>16?" s":""};
@@ -1679,7 +1704,7 @@ function mTap(i){const m=JG;if(!m||m.k!=="memory"||m.over||m.done.has(i)||m.open
   $("mstat").textContent=`Parejas: ${m.done.size/2} de 8 · ${m.pts} puntos`;if(m.done.size===16)mEnd(true)}
  else{mShow(j,false);mShow(i,true);m.open=i}}
 function mTick(){const m=JG;if(!m||m.k!=="memory"||m.over){clearInterval(MT);MT=null;return}
- const left=Math.max(0,30-(Date.now()-m.start)/1000);$("mtime").textContent="0:"+String(Math.ceil(left)).padStart(2,"0");$("mtime").classList.toggle("low",left<=10);$("mbar").style.width=(left/30*100)+"%";if(left<=0)mEnd(false)}
+ const left=Math.max(0,MSEG-(Date.now()-m.start)/1000),c=Math.ceil(left);$("mtime").textContent=Math.floor(c/60)+":"+String(c%60).padStart(2,"0");$("mtime").classList.toggle("low",left<=10);$("mbar").style.width=(left/MSEG*100)+"%";if(left<=0)mEnd(false)}
 function mEnd(win){const m=JG;m.over=true;clearInterval(MT);MT=null;const secs=Math.round((Date.now()-m.start)/1000),np=m.done.size/2;
  if(win){m.pts=20;$("mstat").textContent="Parejas: 8 de 8 · 20 puntos"}else{$("mtime").textContent="0:00";$("mbar").style.width="0%"}
  document.querySelectorAll("#mgrid .mcard").forEach((b,i)=>{b.disabled=true;if(!m.done.has(i))mShow(i,true)});
